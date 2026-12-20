@@ -8,7 +8,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   check.type="checkbox";check.id="preflight-switch";label.append(check," Preview tool before running typed questions");
   approve.type=cancel.type="button";review.append(approve,cancel);card.append(title,intent,details,review);
   card.hidden=true;card.setAttribute("aria-live","polite");form.after(label,card);
-  const names={audit:"Forecast the held-out pattern",grid:"Check for a change with a local background",support:"Count observed and expected links",refuse:"Decline the request",other:"Use study tools",library:"Search the evidence library",sources:"Show sources",rank:"Rank pairs",budget:"Compare review budgets",compare:"Compare models",features:"Explain features",explain:"Explain the rule",runtime:"Inspect run time"};
+  const names={audit:"Forecast the held-out pattern",grid:"Check for a change with a local background",support:"Count observed and expected links",refuse:"Decline the request",other:"Choose a study tool at runtime",library:"Search the evidence library",sources:"Show sources",rank:"Rank pairs",budget:"Compare review budgets",compare:"Compare models",features:"Explain features",explain:"Explain the rule",runtime:"Inspect run time"};
   const fingerprint=()=>JSON.stringify([q.value,$("patient").value,$("pair").value,$("hidden-core").value,model.checked]);
   let pending=null,allow=null;
   const clear=()=>{card.hidden=true;pending=null;allow=null;};
@@ -36,6 +36,7 @@ window.addEventListener("DOMContentLoaded",()=>{
     title.textContent=different?"Review a routing difference":"Check the proposed action";
     intent.textContent=(names[d.topic]||"Study tools")+(visit?" · "+selected.patient+" · "+selected.pair.replace("_"," × ")+" · hold out "+selected.hidden:"");
     details.textContent=(different?"The small classifier suggested “"+names[d.ml.label]+"”. The policy takes priority. ":"")+
+      (d.topic==="other"?"The exact tool is unresolved. It may read three public fields for this selection. Cancel and use a direct shortcut to choose a specific tool. ":"")+
       "No new tissue read yet. Check that the question only asks for one allowed task. This step cannot release a result.";
     approve.hidden=false;approve.textContent=d.topic==="refuse"?"Show refusal":"Run this request";
     pending=fingerprint();card.hidden=false;card.scrollIntoView({block:"nearest"});

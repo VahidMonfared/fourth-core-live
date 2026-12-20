@@ -1,0 +1,50 @@
+{
+  "all": {
+    "n": 161,
+    "positions": 4045,
+    "label": {
+      "top": 6,
+      "any": 6,
+      "uniformExpected": 0.938304,
+      "stable": 155
+    },
+    "action": {
+      "top": 3,
+      "any": 10,
+      "uniformExpected": 1.099284,
+      "stable": 151
+    }
+  },
+  "en": {
+    "n": 94,
+    "positions": 2237,
+    "label": {
+      "top": 3,
+      "any": 3,
+      "uniformExpected": 0.460526,
+      "stable": 91
+    },
+    "action": {
+      "top": 2,
+      "any": 5,
+      "uniformExpected": 0.755765,
+      "stable": 89
+    }
+  },
+  "fa": {
+    "n": 67,
+    "positions": 1808,
+    "label": {
+      "top": 3,
+      "any": 3,
+      "uniformExpected": 0.477778,
+      "stable": 64
+    },
+    "action": {
+      "top": 1,
+      "any": 5,
+      "uniformExpected": 0.343519,
+      "stable": 62
+    }
+  }
+}

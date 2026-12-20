@@ -232,6 +232,58 @@ function pair(d,a,b,k){
   const log=e=>Math.log2((O+.5)/(e+.5));
   return {k,O,E,grid,score:log(E),local:log(grid)};
 }
+// Move the grid without moving cells, reconnecting neighbors or resampling labels.
+// Adding a positive phase moves the boundaries toward smaller coordinates.
+const phases=[0,.25,.5,.75];
+const direction=difference=>Math.abs(difference)<=1e-8?0:Math.sign(difference);
+function phaseBin(v,[lo,hi],discrete,offset) {
+  if(hi===lo)return 0;
+  // Keep the upper endpoint of continuous coordinates in the original last bin.
+  const index=Math.floor(4*(v-lo)/(hi-lo+(discrete?1:0))+offset);
+  return Math.min(offset===0?3:4,index);
+}
+function shiftedExpected(d,a,b,k,x,y) {
+  // Each axis has at most five occupied bins after clipping the two edge tiles.
+  const bin=new Uint8Array(d.n),n=new Uint32Array(25);
+  const na=new Uint32Array(25),nb=new Uint32Array(25),links=new Uint32Array(625);
+  for(let i=0;i<d.n;i++){
+    const p=d.cells[i];
+    const t=5*phaseBin(p[0],d.xs,d.discrete,x)+phaseBin(p[1],d.ys,d.discrete,y);
+    bin[i]=t;n[t]++;
+    if(p[2]===a)na[t]++;
+    if(p[2]===b)nb[t]++;
+  }
+  for(let i=0;i<d.n;i++){
+    const row=d.edges[i],start=25*bin[i];
+    for(let j=0;j<k;j++)links[start+bin[row[j]]]++;
+  }
+  let expected=0;
+  for(let i=0;i<25;i++)for(let j=0;j<25;j++){
+    const edges=links[25*i+j];
+    if(!edges)continue;
+    const self=i===j?1:0;
+    const matches=a===b?na[i]*(na[j]-self):na[i]*nb[j]+nb[i]*na[j];
+    expected+=edges/(n[i]*(n[j]-self))*matches;
+  }
+  return expected;
+}
+function sensitivity(d,a,b,k){
+  const base=pair(d,a,b,k),global=direction(base.O-base.E),anchor=direction(base.O-base.grid);
+  const rows=[];
+  let opposed=0,changed=0,weak=0,ties=0;
+  for(const y of phases)for(const x of phases){
+    const expected=shiftedExpected(d,a,b,k,x,y);
+    const score=Math.log2((base.O+.5)/(expected+.5));
+    const sign=direction(base.O-expected);
+    if(expected<5)weak++;
+    if(!sign)ties++;
+    if(sign*global<0)opposed++;
+    if(sign*anchor<0)changed++;
+    rows.push({x,y,expected,score,sign});
+  }
+  const [min,max]=extent(rows.map(x=>x.score));
+  return {base,global,anchor,rows,min,max,opposed,changed,weak,ties,eligible:base.E>=5&&!weak};
+}
 function rankPairs(d,k){
   const eligible=[];
   for(let i=0;i<d.types.length;i++)for(let j=i;j<d.types.length;j++){
@@ -571,7 +623,7 @@ function respond(d,selection,raw){
         "حداکثر پنج جفت با حداقل پنج پیوند مورد انتظار. این رتبه‌بندی آزمون معنی‌داری نیست."),
       rows.map(x=>x.a+" × "+x.b+"   "+signed(x.score)));
   }
-  const local=/local|tile|grid|background|محلی|شبکه|زمینه/.test(s);
+  const local=/local|tile|grid|background|offset|sensitivity|محلی|شبکه|زمینه|حساسیت/.test(s);
   const links=/observed|expect|link|edge|pair|neighbo|enrich|deplet|score|pattern|together|proximity|پیوند|اتصال|انتظار|مشاهده|جفت|همسایه|نزدیک|غنی|امتیاز|الگو/.test(s);
   if(!local&&!links&&/how many|count|number of|composition|cell types|تعداد|چند|ترکیب/.test(s)){
     const rows=ids.length?ids:d.counts.map((_,i)=>i).sort((i,j)=>d.counts[j]-d.counts[i]);
@@ -595,7 +647,7 @@ function respond(d,selection,raw){
       tr("Fewer links than expected across the field.","پیوندها از انتظار کل میدان کمترند.");
   const localText=tr("Changing the background moves the score from "+signed(r.score)+" to "+signed(r.local)+".",
     "با تغییر زمینه، امتیاز از "+signed(r.score)+" به "+signed(r.local)+" می‌رسد.");
-  return result(title,local?localText:globalText,detail);
+  return {...result(title,local?localText:globalText,detail),local};
 }
 
 const methods={
@@ -608,12 +660,23 @@ const ink="#10282f",mint="#83e3c6",peach="#ffab87",pale="#a8bfc2";
 function marker(ctx,x,y,r,color){
   ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
 }
-function drawCells(canvas,d,a,b,k){
+function drawCells(canvas,d,a,b,k,origin=null){
   const g=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
   const dx=d.xs[1]-d.xs[0],dy=d.ys[1]-d.ys[0];
   const scale=Math.min(dx?(w-72)/dx:Infinity,dy?(h-72)/dy:Infinity);
   const pts=d.cells.map(([x,y])=>[w/2+(dx?scale*(x-d.xs[0]-dx/2):0),h/2+(dy?scale*(y-d.ys[0]-dy/2):0)]);
   g.fillStyle=ink;g.fillRect(0,0,w,h);
+  if(origin&&Number.isFinite(scale)){
+    const left=w/2-scale*dx/2,top=h/2-scale*dy/2,span=d.discrete?1:0;
+    g.strokeStyle="#b4e4db80";g.lineWidth=2;g.beginPath();
+    for(let n=1;n<=4;n++){
+      const x=(n-origin.x)*(dx+span)/4;
+      const y=(n-origin.y)*(dy+span)/4;
+      if(x<dx){g.moveTo(left+scale*x,top);g.lineTo(left+scale*x,h-top);}
+      if(y<dy){g.moveTo(left,top+scale*y);g.lineTo(w-left,top+scale*y);}
+    }
+    g.stroke();
+  }
   g.strokeStyle="#c9e8e359";g.lineWidth=1.7;g.beginPath();
   d.edges.forEach((ids,i)=>{
     const type=d.cells[i][2];
@@ -672,7 +735,7 @@ function drawImage(canvas,hist,d){
 }
 
 if(typeof module!=="undefined"&&module.exports){
-  module.exports={info,decode,csv,table,stats,association,neighbors,pair,rankPairs,note,excerpts,
+  module.exports={info,decode,csv,table,stats,association,neighbors,pair,rankPairs,sensitivity,note,excerpts,
     dimensions,pixelStats,exampleCells,exampleTable,exampleNote,respond,phrases};
   return;
 }
@@ -688,9 +751,15 @@ const visible=(id,show)=>{$(id).hidden=!show;};
 const set=(id,text)=>{$(id).textContent=text;};
 const demos=["cells","table","text","image"];
 let session=null,revision=0;
+function clearOffsets(){
+  for(const id of ["offsets","grid-overlay","offset-warning","offset-example"])visible(id,false);
+  for(const id of ["grid-overlay","offset-grid","offset-readout","offset-summary","offset-counts","offset-warning","offset-example"])$(id).replaceChildren();
+  $("offset-example").onclick=null;
+}
 function wipe(){
   revision++;
   session=null;
+  clearOffsets();
   for(const id of ["file","question"])$(id).value="";
   for(const id of ["picture","hist"])$(id).width=$(id).width;
   $("picture").setAttribute("aria-label","Current data visualization");
@@ -766,12 +835,109 @@ function render(){
     row.append(el("dt",key),dd);return row;
   }));
 }
+function scoreLabel(r,compact=false){
+  if(!r.sign)return "0";
+  if(!compact)return signed(r.score);
+  const sign=r.sign<0?"−":"+";
+  const v=Math.abs(r.score);
+  if(v<.0005)return sign+v.toExponential(0);
+  if(v<.01)return sign+v.toFixed(3).slice(1);
+  return sign+v.toFixed(v>=10?1:2);
+}
+function bar(r,largest){
+  const icon=document.createElement("canvas");
+  icon.setAttribute("aria-hidden","true");
+  icon.width=128;icon.height=20;
+  const g=icon.getContext("2d");
+  g.fillStyle="#d1dcd9";g.fillRect(0,9,128,2);
+  if(r.sign){
+    g.fillStyle=r.sign>0?"#087363":"#ae4a32";
+    const length=Math.max(2,Math.round(61*Math.abs(r.score)/largest));
+    g.fillRect(64,5,r.sign*length,10);
+  }
+  g.fillStyle="#344f50";g.fillRect(63,0,2,20);
+  return icon;
+}
+function showOffsets(){
+  const {d,a,b,k,demo}=session;
+  const run=sensitivity(d,a,b,k),{base,rows}=run;
+  const largest=Math.max(Math.abs(run.min),Math.abs(run.max),Number.EPSILON);
+  const symbols=["0","¼","½","¾"];
+  const grid=$("offset-grid"),buttons=[];
+  const pairLabel=d.types[a]+" × "+d.types[b]+" · k="+k;
+  const range=signed(run.min)+" to "+signed(run.max);
+  set("offset-summary",pairLabel+" · Local scores span "+range+".");
+  const stable=rows.every(r=>r.sign===run.anchor);
+  const verdict=stable?(run.anchor===0?"All scores tied.":run.anchor>0?"All 16 scores stayed positive.":"All 16 scores stayed negative."):
+    rows.some(r=>r.sign>0)&&rows.some(r=>r.sign<0)?"Both signs appeared.":"Some placements tied.";
+  const reversed=run.anchor?"Reversals from the original local sign · "+run.changed+"/15 shifts.":"The original local score is tied.";
+  const opposed=run.global?"Opposite to the global sign · "+run.opposed+"/16 placements.":"The global score is tied.";
+  set("offset-counts",verdict+" "+reversed+" "+opposed+(run.ties?" Tied placements · "+run.ties+".":""));
+  if(!run.eligible){
+    set("offset-warning","Low support. "+(base.E<5?"The global expectation is below five. ":"")+
+      (run.weak?run.weak+" of 16 local expectations fall below five (dashed). ":"")+"Treat these signs as descriptive only.");
+    visible("offset-warning",true);
+  }
+  function select(i,focus=false){
+    const r=rows[i];
+    buttons.forEach((btn,j)=>{
+      btn.tabIndex=i===j?0:-1;
+      btn.setAttribute("aria-pressed",String(i===j));
+    });
+    if(focus)buttons[i].focus();
+    const position="x "+r.x+"  ·  y "+r.y;
+    const expected=num(r.expected,3);
+    const label=r.sign>0?"More links":r.sign<0?"Fewer links":"Tied";
+    $("offset-readout").replaceChildren(
+      el("b",position+"  ·  Local "+scoreLabel(r)),
+      el("p",label+" · "+num(base.O)+" observed, "+expected+" expected."));
+    set("grid-overlay","Grid shift · "+position+" · Main scores use x 0, y 0.");
+    visible("grid-overlay",true);
+    drawCells($("picture"),d,a,b,k,r);
+  }
+  grid.append(el("span","y ↓ x →","axis"));
+  for(const label of symbols)grid.append(el("span",label));
+  rows.forEach((r,i)=>{
+    if(i%4===0)grid.append(el("span",symbols[i/4]));
+    const btn=el("button","",(r.sign<0?"negative":r.sign>0?"positive":"tie")+(r.expected<5?" weak":""));
+    btn.type="button";
+    btn.title="x "+r.x+", y "+r.y+" · Local score "+scoreLabel(r)+" · Expected links "+num(r.expected,3)+
+      (r.expected<5?" · Low support":"");
+    btn.setAttribute("aria-label",btn.title);
+    btn.append(bar(r,largest),el("span",scoreLabel(r,true)));
+    btn.onclick=()=>select(i);
+    btn.onkeydown=e=>{
+      const move={ArrowUp:i-4,ArrowDown:i+4,ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:15};
+      if(!Object.hasOwn(move,e.key))return;
+      e.preventDefault();
+      const next=move[e.key];
+      if(next>=0&&next<rows.length)select(next,true);
+    };
+    buttons.push(btn);grid.append(btn);
+  });
+  if(demo){
+    const flip=d.types[a]==="CD4"&&d.types[b]==="Tumor";
+    set("offset-example",flip?"Return to B × CD8 · k=10":"Try a selected reversal example · CD4 × Tumor · k=10");
+    $("offset-example").onclick=()=>{
+      const q=flip?"Check the local background for B and CD8, k=10.":"Check the local background for CD4 and Tumor, k=10.";
+      $("question").value=q;ask(q);
+      $("offset-example").focus();
+    };
+    visible("offset-example",true);
+  }
+  visible("offsets",true);
+  select(0);
+}
 function ask(q){
   if(!session)return;
   const {d}=session,r=respond(d,session,q);
+  const wasMoving=session.moving;
+  session.moving=d.kind==="cells"&&r.local===true;
+  clearOffsets();
   if(!r.refused && (r.a!==session.a||r.b!==session.b||r.k!==session.k)){
     Object.assign(session,{a:r.a,b:r.b,k:r.k});render();
-  }
+  }else if(wasMoving&&!session.moving)drawCells($("picture"),d,session.a,session.b,session.k);
+  if(session.moving)showOffsets();
   const box=$("answer");
   box.lang=r.fa?"fa":"en";box.dir=r.fa?"rtl":"ltr";
   box.className=r.refused?"refusal":"";
@@ -797,7 +963,7 @@ function activate(d,demo){
   const a=demo&&d.kind==="cells"?d.types.indexOf("B"):0;
   const b=demo&&d.kind==="cells"?d.types.indexOf("CD8"):Math.min(1,(d.types||d.columns||[]).length-1);
   const k=d.ks?.includes(10)?10:d.ks?.at(-1);
-  session={d,a,b,k};
+  session={d,a,b,k,demo,moving:false};
   const names=d.types||d.columns?.map(c=>c.name);
   if(names){
     options("first",names,a);options("second",names,b);
@@ -875,7 +1041,7 @@ function reselect(){
   if(d.ks)session.k=d.ks[Number($("knn").value)];
   $("question").value="";
   render();
-  ask(phrases[d.kind][0][1]);
+  ask(phrases[d.kind][session.moving?1:0][1]);
 }
 for(const id of ["first","second","knn"])$(id).onchange=reselect;
 for(const kind of demos)$("sample-"+kind).onclick=()=>load(null,kind);

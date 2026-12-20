@@ -52,12 +52,18 @@ window.addEventListener("DOMContentLoaded",()=>{
   const refresh=()=>{
     const entry=last(),info=box.querySelector(".run-info");
     card.hidden=!box.childElementCount;
+    resend.disabled=!info;
+    if(box.childElementCount&&!info){
+      ready.textContent="Primary answer · checking follow-up";
+      card.classList.remove("refused8");
+    }
     if(!box.childElementCount||!info||!entry||prev===info)return;
     prev=info;count++;
     const data=entry.data;
     const isDraft=Boolean(data.audit&&!entry.review);
     ready.textContent=(data.topic==="refuse"?"Request declined":data.topic==="library"?"Evidence search":isDraft?"Draft ready":entry.finalReport?"Checked report":entry.review?"Review recorded":"Answer ready")+" · "+String(count).padStart(2,"0");
     card.classList.toggle("refused8",data.topic==="refuse");
+    globalThis.FourthExplain8?.install(data,entry.request.question);
     if(data.topic==="library"){
       const label=info.querySelector("span");if(label)label.textContent="Curated sources";
       if(data.references?.length){

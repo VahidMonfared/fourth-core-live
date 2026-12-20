@@ -6,6 +6,8 @@
 
 Does a cell pair stay close in a fourth field of the same tumor? Click **Run P18** to see how the spatial reference changes two signs. **Preview tool** shows the proposed action before a typed request runs. **Search evidence** retrieves a cited passage. The optional language model runs on the device and can choose a second check. Local files provides a separate workspace for public tables, coordinates, images and notes. Never enter confidential data.
 
+* [Move the grid](evidence/v8_offsets.md) · Moving the tile boundaries removed 200 of 258 apparent colorectal reversals and 8 of 22 breast reversals at least once. The observed contacts stayed fixed.
+* [Remove a word](evidence/v8_words.md) · In the P18 answer, choose **Why this tool?** to inspect the classifier and the policy separately.
 * [Question to answer](evidence/v8_route.md) · V8 verified 279 of 300 authored English and Persian requests. The original V5 verified 196 on the same panel. The classifier alone matched 291 tool labels. Of 100 separate mixed-intent prompts, 17 triggered public reads when the agent should have declined.
 * [Three local models](evidence/v6_gpu.md) · Validating and reusing Qwen 3B proposals reduced calls from 152 to ten per 88-task pass. Direct rules completed all cases with less time and GPU energy. [GPU figure](evidence/v8_gpu.pdf)
 * [PubMedQA](evidence/v6_gpu_pqa.md) · Qwen 3B, Qwen 7B and Llama 8B matched 337, 330 and 294 of 500 official labels. [Published comparisons](evidence/v6_global.md) use other prompts and hardware.

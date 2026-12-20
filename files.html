@@ -8,8 +8,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Explore a public spatial field, numeric table, research note or image on your own device with Fourth Core.">
   <title>Local files · Fourth Core</title>
-  <link rel="stylesheet" href="./files.css?v=91647a5a12">
-  <script src="./files.js?v=899d26b22a" defer></script>
+  <link rel="stylesheet" href="./files.css?v=20f2ea88ce">
+  <script src="./files.js?v=f592dbbfaa" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to workspace</a>
@@ -83,6 +83,7 @@
         <div class="plot" id="plot">
           <canvas id="picture" width="1200" height="640" aria-label="Current data visualization" role="img"></canvas>
           <div id="legend"></div>
+            <p id="grid-overlay" hidden></p>
           <div class="pixel-meta" id="pixel-meta" hidden>
             <canvas id="hist" width="520" height="160" role="img" aria-label="Brightness histogram from 0 at left to 255 at right"></canvas>
             <p>Brightness · 0 to 255</p>
@@ -110,6 +111,22 @@
         </div>
         <p id="guide"></p>
         <div id="prompts" aria-label="Suggested questions"></div>
+        <section id="offsets" hidden aria-labelledby="offset-title">
+          <p class="eyebrow">Local check &nbsp; / &nbsp; 16 grid placements</p>
+          <h3 id="offset-title">Does the direction change?</h3>
+          <p id="offset-summary"></p>
+          <p id="offset-guide">Choose x and y shifts in fractions of one tile. Each bar starts at zero. Positive scores point right.</p>
+          <div id="offset-grid" role="group" aria-label="Choose a grid shift" aria-describedby="offset-guide"></div>
+          <div id="offset-readout" role="status" aria-atomic="true"></div>
+          <p id="offset-counts"></p>
+          <p id="offset-warning" hidden></p>
+          <details>
+            <summary>What moved?</summary>
+            <p>The cells and their neighbor links stay fixed. The 4 × 4 grid slides left and up. Tiles cut by the edges stay separate. Each local expectation preserves the type counts inside each tile.</p>
+            <p>The unshifted grid is the top-left choice. The main score and original answer always use that grid. The 16 placements share the same cells, so their counts cannot establish statistical significance.</p>
+          </details>
+          <button type="button" id="offset-example" hidden></button>
+        </section>
         <article id="answer" aria-live="polite" aria-atomic="true"></article>
         <details id="method"><summary>How this result was obtained</summary><p id="trace"></p></details>
       </section>
