@@ -1,5 +1,11 @@
 # Fourth Core
 
+## [Study 13 · Learning from similar errors](https://vahidmonfared.github.io/fourth-core-live/v13.html#memory)
+
+On 500 PubMedQA questions the frozen reader got 404 right. The primary retrieval rule reached 405. A secondary rule selected by development log loss reached 412 (82.4%). Its four-answer lead over the strongest archived single reader was inconclusive. It identified nine of the 55 “maybe” items. The comparison uses a familiar benchmark and cannot establish a world ranking.
+
+[Ask about V9 in English or Persian](https://vahidmonfared.github.io/fourth-core-live/v13.html#ask-results) · [Inspect all ten comparisons](evidence/v13_memory.pdf) · [Paired results](evidence/v13_matched.md) · [Temporal evaluation](evidence/v13_temporal.md) · [Spatial agent](https://vahidmonfared.github.io/fourth-core-live/#question)
+
 ## [Study 12 · Calibrating a biomedical reader](https://vahidmonfared.github.io/fourth-core-live/v12.html)
 
 On 472 previously examined BioASQ questions the calibrated rule made eight corrections with zero losses against the earlier .16 cutoff. Accuracy rose to 415/472 while retaining 98 of 116 “no” cases. On a separate 180-question historical replay the result was 168/180. Try the [compressed decision tree](https://vahidmonfared.github.io/fourth-core-live/student12.html#compression) and inspect the new evidence verifier. The full-coverage PubMedQA result remains 404/500. These tasks are separate from the spatial agent.

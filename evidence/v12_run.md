@@ -72,7 +72,7 @@ python -B scripts/v12_budget.py verify
 
 ## Continuing the GPU study
 
-Resume-GPU-Study.cmd starts the remaining GPU queue and scoring on the prepared laptop when AC is connected. Use only one instance. On this machine the first 220 additional calls reside in .runtime/v12/batches/test_abc as 22 records of ten. The runner checks their identity before reuse. A cutoff partway through a group may require rerunning that group. The script changes no sleep, charger or temperature settings. If working from another machine, recreate the V9 and V11 reader caches, install a CUDA-capable runtime, provide the exact GGUF weights using scripts/v12_fetch.py, and check the pinned local Ollama version and deployment receipt. Use a clean runtime to avoid mixing runs. The two later panels must first be staged using the [BioASQ](v12_external.md) and HealthFC protocols.
+Resume-GPU-Study.cmd starts the remaining GPU queue and scoring on the prepared laptop when AC is connected. Use only one instance. On this machine the first 220 additional calls reside in .runtime/v12/batches/test_abc as 22 records of ten. The runner checks their identity before reuse. A cutoff partway through a group may require rerunning that group. The script changes no sleep, charger or temperature settings. If working from another machine, recreate the V9 and V11 reader caches, install a CUDA-capable runtime, provide the exact GGUF weights using scripts/v12_fetch.py, and check the pinned local Ollama version and deployment receipt. Use a clean runtime to avoid mixing runs. The two later panels must first be staged using the [BioASQ](v12_external.md) and [HealthFC](v12_health.md) protocols.
 
 ~~~powershell
 python -B scripts/v12_resume.py 0

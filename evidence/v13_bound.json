@@ -1,0 +1,69 @@
+{
+  "candidate_union": {
+    "exact": true,
+    "lower": 448,
+    "methods": 18,
+    "missing": 52,
+    "missing_by_class": {
+      "maybe": 37,
+      "no": 6,
+      "yes": 9
+    },
+    "missing_to_target": {
+      "411": 0,
+      "425": 0
+    },
+    "upper": 448
+  },
+  "mixture": {
+    "exact": true,
+    "lower": 408,
+    "missing_to_target": {
+      "411": 3,
+      "425": 17
+    },
+    "upper": 408
+  },
+  "mixture_offsets": {
+    "exact": true,
+    "initial_upper": 438,
+    "leaf_upper_histogram": {
+      "409": 1,
+      "411": 2,
+      "412": 4,
+      "413": 6
+    },
+    "lower": 413,
+    "missing_to_target": {
+      "411": 0,
+      "425": 12
+    },
+    "splits": 12,
+    "upper": 413
+  },
+  "source": {
+    "description": "Test-reference oracle diagnostic only. No new predictions or deployable accuracy.",
+    "key": "939fe566f09017d13b1ca64d2ddfee0bc2374b366048152997669cccedc44d51",
+    "labels": {
+      "maybe": 55,
+      "no": 169,
+      "yes": 276
+    },
+    "log_digits": 12,
+    "n": 500,
+    "observed": {
+      "baseline": 404,
+      "rotation": 404,
+      "rotation_pool": 407
+    },
+    "predictions": "6a74a6571449f35a0b2ba89ca06ea22436e336527c7d9e166c1adf63d238f0b4",
+    "script": "0cd39b2e4b00f0322407df7bbbd40f39a674512a132328522a124b926699f026",
+    "seal": "18024e19786bfd08d387a8a2159dabf4c749982550518aa1b0a1716e7b26f709",
+    "split_limit": 256,
+    "targets": [
+      411,
+      425
+    ],
+    "v12_test": "bf0e48cb7ee17c22165615f67bc7138a72785b53376887313d9f4a28575743ec"
+  }
+}
