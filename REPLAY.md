@@ -1,0 +1,5 @@
+# Portability check
+
+The [replay workflow](https://github.com/VahidMonfared/fourth-core-live/blob/validation-v5/.github/workflows/replay.yml) fetches only predictor code, frozen model parameters and open research data. It does not receive forecast answers. It checks the original releases and computes all rotated lists from cell centers. Only aggregate totals go to the job log. No response, survival or demographic endpoints are used.
+
+Coordinates and cell annotations are from the public [QUICHE dataset](https://doi.org/10.5281/zenodo.14290163), [Ranek et al.](https://doi.org/10.1038/s43018-026-01122-5), including baseline [NeoTRIP](https://doi.org/10.1038/s41586-023-06498-3), and [the stage III colorectal dataset](https://doi.org/10.5281/zenodo.13901180) from [the corresponding paper](https://doi.org/10.1038/s41698-025-00853-5). Both releases use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Label harmonization, field selection, neighbor graphs and the predictive task are modifications for this software test. No original tables or model answers are bundled.

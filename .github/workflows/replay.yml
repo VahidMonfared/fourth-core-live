@@ -1,0 +1,28 @@
+name: Rebuild held-out forecasts from public source tables
+on:
+  push:
+    branches: [validation-v5]
+    paths: ['scripts/v5_replica.py', '.github/workflows/replay.yml']
+permissions: {}
+jobs:
+  reproduce:
+    if: github.repository == 'VahidMonfared/fourth-core-live' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Fetch just the portable predictor and its weights
+        run: |
+          set -eu
+          mkdir -p tests scripts results data/v5
+          for f in scripts/v5_replica.py scripts/v5_fetch.py results/v5_model_{1,2,3}.json; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/VahidMonfared/fourth-core-live/$GITHUB_SHA/$f" -o "$f"
+          done
+          python3 -m venv .env
+          .env/bin/python -m pip install -q "numpy==1.26.4" "pandas==2.3.1" "scipy==1.15.3" "h5py==3.15.1" "requests>=2.32,<3"
+      - name: Verify and recompute each cohort without an answer key
+        run: |
+          set -eu
+          for source in nt crc spain stanford; do
+            .env/bin/python -u scripts/v5_fetch.py "$source"
+            .env/bin/python -B -u scripts/v5_replica.py "$source"
+          done
