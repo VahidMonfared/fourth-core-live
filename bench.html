@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Compare bilingual task completion, three local GPU planners and abstract reading in Fourth Core. Explore observed time, GPU energy and illustrative costs.">
+  <title>Benchmarks · Fourth Core</title>
+  <link rel="stylesheet" href="./bench.css?v=2194629e98">
+  <link rel="stylesheet" href="./results8.css?v=e1f00295e7">
+  <script src="./results8.js?v=c68ac942a4" defer></script>
+  <script src="./bench.js?v=ff68978446" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to benchmarks</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="./index.html">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="35" height="35">
+          <g fill="currentColor"><circle cx="10" cy="10" r="8"/><circle cx="29" cy="10" r="8"/><circle cx="10" cy="29" r="8"/></g>
+          <circle cx="29" cy="29" r="8" fill="none" stroke="#cd5941" stroke-width="2.5"/><circle cx="29" cy="29" r="2.8" fill="#cd5941"/>
+        </svg>
+        Fourth Core
+      </a>
+      <nav aria-label="Fourth Core">
+        <a href="./index.html">Workspace</a>
+        <a href="./files.html">Local files</a>
+        <a href="./validation.html">Validation</a>
+        <a href="#main" aria-current="page">Benchmarks</a>
+      </nav>
+      <span class="edition">V8 &nbsp; / &nbsp; Research only</span>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap">
+    <div class="intro">
+      <div>
+        <p class="tag">Fourth Core &nbsp; / &nbsp; Recorded experiments</p>
+        <h1>Where does a model <em>help?</em></h1>
+        <p>Follow a question from routing to tool execution. Then compare how three local models read research abstracts. Each test has its own inputs and scoring rules.</p>
+      </div>
+      <div class="jump">
+        <a href="#latest"><span>01</span> Bilingual requests</a>
+        <a href="#gpu"><span>02</span> Tool workflows</a>
+        <a href="#reading"><span>03</span> Paper reading</a>
+        <a href="#cost"><span>04</span> Time &amp; cost</a>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to inspect the recorded comparisons. All data links below remain available.</noscript>
+
+    <section id="latest" aria-labelledby="title8">
+      <div class="topline"><div><p class="tag">V8 &nbsp; / &nbsp; Final bilingual evaluation</p>
+      <h2 id="title8">Which requests survived every check?</h2></div>
+      <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v8_route.md">Methods and limitations ↗</a></div>
+      <p>Four versions received the same 300 requests, written by two AI assistants before scoring. Each case required the right action, matching visible evidence and a stop for human review. A refusal had to read zero tissue fields.</p>
+      <div id="wait8" class="wait" role="status">Verifying the current report…</div>
+      <div id="current8" hidden>
+        <div class="paper">
+          <div class="lead8">
+            <div class="chart8">
+              <div class="head"><span class="tag">Verified tasks</span>
+              <select id="slice8" aria-label="Filter verified tasks"><option value="0">All requests</option><option value="1">English</option><option value="2">Persian</option><option value="3">Case tools</option><option value="4">Refusals</option></select></div>
+              <div id="rows8" aria-live="polite"></div>
+            </div>
+            <article>
+              <div class="call8"><b>93%</b><strong>verified from question to answer</strong></div>
+              <p>279 of 300 passed. The 95% Wilson interval spans 89.5% to 95.4%. The 95% target was missed by six requests.</p>
+              <div class="call8"><b>97%</b><strong>correct tool suggestions</strong></div>
+              <p>The 842 KiB classifier matched 291 intent labels. Quantization preserved all 300 label choices. A tool suggestion alone cannot approve a report.</p>
+            </article>
+          </div>
+          <details><summary>Precision, recall and F1 by action</summary><div id="measures8"></div><p>The two refusal categories share one action. One out-of-scope prompt triggered a public tissue read. No held-out field was available during testing.</p></details>
+        </div>
+        <div class="paper">
+          <div class="head"><h3>When the classifier and the action disagree</h3>
+            <div class="switch"><button id="single8" aria-pressed="true">Single requests</button><button id="mix8" aria-pressed="false">Mixed requests</button></div></div>
+          <p id="note8" aria-live="polite"></p><div id="map8"></div>
+          <p class="note" id="legend8"></p>
+          <p class="note">Exploratory analysis after scoring. The controller already uses the classifier, so the two choices are dependent. Agreement cannot replace approval.</p>
+        </div>
+      </div>
+      <p class="note"><a href="./evidence/v8_route.json">Aggregate scores</a> &nbsp; · &nbsp; <a href="./evidence/v8_agreement.json">Agreement audit</a> &nbsp; · &nbsp; <a href="#routing">Earlier 150 and 200 request panels ↓</a> &nbsp; · &nbsp; <a href="./index.html#question">Try the agent ↗</a></p>
+    </section>
+    <section id="routing" aria-labelledby="routing-title">
+      <div class="topline">
+        <div>
+          <p class="tag">01 A &nbsp; / &nbsp; Earlier V6 panel</p>
+          <h2 id="routing-title">Did the whole request succeed?</h2>
+        </div>
+        <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v6_route.md">Routing protocol ↗</a>
+      </div>
+      <p>Both versions received the same 150 new, independently authored requests. An allowed question needed the right case, tool, evidence and a stop for human review. A refusal needed a closed session with no tissue reads.</p>
+      <div id="route-wait" class="wait" role="status">Loading paired scores…</div>
+      <div id="route-body" hidden>
+        <div class="hero" id="paired"></div>
+        <div class="paper">
+          <div class="head">
+            <h3>Which requests were harder?</h3>
+            <div class="switch" role="group" aria-label="Request breakdown">
+              <button type="button" id="language" aria-pressed="true">Language</button>
+              <button type="button" id="action" aria-pressed="false">Task</button>
+            </div>
+          </div>
+          <div id="slices" aria-live="polite"></div>
+          <details><summary>Route selection and model size</summary><div id="route-detail"></div></details>
+        </div>
+      </div>
+      <p class="note"><a href="./evidence/v6_route.json" download>Routing results ↓</a> &nbsp; · &nbsp; These software tests cover individual requests about the study. They do not measure clinical accuracy, file analysis or conversations with clinicians.</p>
+    </section>
+
+    <section id="followup" aria-labelledby="follow-title" hidden>
+      <div class="topline">
+        <div>
+          <p class="tag">01 B &nbsp; / &nbsp; V7 prospective follow-up</p>
+          <h2 id="follow-title">What changed on a fresh panel?</h2>
+        </div>
+        <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v7_route.md">Follow-up methods ↗</a>
+      </div>
+      <p>V5, V6 and V7 received the same 200 new requests after the V7 implementation was locked. Compare versions within this panel. The original V6 result above used a different set of 150 prompts.</p>
+      <div class="paper fresh">
+        <div class="head">
+          <h3>V7 verified task success</h3>
+          <div class="switch" role="group" aria-label="V7 paired reference">
+            <button id="old6" aria-pressed="true" type="button">Against V6</button>
+            <button id="old5" aria-pressed="false" type="button">Against V5</button>
+          </div>
+        </div>
+        <div id="follow-result" aria-live="polite"></div>
+        <div id="stress" aria-live="polite"></div>
+        <details><summary>All three versions by language and task</summary><div id="follow-table"></div></details>
+      </div>
+      <p class="note"><a href="./evidence/v7_route.json" download>V7 aggregate data ↓</a> &nbsp; · &nbsp; <a href="./evidence/v7_route.md" download>Follow-up report ↓</a></p>
+    </section>
+
+    <section id="gpu" aria-labelledby="gpu-title">
+      <div class="topline">
+        <div>
+          <p class="tag">02 &nbsp; / &nbsp; Live MCP tools · recorded runs</p>
+          <h2 id="gpu-title">Who should choose the next step?</h2>
+        </div>
+        <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v6_gpu.md">Controller methods ↗</a>
+      </div>
+      <p>Replay 64 permitted reviews and 24 negative controls with the same read-only tools. Every setup enforces access checks. The three passes repeat the same tasks with a different execution order.</p>
+      <div id="gpu-wait" class="wait" role="status">Loading controller measurements…</div>
+      <div class="paper" id="gpu-body" hidden>
+        <div class="head">
+          <div class="switch" role="group" aria-label="Workflow policy">
+            <button type="button" id="raw" aria-pressed="true">Planner</button>
+            <button type="button" id="both" aria-pressed="false">Verify + reuse</button>
+            <button type="button" id="rules" aria-pressed="false">Rules only</button>
+          </div>
+          <p id="hardware" class="note"></p>
+        </div>
+        <p id="policy"></p>
+        <div id="workflow" aria-live="polite"></div>
+        <details>
+          <summary>Denials, corrections and tool checks</summary>
+          <div id="safety"></div>
+        </details>
+        <div class="links">
+          <a href="./evidence/v8_gpu.pdf">Download full comparison ↗</a>
+          <a href="#cost">Compare resource use ↓</a>
+          <a href="./validation.html#systems">Earlier five-workflow test →</a>
+        </div>
+      </div>
+      <p class="note"><a href="./evidence/v6_gpu.json" download>Controller data ↓</a> &nbsp; · &nbsp; Median across three passes. The ranges show observed minima and maxima. Repetition measures run variation on one laptop.</p>
+    </section>
+
+    <section id="reading" aria-labelledby="reading-title">
+      <div class="topline">
+        <div>
+          <p class="tag">03 &nbsp; / &nbsp; PubMedQA · PQA-L</p>
+          <h2 id="reading-title">Can a reader recognize uncertainty?</h2>
+        </div>
+        <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v6_gpu_pqa.md">Reading methods ↗</a>
+      </div>
+      <p>All 500 official questions count. Each reader sees the question and abstract excerpts and chooses yes, no or maybe in one call. The task uses no study tools. The public split was already used in V5, so this comparison is exploratory.</p>
+      <div id="pqa-wait" class="wait" role="status">Loading sealed reader results…</div>
+      <div id="pqa-body" hidden>
+        <div class="paper">
+          <div class="head">
+            <h3>Correct answers by reference label</h3>
+            <label class="inline" for="label">Show
+              <select id="label">
+                <option value="all">All questions</option>
+                <option value="yes">Reference yes</option>
+                <option value="no">Reference no</option>
+                <option value="maybe">Reference maybe</option>
+              </select>
+            </label>
+          </div>
+          <div id="pqa-chart" aria-live="polite"></div>
+        </div>
+        <div class="paper">
+          <div class="head">
+            <h3>Did they miss the same questions?</h3>
+            <label class="inline" for="duo">Pair <select id="duo"></select></label>
+          </div>
+          <div id="overlap" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="note"><a href="./evidence/v6_gpu_pqa.json" download>Local reader data ↓</a> &nbsp; · &nbsp; A forced-choice label checks one aspect of reading. It cannot establish a free-text hallucination rate or a medical safety guarantee.</p>
+      <div class="paper references">
+        <div class="head">
+          <h3>Published scores on the same split</h3>
+          <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v6_global.md">Source notes ↗</a>
+        </div>
+        <p>Published methods vary in training, prompt design and number of calls. We did not rerun those models. These are descriptive comparisons, with no paired tests or estimates of commercial GPU costs.</p>
+        <div id="ref-wait" class="wait" role="status">Loading references…</div>
+        <div id="ref-body" hidden>
+          <label id="ref-picker" class="inline" for="reference" hidden>Published reference <select id="reference"></select></label>
+          <div id="ref-compare" aria-live="polite"></div>
+          <details><summary>All published protocols and sources</summary><div id="references"></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="cost" aria-labelledby="cost-title">
+      <div class="topline">
+        <div>
+          <p class="tag">04 &nbsp; / &nbsp; Laptop measurements</p>
+          <h2 id="cost-title">What does each run use?</h2>
+        </div>
+        <label class="inline" for="workload">Workload <select id="workload" disabled></select></label>
+      </div>
+      <p>Each run loads one local quantized model. Warm time and gross GPU energy include cooling waits. The GPU counter includes other board activity and excludes CPU and whole-laptop power.</p>
+      <p id="cost-wait" class="wait" role="status">Waiting for a measured workload…</p>
+      <div id="cost-body" hidden>
+        <div class="paper">
+          <div class="head">
+            <h3 id="resource-head"></h3>
+            <label class="inline" for="metric">Measure
+              <select id="metric">
+                <option value="seconds">Warm wall time</option>
+                <option value="wh">GPU board energy</option>
+                <option value="power">Average board power</option>
+                <option value="p95_ms">95th percentile delay</option>
+                <option value="peak_mib">Sampled peak GPU memory</option>
+                <option value="peak_c">Sampled peak temperature</option>
+                <option value="cooling_seconds">Cooling time</option>
+                <option value="calls">Model calls</option>
+              </select>
+            </label>
+          </div>
+          <div id="bars" aria-live="polite"></div>
+          <details>
+            <summary>Startup, memory placement and response times</summary>
+            <div id="resource-details"></div>
+          </details>
+        </div>
+        <div class="estimate">
+          <div class="head">
+            <div>
+              <p class="tag">What if &nbsp; / &nbsp; User-supplied prices</p>
+              <h3>Estimate a repeat workload</h3>
+            </div>
+            <button type="button" id="reset">Reset rates &amp; runs</button>
+          </div>
+          <div class="prices">
+            <label for="runs">Full runs<input id="runs" type="number" min="1" max="1000000" step="1" value="1" inputmode="numeric"></label>
+            <label for="fee">USD per 1,000 model calls<input id="fee" type="number" min="0" max="1000000" step="any" value="0" inputmode="decimal"></label>
+            <label for="price">USD per kWh<input id="price" type="number" min="0" max="1000000" step="any" value="0" inputmode="decimal"></label>
+          </div>
+          <div id="estimates" aria-live="polite"></div>
+          <p class="note">These local runs incurred no paid inference fee. Use zero for any fee you do not pay. Estimates add a hypothetical call fee to GPU electricity, assuming repeated warm runs. Startup, other hardware, labor and hosting are excluded.</p>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p>Recorded results only. No questions or patient records are processed on this page.</p>
+      <a href="./files.html">Try the local file tools →</a>
+    </footer>
+  </main>
+</body>
+</html>

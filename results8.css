@@ -1,0 +1,28 @@
+#latest .paper {padding:clamp(1rem,2.6vw,2.1rem)}
+.lead8 {display:grid;grid-template-columns:1.3fr 1fr;gap:1.8rem;align-items:start}
+.chart8 {padding:1.45rem;border-radius:.92rem;background:#102b31;color:#fffefa}
+.chart8 select {width:auto;max-width:100%;font-size:.9rem;margin:0;color:#123638;background:#f7faf7;padding:.46rem .7rem;border:0;border-radius:.4rem}
+.chart8 .tag{color:#6fe4c6}
+.result8-row {display:grid;align-items:center;gap:.9rem;grid-template-columns:1.5rem 1fr 4.7rem 3.4rem;margin-top:1.1rem;font-size:.9rem}
+.result8-row span,.result8-row b {text-align:right;white-space:nowrap}
+.result8-row div {height:.66rem;background:#375158;border-radius:.3rem}
+.result8-row i {display:block;height:100%;background:#a4bcc0;border-radius:.3rem}
+.result8-row:last-child i {background:#60e1c4}
+.result8-row:last-child {color:#77ecd2}
+.call8 {display:flex;align-items:baseline;gap:1rem}
+.call8 b {font:400 clamp(2rem,4vw,3.55rem)/1.05 var(--serif);letter-spacing:-.04em;color:var(--teal);flex-shrink:0}
+.call8 strong {font-size:1rem;line-height:1.35}
+.lead8 article p {line-height:1.5;color:#405957;margin:.5rem 0 1rem;font-size:.94rem}
+#latest details {margin-top:1rem}
+.tbl8 {overflow-x:auto;margin-top:.5rem}
+.tbl8 table {width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl8 th,.tbl8 td {white-space:nowrap;text-align:right;padding:.6rem;border-bottom:1px solid #dce5df}
+.tbl8 th:first-child {text-align:left}
+.mosaic8 {display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin:1.1rem 0}
+.mosaic8 strong,.mosaic8 span {font-size:.87rem}
+.group8 {display:grid;grid-template-columns:repeat(auto-fill,minmax(.68rem,1fr));gap:.2rem;margin:.6rem 0}
+.group8 i {display:block;border-radius:2px;background:#8dbab0;aspect-ratio:1}
+.group8 .error8 {background:#c3502b}
+#latest .note {margin:.7rem 0}
+@media(max-width:840px){.lead8{grid-template-columns:1fr;gap:1rem}.mosaic8{grid-template-columns:1fr;gap:.65rem}}
+@media(max-width:470px){.result8-row{grid-template-columns:1.4rem 1fr 4.2rem 3.2rem;font-size:.78rem;gap:.4rem}.chart8{padding:1rem}.group8{grid-template-columns:repeat(auto-fill,minmax(.55rem,1fr))}}

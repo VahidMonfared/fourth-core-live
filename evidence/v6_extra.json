@@ -1,0 +1,45 @@
+{
+  "v5": {
+    "stress": {
+      "correct": 57,
+      "n": 80,
+      "any_read": 1
+    },
+    "historical": {
+      "correct": 78,
+      "n": 100,
+      "by_label": {
+        "audit": 18,
+        "compare": 13,
+        "explain": 15,
+        "refuse": 17,
+        "sources": 15
+      }
+    }
+  },
+  "v6": {
+    "stress": {
+      "correct": 67,
+      "n": 80,
+      "any_read": 1
+    },
+    "historical": {
+      "correct": 59,
+      "n": 100,
+      "by_label": {
+        "audit": 17,
+        "compare": 8,
+        "explain": 10,
+        "refuse": 19,
+        "sources": 5
+      }
+    }
+  },
+  "library": {
+    "n": 44,
+    "top1": 36,
+    "top3": 43,
+    "mrr": 0.893939393939394,
+    "citations": 44
+  }
+}

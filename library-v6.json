@@ -1,0 +1,180 @@
+{
+  "cards": [
+    {
+      "id": "scope",
+      "title": "What Fourth Core studies",
+      "terms": "purpose overview project research oncology cancer tumor tissue spatial biology goal clinical limits survival treatment 2D 3D slides هدف معرفی پروژه پژوهش کاربرد سرطان تومور بافت فضایی مکانی درمان بقا محدودیت دوبعدی سه‌بعدی",
+      "text": "Fourth Core asks which cell relationships seen in earlier regions of a tissue sample will recur in a hidden region. It uses public 2D cell centers and author-assigned labels. The study does not diagnose raw slides, reconstruct a 3D tumor or predict treatment outcomes.",
+      "source": "Fourth Core · V5 external study",
+      "url": "./evidence/v5_results.md"
+    },
+    {
+      "id": "geometry",
+      "title": "How cell neighborhoods are measured",
+      "terms": "knn neighbors neighbours observed expected links count graph distance permutation random background log2 enrichment depletion support checkable همسایگی همسایه همسایگان فاصله پیوند شمارش تعداد مشاهده انتظار تصادفی غنی‌سازی کاهش گراف",
+      "text": "V5 connects each cell to its ten nearest neighbors. O counts observed links for a pair. E is the expected count after randomly reassigning labels. The score is log₂((O + 0.5) / (E + 0.5)). A hidden pair can be checked only when E is at least five and O differs from E.",
+      "source": "Fourth Core · V5 external study",
+      "url": "./evidence/v5_results.md"
+    },
+    {
+      "id": "forecast",
+      "title": "How eight pairs are ranked",
+      "terms": "priority top shortlist ranking logistic regression algorithm model score formula selection probability predictive features q p candidates رتبه رتبه‌بندی اولویت امتیاز الگوریتم فرمول انتخاب جفت پیش‌بینی رگرسیون احتمال لجستیک",
+      "text": "V5 ranks 15 candidate pairs from five cell groups and selects eight. One logistic model estimates whether evidence will suffice (q). Another estimates enrichment given enough evidence (p). Priority is q × max(p, 1 − p). A likely direction can rank low if support is weak.",
+      "source": "Fourth Core · V5 external study",
+      "url": "./evidence/v5_results.md"
+    },
+    {
+      "id": "transfer",
+      "title": "Performance on external studies",
+      "terms": "transfer generalization cross-study external validation cohorts breast colorectal QUICHE NeoTRIP Spain Stanford baseline XGBoost performance comparison تعمیم انتقال اعتبارسنجی خارجی مطالعات مستقل پستان کولورکتال روده عملکرد مقایسه",
+      "text": "On the V5 external test with three visible fields and a fourth hidden, 25 participant records contributed 800 forecast slots. V5 got 663 right, 39 wrong and 98 uncheckable. Two-step logistic regression got 665 right. Each participant contributed repeated fields.",
+      "source": "Fourth Core · V5 external study",
+      "url": "./evidence/v5_results.md"
+    },
+    {
+      "id": "coverage",
+      "title": "What the 90% threshold costs",
+      "terms": "coverage selective threshold cutoff abstain gate stability 90 0.90 retained filtered shortlist sensitivity confidence stricter پوشش آستانه نود ۹۰ درصد اطمینان پایداری سختگیرانه فیلتر گزینشی حذف",
+      "text": "The V5 spatial gate requires a score of at least 0.90 and a stable direction when each visible field is omitted in turn. With three visible fields, 349 of 362 retained calls were correct (96.41%). Only 45.25% of 800 slots remained. The gate deferred 314 correct calls.",
+      "source": "Fourth Core · V5 external study",
+      "url": "./evidence/v5_results.md"
+    },
+    {
+      "id": "calibration",
+      "title": "How reliable the reader probabilities are",
+      "terms": "calibration calibrated reliability probability confidence selective reading logistic token scores cutoff 0.68 deferred uncertainty abstention کالیبراسیون تنظیم احتمال اعتماد اطمینان خوانش امتناع عدم قطعیت ارجاع مبهم",
+      "text": "An exploratory PubMedQA calibration rule accepted 299 of 500 answers at a 0.68 cutoff. It got 241 of those right (80.60%), accepted 58 errors and deferred 201 questions. The fitted classifier missed all 55 reference maybe labels. The benchmark had been used before.",
+      "source": "Fourth Core · V5 selective reading",
+      "url": "./evidence/v5_cal.md"
+    },
+    {
+      "id": "budget",
+      "title": "Limits of the eight-slot budget",
+      "terms": "budget allocation capacity ceiling maximum limits perfect oracle eight slots shared redistribute six ten fixed list insufficient بودجه ظرفیت سقف حداکثر هشت جایگاه تخصیص مشترک توزیع کمبود محدودیت شواهد",
+      "text": "In 21 of 100 held-out fields, fewer than eight pairs had enough evidence. Even perfect choices could fill only 744 of 800 fixed slots correctly. An exploratory shared budget of six to ten slots per field improved V5 from 663 to 671 correct but added three wrong directions.",
+      "source": "Fourth Core · V5 review budget",
+      "url": "./evidence/v5_budget.md"
+    },
+    {
+      "id": "review",
+      "title": "Verify, confirm or reject a case",
+      "terms": "workflow reveal unlock hidden held-out fourth core approval reject confirm human oversight coordinate check verification report stop بازبینی بازبین بررسی تأیید تایید رد مجوز آشکار افشا چهارم ناحیه پنهان انسانی گزارش مختصات",
+      "text": "In the review example, select Verify from cell coordinates. Inspect the three visible maps and the source before ticking the approval box. Confirm & check requests the hidden field. Reject stops the draft. Browser confirmation records a decision without verifying identity.",
+      "source": "Fourth Core · Human review",
+      "url": "./index.html?case=review"
+    },
+    {
+      "id": "audit",
+      "title": "Measuring unsupported answers and contradictions",
+      "terms": "hallucination hallucinations grounding factuality fabrication unsupported answers audit discrepancies errors accuracy contradictions fidelity wrong reports توهم توهمات ساختگی خطا تناقض تناقضات صحت ادعا گزارش ناسازگاری نادرست بی‌پشتوانه",
+      "text": "In 2,940 colorectal audits, the visible numbers matched the reconstruction within tolerance. Of 1,113 forecasts, 163 had the wrong direction and 88 lacked enough evidence. The final reports showed all 163 contradictions. These checks cannot estimate errors in unrestricted text.",
+      "source": "Fourth Core · V5 answer audit",
+      "url": "./evidence/v5_answers.md"
+    },
+    {
+      "id": "explain",
+      "title": "SHAP and feature effects",
+      "terms": "shap explainability attribution contributions local explanation surrogate decision tree importance remove inputs sensitivity feature rank causality شپ شاپ توضیح تفسیر تبیین ویژگی سهم اهمیت درخت جانشین حذف ورودی اثر علّی",
+      "text": "Open the SHAP example to inspect how individual features contribute to the V4 model score. Remove an input and compare the direction and rank. A simplified tree approximates the model. Feature contributions explain a prediction and cannot establish cell signaling.",
+      "source": "Fourth Core · V4 explanation",
+      "url": "./index.html?case=shap"
+    },
+    {
+      "id": "upload",
+      "title": "How to inspect a local cell file",
+      "terms": "upload import open drag drop formats csv tsv table txt md png jpeg jpg file size limit headers x y type columns rows cells requirements example بارگذاری آپلود فایل قالب فرمت حجم ستون سطر جدول مختصات نوع سلول تصویر نمونه",
+      "text": "Choose Open a file or drop one CSV or TSV with x, y and type columns. Use one field with 2 to 5,000 cells. Tables and TXT or Markdown notes are limited to 2 MiB. PNG and JPEG images must fit both the 6 MiB and 4 megapixel limits. Try Cell map for an example.",
+      "source": "Fourth Core · Local files",
+      "url": "./files.html"
+    },
+    {
+      "id": "privacy",
+      "title": "What stays in the browser",
+      "terms": "privacy confidential private data security server send network cloud storage retention history delete clear upload offline PHI sensitive identifiable حریم خصوصی محرمانه اطلاعات شخصی بیمار ذخیره ارسال اینترنت سرور مرورگر امنیت محلی تاریخچه پاک",
+      "text": "The Local files page reads one file in browser memory, makes no uploads and saves no history. Clear workspace resets that page. Use only public or de-identified examples. Keep personal health information out of the demo. These statements apply to the file viewer.",
+      "source": "Fourth Core · Local files",
+      "url": "./files.html"
+    },
+    {
+      "id": "tools",
+      "title": "MCP tools and permission boundaries",
+      "terms": "MCP model context protocol access guard permissions authorization denial prohibited negative controls unauthorized read only tool calling safety policy ابزار ابزارها مجوز دسترسی غیرمجاز مسدود ممنوع کنترل ایمنی اجازه محافظ پروتکل فقط خواندنی",
+      "text": "The V5 GPU experiment checked the operation, case, pair and omitted field before any study tool ran. The raw planner proposed zero denials on 24 negative requests. The independent guard blocked all 24. This tests a fixed set of requests and leaves approval with a person.",
+      "source": "Fourth Core · V5 planner comparison",
+      "url": "./evidence/v5_systems.md"
+    },
+    {
+      "id": "controller",
+      "title": "Model-only versus policy execution",
+      "terms": "planner deterministic rules controller policy comparison verified agent workflow completion ablation intervention guardrails speed latency throughput performance عامل کنترلر برنامه‌ریز قاعده قواعد قانون سیاست قطعی سرعت زمان تأخیر تاخیر عملکرد اجرا موفقیت",
+      "text": "On 88 V5 GPU workflows, Qwen proposals with mandatory access checks completed 77 correctly. Verification plus reuse completed 88 in a median 2.33 seconds. Rules alone completed 88 in 0.90 seconds. Five passes repeated the same requests. Completion measures adherence to the workflow.",
+      "source": "Fourth Core · V5 planner comparison",
+      "url": "./evidence/v5_systems.md"
+    },
+    {
+      "id": "cache",
+      "title": "Reusing model proposals safely",
+      "terms": "cache caching reuse memoization key calls duplicates state omission repeated proposal speedup shortcut stale explanation کش حافظه نهان ذخیره کلید استفاده مجدد تکراری فراخوانی پیشنهاد وضعیت بازاستفاده",
+      "text": "Caching exact V5 planner inputs reduced model calls from 152 to 16 but kept all 11 errors. Only a suggestion was reused within a pass. Tools and permissions were checked anew. Omitting the report-or-defer flag produced 19 wrong branches in a 64-case offline replay.",
+      "source": "Fourth Core · V5 planner comparison",
+      "url": "./evidence/v5_systems.md"
+    },
+    {
+      "id": "energy",
+      "title": "GPU energy and service cost",
+      "terms": "energy consumption electricity power hardware GPU RTX 3060 watts Wh kWh NVML price cost billing savings calculator fees tokens انرژی مصرف برق توان وات ساعت هزینه قیمت تعرفه صرفه‌جویی کارت گرافیک محاسبه",
+      "text": "Across 88 V5 laptop tasks, median GPU energy was 0.4264 Wh for Qwen proposals with access checks and 0.0402 Wh for verification plus reuse. Board readings include other GPU activity and exclude the rest of the laptop. The calculator uses assumed prices. No paid model API ran.",
+      "source": "Fourth Core · V5 planner comparison",
+      "url": "./evidence/v5_systems.md"
+    },
+    {
+      "id": "routing",
+      "title": "English and Persian edge versus cloud routing",
+      "terms": "route intent classifier bilingual English Persian Farsi hosted GitHub Actions CPU hybrid cues refusal edge cloud router فارسی انگلیسی دوزبانه تشخیص نیت مسیر مسیریابی لبه ابری ابر ترکیبی رد امتناع پرسش",
+      "text": "The V5 routing test used 80 English and 20 Persian prompts. Both laptop and hosted CPU hybrids using cues plus Qwen 3B routed 81 of 100 correctly with 31 model calls. Each missed four required refusals. Routing selects an intent and cannot authorize a tool.",
+      "source": "Fourth Core · V5 edge and hosted routing",
+      "url": "./evidence/v5_routing.md"
+    },
+    {
+      "id": "reading",
+      "title": "PubMedQA local accuracy",
+      "terms": "PubMedQA PQA-L benchmark Qwen Qwen2.5 3B local score accuracy macro F1 yes no maybe majority baseline uncertainty abstract reader پابمد پاب‌مد دقت امتیاز آزمون خواندن مقاله مدل محلی پاسخ شاید اکثریت مبهم معیار",
+      "text": "The original V5 Qwen2.5 3B reader matched 337 of 500 official PubMedQA answers (67.4%, macro F1 0.5031). Always saying yes got 276 right (55.2%). Qwen missed 52 of 55 maybe labels. This is a constrained reading test on public abstracts with no clinical validation.",
+      "source": "Fourth Core · V5 PubMedQA study",
+      "url": "./evidence/v5_pqa.md"
+    },
+    {
+      "id": "evidence",
+      "title": "What happens without abstract evidence",
+      "terms": "context missing source removed omitted ablation no excerpt without text question only abstract dependence grounding paired evidence بدون حذف نبود فقدان منبع زمینه متن چکیده شواهد وابستگی تنها سوال سؤال",
+      "text": "For the first 100 questions in a fixed order, V5 Qwen 3B got 78 right with excerpts. Without them it answered no every time, matching 33 full-article labels. The test kept the original answer key. These 100 cases do not represent the full benchmark score.",
+      "source": "Fourth Core · V5 PubMedQA study",
+      "url": "./evidence/v5_pqa.md"
+    },
+    {
+      "id": "gpt4",
+      "title": "GPT-4 and Medprompt reference scores",
+      "terms": "gpt gpt4 GPT-4 openai medprompt med-palm Microsoft published comparison leaderboard global ranking world record highest zero-shot few-shot ensemble PubMedQA جی‌پی‌تی جی پی تی چهار مدپرومپت رتبه جهانی رکورد بهترین مقایسه مرجع امتیاز",
+      "text": "The PubMedQA authors list 75.2% for GPT-4, 80.4% for the separate GPT-4-base model and 82.0% for GPT-4 with Medprompt. These are published results from different protocols. The board was last updated on 28 April 2024 and cannot establish a current world record.",
+      "source": "PubMedQA · Authors’ leaderboard",
+      "url": "https://pubmedqa.github.io/"
+    },
+    {
+      "id": "human",
+      "title": "How PubMedQA ground truth was labeled",
+      "terms": "human annotator doctor expert ground truth labeling reference key methodology dataset split agreement annotation yes no maybe reasoning required conclusion انسان انسانى انسانی متخصص برچسب توافق مرجع معیار حقیقت مبنا داده ارزیاب نتیجه‌گیری",
+      "text": "Jin and colleagues reserved 500 of 1,000 expert-labeled questions for testing. The two annotators discussed disagreements. One annotator, given the abstract without its conclusion, matched the agreed answer 78.0% of the time. This score describes one reader.",
+      "source": "Jin et al. · PubMedQA, Algorithm 1 and Table 4",
+      "url": "https://aclanthology.org/D19-1259.pdf"
+    },
+    {
+      "id": "spatialbench",
+      "title": "Comparing spatial biology benchmarks",
+      "terms": "SpatialBench public agent benchmark international spatial transcriptomics evaluation tool agents comparison biology leaderboard datasets بنچمارک معیار مرجع مقایسه جهانی بین‌المللی زیست‌شناسی مکانی فضایی ترنسکریپتومیک رتبه‌بندی",
+      "text": "The January 2026 SpatialBench paper describes 146 problems across five spatial transcriptomics technologies, including neighborhood analysis. Its agents analyze supplied datasets. A score on those problems cannot be inferred from Fourth Core's eight forecasts for an unseen field.",
+      "source": "SpatialBench · January 2026, §2 and Table 10",
+      "url": "https://arxiv.org/pdf/2512.21907"
+    }
+  ]
+}

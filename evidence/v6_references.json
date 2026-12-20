@@ -1,0 +1,74 @@
+[
+  {
+    "short": "Majority",
+    "name": "Always answer yes",
+    "accuracy_pct": 55.2,
+    "protocol": "Jin et al. (2019), Table 5. Constant majority label.",
+    "url": "https://aclanthology.org/D19-1259.pdf",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "MedGemma 4B",
+    "name": "MedGemma 4B",
+    "accuracy_pct": 73.4,
+    "protocol": "Sellergren et al. (2026), Table 2. Medical model trained with PubMedQA examples.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668717/",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "GPT-4",
+    "name": "GPT-4 (released model)",
+    "accuracy_pct": 75.2,
+    "protocol": "Nori et al. (April 2023), Table 5. Direct prompt, zero-shot column.",
+    "url": "https://arxiv.org/pdf/2303.13375",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "Human",
+    "name": "One human annotator",
+    "accuracy_pct": 78,
+    "protocol": "Jin et al. (2019), Table 4. Abstract without conclusion, scored against agreed labels.",
+    "url": "https://aclanthology.org/D19-1259.pdf",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "GPT-4o",
+    "name": "GPT-4o",
+    "accuracy_pct": 78.4,
+    "protocol": "Sellergren et al. (2026), Table 2. Text evaluation by the MedGemma team.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668717/",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "GPT-4-base",
+    "name": "GPT-4-base",
+    "accuracy_pct": 80.4,
+    "protocol": "Nori et al. (April 2023), Table 5. Separate base model, zero-shot column.",
+    "url": "https://arxiv.org/pdf/2303.13375",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "o3",
+    "name": "OpenAI o3",
+    "accuracy_pct": 80.8,
+    "protocol": "Sellergren et al. (2026), Table 2. Text evaluation in the published journal version.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668717/",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "Med-PaLM 2",
+    "name": "Med-PaLM 2",
+    "accuracy_pct": 81.8,
+    "protocol": "Singhal et al. (2023), Table 4. Three examples, 11-way self-consistency.",
+    "url": "https://arxiv.org/pdf/2305.09617",
+    "split": "PQA-L test (500), reasoning required"
+  },
+  {
+    "short": "GPT-4 + Medprompt",
+    "name": "GPT-4 with Medprompt",
+    "accuracy_pct": 82,
+    "protocol": "Nori et al. (November 2023), Table 1. Five retrieved examples, vote over five calls with shuffled choices.",
+    "url": "https://arxiv.org/pdf/2311.16452",
+    "split": "PQA-L test (500), reasoning required"
+  }
+]

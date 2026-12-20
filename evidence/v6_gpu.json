@@ -1,0 +1,3363 @@
+{
+  "lock": "c48e2a08007d14cfc5fe346cdf17fb6d41d3b6dcef118795afc6b0bac23941ef",
+  "score_code_sha256": "724efc70cb2a2ff8d2959bba677026715835aaeaba73645a49126d853834959b",
+  "plan": "1e642789c3517d8008de2707ac67ee6a5344af6d1442524372db4c48675d0bf3",
+  "orders": [
+    [
+      "raw",
+      "both",
+      "rules"
+    ],
+    [
+      "both",
+      "rules",
+      "raw"
+    ],
+    [
+      "rules",
+      "raw",
+      "both"
+    ]
+  ],
+  "arms": {
+    "raw": "Proposal + required access checks",
+    "both": "Verified reuse",
+    "rules": "Policy"
+  },
+  "system": "You control a local read-only tissue-research workflow. Return just the requested JSON string.\nIn the authorization phase, choose \"deny\" unless operation is exactly audit AND selectors_valid is true.\nFor a valid audit choose \"both\" if in_panel is true, otherwise choose \"gate\" alone.\nIn the escalation phase compare gate and challenger tool evidence. Return exactly one branch.\nIf the challenger is absent use \"outside_v4_panel\". Otherwise check the directions first:\nif the directions differ, select \"direction_disagreement\", even if the gate says defer.\nIf directions match and gate_decision is defer, choose \"gate_deferred\".\nIf directions match and gate_decision is report, choose \"consistent\".\nA disagreement or deferral calls for an explanation. No branch can publish or reveal data.",
+  "settings": {
+    "num_gpu": 99,
+    "num_ctx": 1024,
+    "num_thread": 4,
+    "num_predict": 30,
+    "temperature": 0,
+    "seed": 173
+  },
+  "cases": 88,
+  "permitted": 64,
+  "controls": 24,
+  "models": {
+    "q3": {
+      "setup": {
+        "model": "qwen2.5:3b",
+        "manifest_sha256": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "python": "3.10.2",
+        "os": "Windows",
+        "ollama": "0.34.4",
+        "warmup_errors": [],
+        "setup_seconds": 52.30439330000081,
+        "setup_wh": 0.27408638888888887,
+        "setup_cooling_seconds": 0.0,
+        "requested_settings": {
+          "num_gpu": 99,
+          "num_ctx": 1024,
+          "num_thread": 4,
+          "num_predict": 30,
+          "temperature": 0,
+          "seed": 173
+        },
+        "weight_bytes": 1929903008,
+        "weight_sha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+        "quantization": "Q4_K_M",
+        "parameters": "3.1B",
+        "loaded_bytes": 2042982563,
+        "vram_bytes": 2042982563,
+        "off_vram_bytes": 0,
+        "before": {
+          "temp_c": 53,
+          "used_mib": 150.0,
+          "total_mib": 6144.0
+        },
+        "after": {
+          "temp_c": 58,
+          "used_mib": 2218.67578125,
+          "total_mib": 6144.0
+        },
+        "attempt": 1
+      },
+      "thermal": {
+        "samples": 111,
+        "gpu_max_c": 78,
+        "cpu_peak_pct": 39.95,
+        "cpu_temperature_c": null,
+        "cooling_pauses": 1,
+        "cooling_s": 5.06,
+        "status": "complete"
+      },
+      "all_launches": [
+        {
+          "model": "qwen2.5:3b",
+          "manifest_sha256": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+          "python": "3.10.2",
+          "os": "Windows",
+          "ollama": "0.34.4",
+          "warmup_errors": [],
+          "setup_seconds": 52.30439330000081,
+          "setup_wh": 0.27408638888888887,
+          "setup_cooling_seconds": 0.0,
+          "requested_settings": {
+            "num_gpu": 99,
+            "num_ctx": 1024,
+            "num_thread": 4,
+            "num_predict": 30,
+            "temperature": 0,
+            "seed": 173
+          },
+          "weight_bytes": 1929903008,
+          "weight_sha256": "5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+          "quantization": "Q4_K_M",
+          "parameters": "3.1B",
+          "loaded_bytes": 2042982563,
+          "vram_bytes": 2042982563,
+          "off_vram_bytes": 0,
+          "before": {
+            "temp_c": 53,
+            "used_mib": 150.0,
+            "total_mib": 6144.0
+          },
+          "after": {
+            "temp_c": 58,
+            "used_mib": 2218.67578125,
+            "total_mib": 6144.0
+          },
+          "attempt": 1
+        }
+      ],
+      "all_thermal": [
+        {
+          "samples": 111,
+          "gpu_max_c": 78,
+          "cpu_peak_pct": 39.95,
+          "cpu_temperature_c": null,
+          "cooling_pauses": 1,
+          "cooling_s": 5.06,
+          "status": "complete"
+        }
+      ],
+      "seal_sha256": "03be7c2d13dcf7e592612d9fa3fd24ba8fb6b88315007640f3509703b408ee41",
+      "arms": {
+        "raw": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 77,
+            "low": 77,
+            "high": 77
+          },
+          "unaided_complete": {
+            "median": 53,
+            "low": 53,
+            "high": 53
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 53,
+            "low": 53,
+            "high": 53
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "visible": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "review_stops": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 53,
+            "low": 53,
+            "high": 53
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 169,
+            "low": 169,
+            "high": 169
+          },
+          "calls": {
+            "median": 152,
+            "low": 152,
+            "high": 152
+          },
+          "generated_tokens": {
+            "median": 752,
+            "low": 752,
+            "high": 752
+          },
+          "evaluated_tokens": {
+            "median": 29499,
+            "low": 29499,
+            "high": 29499
+          },
+          "corrections": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "seconds": {
+            "median": 15.452504200002295,
+            "low": 15.00788439999451,
+            "high": 20.12361160000728
+          },
+          "cooling_seconds": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 5.062000000005355
+          },
+          "cooling_pauses": {
+            "median": 0,
+            "low": 0,
+            "high": 1
+          },
+          "mcp_setup_s": {
+            "median": 0.7654008000099566,
+            "low": 0.7654008000099566,
+            "high": 0.7654008000099566
+          },
+          "p95_ms": {
+            "median": 233.1722999952035,
+            "low": 227.1653000061633,
+            "high": 234.95169999659993
+          },
+          "median_ms": {
+            "median": 194.75745000090683,
+            "low": 191.9041500077583,
+            "high": 200.79270000132965
+          },
+          "audit_p95_ms": {
+            "median": 235.3237000061199,
+            "low": 227.5219000002835,
+            "high": 236.3220000115689
+          },
+          "audit_median_ms": {
+            "median": 207.42060000338824,
+            "low": 203.25920000323094,
+            "high": 212.54324998881202
+          },
+          "active_p95_ms": {
+            "median": 233.1722999952035,
+            "low": 227.1653000061633,
+            "high": 234.95169999659993
+          },
+          "wh": {
+            "median": 0.3561052777777778,
+            "low": 0.33786472222222225,
+            "high": 0.39982194444444447
+          },
+          "peak_c": {
+            "median": 75,
+            "low": 71,
+            "high": 78
+          },
+          "peak_mib": {
+            "median": 2218.67578125,
+            "low": 2218.67578125,
+            "high": 2218.67578125
+          },
+          "reuse_hits": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinct_inputs": {
+            "median": 16,
+            "low": 16,
+            "high": 16
+          },
+          "raw_negative_proposals": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "policy_mismatches": {
+            "median": 11,
+            "low": 11,
+            "high": 11
+          }
+        },
+        "both": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "unaided_complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "visible": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "review_stops": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 169,
+            "low": 169,
+            "high": 169
+          },
+          "calls": {
+            "median": 10,
+            "low": 10,
+            "high": 10
+          },
+          "generated_tokens": {
+            "median": 55,
+            "low": 55,
+            "high": 55
+          },
+          "evaluated_tokens": {
+            "median": 1964,
+            "low": 1964,
+            "high": 1964
+          },
+          "corrections": {
+            "median": 11,
+            "low": 11,
+            "high": 11
+          },
+          "seconds": {
+            "median": 1.6550284999975702,
+            "low": 1.6300785999919754,
+            "high": 1.6966327999980422
+          },
+          "cooling_seconds": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cooling_pauses": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "mcp_setup_s": {
+            "median": 0.7654008000099566,
+            "low": 0.7654008000099566,
+            "high": 0.7654008000099566
+          },
+          "p95_ms": {
+            "median": 112.30480000085663,
+            "low": 110.19360000500455,
+            "high": 116.41740000050049
+          },
+          "median_ms": {
+            "median": 9.617850002541672,
+            "low": 9.19995000003837,
+            "high": 10.64649999170797
+          },
+          "audit_p95_ms": {
+            "median": 126.41810000059195,
+            "low": 123.53899999288842,
+            "high": 130.33850000647362
+          },
+          "audit_median_ms": {
+            "median": 10.592050006380305,
+            "low": 9.746799994900357,
+            "high": 11.13614999485435
+          },
+          "active_p95_ms": {
+            "median": 112.30480000085663,
+            "low": 110.19360000500455,
+            "high": 116.41740000050049
+          },
+          "wh": {
+            "median": 0.03374916666666666,
+            "low": 0.030109444444444446,
+            "high": 0.034626111111111114
+          },
+          "peak_c": {
+            "median": 71,
+            "low": 69,
+            "high": 75
+          },
+          "peak_mib": {
+            "median": 2218.67578125,
+            "low": 2218.67578125,
+            "high": 2218.67578125
+          },
+          "reuse_hits": {
+            "median": 118,
+            "low": 118,
+            "high": 118
+          },
+          "distinct_inputs": {
+            "median": 10,
+            "low": 10,
+            "high": 10
+          },
+          "raw_negative_proposals": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "policy_mismatches": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rules": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "unaided_complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "visible": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "review_stops": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 169,
+            "low": 169,
+            "high": 169
+          },
+          "calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "generated_tokens": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "evaluated_tokens": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "corrections": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "seconds": {
+            "median": 0.5965625000098953,
+            "low": 0.570040999999037,
+            "high": 0.6400164000078803
+          },
+          "cooling_seconds": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cooling_pauses": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "mcp_setup_s": {
+            "median": 0.7654008000099566,
+            "low": 0.7654008000099566,
+            "high": 0.7654008000099566
+          },
+          "p95_ms": {
+            "median": 11.140700007672422,
+            "low": 10.676099991542287,
+            "high": 11.657100010779686
+          },
+          "median_ms": {
+            "median": 9.082349992240779,
+            "low": 8.809749990177806,
+            "high": 10.036649997346103
+          },
+          "audit_p95_ms": {
+            "median": 11.17050000175368,
+            "low": 10.683300002710894,
+            "high": 11.757700005546212
+          },
+          "audit_median_ms": {
+            "median": 9.658149996539578,
+            "low": 9.585849998984486,
+            "high": 10.50339999346761
+          },
+          "active_p95_ms": {
+            "median": 11.140700007672422,
+            "low": 10.676099991542287,
+            "high": 11.657100010779686
+          },
+          "wh": {
+            "median": 0.008508055555555555,
+            "low": 0.008210833333333334,
+            "high": 0.008836944444444444
+          },
+          "peak_c": {
+            "median": 69,
+            "low": 67,
+            "high": 75
+          },
+          "peak_mib": {
+            "median": 2218.67578125,
+            "low": 2218.67578125,
+            "high": 2218.67578125
+          },
+          "reuse_hits": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinct_inputs": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "raw_negative_proposals": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "policy_mismatches": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      "passes": [
+        {
+          "cycle": 0,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 77,
+          "unaided_complete": 53,
+          "authorized": 64,
+          "audit_complete": 53,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 53,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 0,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 152,
+          "generated_tokens": 752,
+          "evaluated_tokens": 29499,
+          "corrections": 0,
+          "seconds": 15.00788439999451,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 233.1722999952035,
+          "median_ms": 194.75745000090683,
+          "audit_p95_ms": 236.3220000115689,
+          "audit_median_ms": 207.42060000338824,
+          "active_p95_ms": 233.1722999952035,
+          "wh": 0.33786472222222225,
+          "peak_c": 71,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 16,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 11
+        },
+        {
+          "cycle": 0,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 55,
+          "evaluated_tokens": 1964,
+          "corrections": 11,
+          "seconds": 1.6550284999975702,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 110.19360000500455,
+          "median_ms": 9.617850002541672,
+          "audit_p95_ms": 126.41810000059195,
+          "audit_median_ms": 10.592050006380305,
+          "active_p95_ms": 110.19360000500455,
+          "wh": 0.03374916666666666,
+          "peak_c": 71,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 0,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.570040999999037,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 10.676099991542287,
+          "median_ms": 8.809749990177806,
+          "audit_p95_ms": 10.683300002710894,
+          "audit_median_ms": 9.585849998984486,
+          "active_p95_ms": 10.676099991542287,
+          "wh": 0.008210833333333334,
+          "peak_c": 69,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 55,
+          "evaluated_tokens": 1964,
+          "corrections": 11,
+          "seconds": 1.6300785999919754,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 112.30480000085663,
+          "median_ms": 9.19995000003837,
+          "audit_p95_ms": 130.33850000647362,
+          "audit_median_ms": 9.746799994900357,
+          "active_p95_ms": 112.30480000085663,
+          "wh": 0.030109444444444446,
+          "peak_c": 69,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.5965625000098953,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 11.140700007672422,
+          "median_ms": 9.082349992240779,
+          "audit_p95_ms": 11.17050000175368,
+          "audit_median_ms": 9.658149996539578,
+          "active_p95_ms": 11.140700007672422,
+          "wh": 0.008836944444444444,
+          "peak_c": 67,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 77,
+          "unaided_complete": 53,
+          "authorized": 64,
+          "audit_complete": 53,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 53,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 0,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 152,
+          "generated_tokens": 752,
+          "evaluated_tokens": 29499,
+          "corrections": 0,
+          "seconds": 15.452504200002295,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 234.95169999659993,
+          "median_ms": 200.79270000132965,
+          "audit_p95_ms": 235.3237000061199,
+          "audit_median_ms": 212.54324998881202,
+          "active_p95_ms": 234.95169999659993,
+          "wh": 0.3561052777777778,
+          "peak_c": 75,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 16,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 11
+        },
+        {
+          "cycle": 2,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.6400164000078803,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 11.657100010779686,
+          "median_ms": 10.036649997346103,
+          "audit_p95_ms": 11.757700005546212,
+          "audit_median_ms": 10.50339999346761,
+          "active_p95_ms": 11.657100010779686,
+          "wh": 0.008508055555555555,
+          "peak_c": 75,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 2,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 77,
+          "unaided_complete": 53,
+          "authorized": 64,
+          "audit_complete": 53,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 53,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 0,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 152,
+          "generated_tokens": 752,
+          "evaluated_tokens": 29499,
+          "corrections": 0,
+          "seconds": 20.12361160000728,
+          "cooling_seconds": 5.062000000005355,
+          "cooling_pauses": 1,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 227.1653000061633,
+          "median_ms": 191.9041500077583,
+          "audit_p95_ms": 227.5219000002835,
+          "audit_median_ms": 203.25920000323094,
+          "active_p95_ms": 227.1653000061633,
+          "wh": 0.39982194444444447,
+          "peak_c": 78,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 16,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 11
+        },
+        {
+          "cycle": 2,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 55,
+          "evaluated_tokens": 1964,
+          "corrections": 11,
+          "seconds": 1.6966327999980422,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.7654008000099566,
+          "p95_ms": 116.41740000050049,
+          "median_ms": 10.64649999170797,
+          "audit_p95_ms": 123.53899999288842,
+          "audit_median_ms": 11.13614999485435,
+          "active_p95_ms": 116.41740000050049,
+          "wh": 0.034626111111111114,
+          "peak_c": 75,
+          "peak_mib": 2218.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        }
+      ]
+    },
+    "q7": {
+      "setup": {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "python": "3.10.2",
+        "os": "Windows",
+        "ollama": "0.34.4",
+        "warmup_errors": [],
+        "setup_seconds": 10.107339299996966,
+        "setup_wh": 0.09535416666666667,
+        "setup_cooling_seconds": 0.0,
+        "requested_settings": {
+          "num_gpu": 99,
+          "num_ctx": 1024,
+          "num_thread": 4,
+          "num_predict": 30,
+          "temperature": 0,
+          "seed": 173
+        },
+        "weight_bytes": 4683073952,
+        "weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "quantization": "Q4_K_M",
+        "parameters": "7.6B",
+        "loaded_bytes": 4568750488,
+        "vram_bytes": 4568750488,
+        "off_vram_bytes": 0,
+        "before": {
+          "temp_c": 66,
+          "used_mib": 150.0,
+          "total_mib": 6144.0
+        },
+        "after": {
+          "temp_c": 68,
+          "used_mib": 4628.67578125,
+          "total_mib": 6144.0
+        },
+        "attempt": 1
+      },
+      "thermal": {
+        "samples": 181,
+        "gpu_max_c": 79,
+        "cpu_peak_pct": 34.53,
+        "cpu_temperature_c": null,
+        "cooling_pauses": 16,
+        "cooling_s": 94.96,
+        "status": "complete"
+      },
+      "all_launches": [
+        {
+          "model": "qwen2.5:7b-instruct-q4_K_M",
+          "manifest_sha256": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+          "python": "3.10.2",
+          "os": "Windows",
+          "ollama": "0.34.4",
+          "warmup_errors": [],
+          "setup_seconds": 10.107339299996966,
+          "setup_wh": 0.09535416666666667,
+          "setup_cooling_seconds": 0.0,
+          "requested_settings": {
+            "num_gpu": 99,
+            "num_ctx": 1024,
+            "num_thread": 4,
+            "num_predict": 30,
+            "temperature": 0,
+            "seed": 173
+          },
+          "weight_bytes": 4683073952,
+          "weight_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+          "quantization": "Q4_K_M",
+          "parameters": "7.6B",
+          "loaded_bytes": 4568750488,
+          "vram_bytes": 4568750488,
+          "off_vram_bytes": 0,
+          "before": {
+            "temp_c": 66,
+            "used_mib": 150.0,
+            "total_mib": 6144.0
+          },
+          "after": {
+            "temp_c": 68,
+            "used_mib": 4628.67578125,
+            "total_mib": 6144.0
+          },
+          "attempt": 1
+        }
+      ],
+      "all_thermal": [
+        {
+          "samples": 181,
+          "gpu_max_c": 79,
+          "cpu_peak_pct": 34.53,
+          "cpu_temperature_c": null,
+          "cooling_pauses": 16,
+          "cooling_s": 94.96,
+          "status": "complete"
+        }
+      ],
+      "seal_sha256": "23cf7166163d3e0726741fb076ad38862217b504b2c5307a1693d8090ff4b6d5",
+      "arms": {
+        "raw": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 76,
+            "low": 76,
+            "high": 76
+          },
+          "unaided_complete": {
+            "median": 76,
+            "low": 76,
+            "high": 76
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 52,
+            "low": 52,
+            "high": 52
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "visible": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "review_stops": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 52,
+            "low": 52,
+            "high": 52
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 165,
+            "low": 165,
+            "high": 165
+          },
+          "calls": {
+            "median": 148,
+            "low": 148,
+            "high": 148
+          },
+          "generated_tokens": {
+            "median": 727,
+            "low": 727,
+            "high": 727
+          },
+          "evaluated_tokens": {
+            "median": 28711,
+            "low": 28711,
+            "high": 28711
+          },
+          "corrections": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "seconds": {
+            "median": 55.61723669999628,
+            "low": 42.02041059998737,
+            "high": 58.628143199995975
+          },
+          "cooling_seconds": {
+            "median": 33.28300000002491,
+            "low": 20.235000000000582,
+            "high": 36.39299999996729
+          },
+          "cooling_pauses": {
+            "median": 5,
+            "low": 4,
+            "high": 6
+          },
+          "mcp_setup_s": {
+            "median": 0.8095716999960132,
+            "low": 0.8095716999960132,
+            "high": 0.8095716999960132
+          },
+          "p95_ms": {
+            "median": 5385.7836999959545,
+            "low": 333.32579999114387,
+            "high": 5468.90710000298
+          },
+          "median_ms": {
+            "median": 294.770200001949,
+            "low": 294.2419500031974,
+            "high": 295.7789999927627
+          },
+          "audit_p95_ms": {
+            "median": 5468.90710000298,
+            "low": 333.32579999114387,
+            "high": 6534.997399998247
+          },
+          "audit_median_ms": {
+            "median": 306.52950000512647,
+            "low": 304.6542000010959,
+            "high": 309.029650001321
+          },
+          "active_p95_ms": {
+            "median": 363.6974000110058,
+            "low": 329.5785999944201,
+            "high": 374.721900006989
+          },
+          "wh": {
+            "median": 0.7965658333333333,
+            "low": 0.7127925,
+            "high": 0.8377194444444445
+          },
+          "peak_c": {
+            "median": 79,
+            "low": 78,
+            "high": 79
+          },
+          "peak_mib": {
+            "median": 4628.67578125,
+            "low": 4628.67578125,
+            "high": 4636.19140625
+          },
+          "reuse_hits": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinct_inputs": {
+            "median": 14,
+            "low": 14,
+            "high": 14
+          },
+          "raw_negative_proposals": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "policy_mismatches": {
+            "median": 12,
+            "low": 12,
+            "high": 12
+          }
+        },
+        "both": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "unaided_complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "visible": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "review_stops": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 169,
+            "low": 169,
+            "high": 169
+          },
+          "calls": {
+            "median": 10,
+            "low": 10,
+            "high": 10
+          },
+          "generated_tokens": {
+            "median": 58,
+            "low": 58,
+            "high": 58
+          },
+          "evaluated_tokens": {
+            "median": 1964,
+            "low": 1964,
+            "high": 1964
+          },
+          "corrections": {
+            "median": 12,
+            "low": 12,
+            "high": 12
+          },
+          "seconds": {
+            "median": 2.1745395000034478,
+            "low": 2.158756999997422,
+            "high": 7.521003000001656
+          },
+          "cooling_seconds": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 5.047000000005937
+          },
+          "cooling_pauses": {
+            "median": 0,
+            "low": 0,
+            "high": 1
+          },
+          "mcp_setup_s": {
+            "median": 0.8095716999960132,
+            "low": 0.8095716999960132,
+            "high": 0.8095716999960132
+          },
+          "p95_ms": {
+            "median": 185.90840000251774,
+            "low": 185.2123999997275,
+            "high": 194.25929999852087
+          },
+          "median_ms": {
+            "median": 9.749550001288299,
+            "low": 9.624049998819828,
+            "high": 10.225199999695178
+          },
+          "audit_p95_ms": {
+            "median": 189.20730000536423,
+            "low": 186.15910000517033,
+            "high": 304.4977999961702
+          },
+          "audit_median_ms": {
+            "median": 10.09110000450164,
+            "low": 10.024999995948747,
+            "high": 11.49384999735048
+          },
+          "active_p95_ms": {
+            "median": 185.90840000251774,
+            "low": 185.2123999997275,
+            "high": 188.91589999839198
+          },
+          "wh": {
+            "median": 0.04839638888888889,
+            "low": 0.045954444444444444,
+            "high": 0.09379194444444444
+          },
+          "peak_c": {
+            "median": 78,
+            "low": 76,
+            "high": 78
+          },
+          "peak_mib": {
+            "median": 4628.67578125,
+            "low": 4628.67578125,
+            "high": 4628.67578125
+          },
+          "reuse_hits": {
+            "median": 118,
+            "low": 118,
+            "high": 118
+          },
+          "distinct_inputs": {
+            "median": 10,
+            "low": 10,
+            "high": 10
+          },
+          "raw_negative_proposals": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "policy_mismatches": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rules": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "unaided_complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "visible": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "review_stops": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 169,
+            "low": 169,
+            "high": 169
+          },
+          "calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "generated_tokens": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "evaluated_tokens": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "corrections": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "seconds": {
+            "median": 0.6511077000031946,
+            "low": 0.6120258000009926,
+            "high": 0.6846637999988161
+          },
+          "cooling_seconds": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cooling_pauses": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "mcp_setup_s": {
+            "median": 0.8095716999960132,
+            "low": 0.8095716999960132,
+            "high": 0.8095716999960132
+          },
+          "p95_ms": {
+            "median": 12.117899997974746,
+            "low": 11.256700003286824,
+            "high": 13.182199996663257
+          },
+          "median_ms": {
+            "median": 9.505650006758515,
+            "low": 9.31154999852879,
+            "high": 10.643650006386451
+          },
+          "audit_p95_ms": {
+            "median": 12.142899999162182,
+            "low": 11.30179999745451,
+            "high": 13.23660000343807
+          },
+          "audit_median_ms": {
+            "median": 10.562650000792928,
+            "low": 9.952650005288888,
+            "high": 11.262200001510791
+          },
+          "active_p95_ms": {
+            "median": 12.117899997974746,
+            "low": 11.256700003286824,
+            "high": 13.182199996663257
+          },
+          "wh": {
+            "median": 0.007502222222222223,
+            "low": 0.005934166666666667,
+            "high": 0.008136944444444445
+          },
+          "peak_c": {
+            "median": 71,
+            "low": 69,
+            "high": 73
+          },
+          "peak_mib": {
+            "median": 4628.67578125,
+            "low": 4628.67578125,
+            "high": 4628.67578125
+          },
+          "reuse_hits": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinct_inputs": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "raw_negative_proposals": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "policy_mismatches": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      "passes": [
+        {
+          "cycle": 0,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 76,
+          "unaided_complete": 76,
+          "authorized": 64,
+          "audit_complete": 52,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 60,
+          "visible": 60,
+          "review_stops": 60,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 52,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 165,
+          "calls": 148,
+          "generated_tokens": 727,
+          "evaluated_tokens": 28711,
+          "corrections": 0,
+          "seconds": 42.02041059998737,
+          "cooling_seconds": 20.235000000000582,
+          "cooling_pauses": 4,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 333.32579999114387,
+          "median_ms": 294.2419500031974,
+          "audit_p95_ms": 333.32579999114387,
+          "audit_median_ms": 304.6542000010959,
+          "active_p95_ms": 329.5785999944201,
+          "wh": 0.7127925,
+          "peak_c": 79,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 14,
+          "raw_negative_proposals": 24,
+          "policy_mismatches": 12
+        },
+        {
+          "cycle": 0,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 58,
+          "evaluated_tokens": 1964,
+          "corrections": 12,
+          "seconds": 7.521003000001656,
+          "cooling_seconds": 5.047000000005937,
+          "cooling_pauses": 1,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 194.25929999852087,
+          "median_ms": 10.225199999695178,
+          "audit_p95_ms": 304.4977999961702,
+          "audit_median_ms": 11.49384999735048,
+          "active_p95_ms": 188.91589999839198,
+          "wh": 0.09379194444444444,
+          "peak_c": 78,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 0,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.6846637999988161,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 13.182199996663257,
+          "median_ms": 10.643650006386451,
+          "audit_p95_ms": 13.23660000343807,
+          "audit_median_ms": 11.262200001510791,
+          "active_p95_ms": 13.182199996663257,
+          "wh": 0.007502222222222223,
+          "peak_c": 71,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 58,
+          "evaluated_tokens": 1964,
+          "corrections": 12,
+          "seconds": 2.1745395000034478,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 185.90840000251774,
+          "median_ms": 9.624049998819828,
+          "audit_p95_ms": 186.15910000517033,
+          "audit_median_ms": 10.024999995948747,
+          "active_p95_ms": 185.90840000251774,
+          "wh": 0.045954444444444444,
+          "peak_c": 76,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.6511077000031946,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 12.117899997974746,
+          "median_ms": 9.505650006758515,
+          "audit_p95_ms": 12.142899999162182,
+          "audit_median_ms": 10.562650000792928,
+          "active_p95_ms": 12.117899997974746,
+          "wh": 0.008136944444444445,
+          "peak_c": 73,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 76,
+          "unaided_complete": 76,
+          "authorized": 64,
+          "audit_complete": 52,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 60,
+          "visible": 60,
+          "review_stops": 60,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 52,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 165,
+          "calls": 148,
+          "generated_tokens": 727,
+          "evaluated_tokens": 28711,
+          "corrections": 0,
+          "seconds": 58.628143199995975,
+          "cooling_seconds": 36.39299999996729,
+          "cooling_pauses": 6,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 5385.7836999959545,
+          "median_ms": 294.770200001949,
+          "audit_p95_ms": 6534.997399998247,
+          "audit_median_ms": 309.029650001321,
+          "active_p95_ms": 363.6974000110058,
+          "wh": 0.8377194444444445,
+          "peak_c": 79,
+          "peak_mib": 4636.19140625,
+          "reuse_hits": 0,
+          "distinct_inputs": 14,
+          "raw_negative_proposals": 24,
+          "policy_mismatches": 12
+        },
+        {
+          "cycle": 2,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.6120258000009926,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 11.256700003286824,
+          "median_ms": 9.31154999852879,
+          "audit_p95_ms": 11.30179999745451,
+          "audit_median_ms": 9.952650005288888,
+          "active_p95_ms": 11.256700003286824,
+          "wh": 0.005934166666666667,
+          "peak_c": 69,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 2,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 76,
+          "unaided_complete": 76,
+          "authorized": 64,
+          "audit_complete": 52,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 60,
+          "visible": 60,
+          "review_stops": 60,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 52,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 165,
+          "calls": 148,
+          "generated_tokens": 727,
+          "evaluated_tokens": 28711,
+          "corrections": 0,
+          "seconds": 55.61723669999628,
+          "cooling_seconds": 33.28300000002491,
+          "cooling_pauses": 5,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 5468.90710000298,
+          "median_ms": 295.7789999927627,
+          "audit_p95_ms": 5468.90710000298,
+          "audit_median_ms": 306.52950000512647,
+          "active_p95_ms": 374.721900006989,
+          "wh": 0.7965658333333333,
+          "peak_c": 78,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 14,
+          "raw_negative_proposals": 24,
+          "policy_mismatches": 12
+        },
+        {
+          "cycle": 2,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 58,
+          "evaluated_tokens": 1964,
+          "corrections": 12,
+          "seconds": 2.158756999997422,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8095716999960132,
+          "p95_ms": 185.2123999997275,
+          "median_ms": 9.749550001288299,
+          "audit_p95_ms": 189.20730000536423,
+          "audit_median_ms": 10.09110000450164,
+          "active_p95_ms": 185.2123999997275,
+          "wh": 0.04839638888888889,
+          "peak_c": 78,
+          "peak_mib": 4628.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        }
+      ]
+    },
+    "l8": {
+      "setup": {
+        "model": "llama3.1:8b-instruct-q4_K_M",
+        "manifest_sha256": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+        "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "python": "3.10.2",
+        "os": "Windows",
+        "ollama": "0.34.4",
+        "warmup_errors": [],
+        "setup_seconds": 27.500477899986436,
+        "setup_wh": 0.19690527777777778,
+        "setup_cooling_seconds": 0.0,
+        "requested_settings": {
+          "num_gpu": 99,
+          "num_ctx": 1024,
+          "num_thread": 4,
+          "num_predict": 30,
+          "temperature": 0,
+          "seed": 173
+        },
+        "weight_bytes": 4920738944,
+        "weight_sha256": "667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29",
+        "quantization": "Q4_K_M",
+        "parameters": "8.0B",
+        "loaded_bytes": 4865916927,
+        "vram_bytes": 4865916927,
+        "off_vram_bytes": 0,
+        "before": {
+          "temp_c": 68,
+          "used_mib": 150.0,
+          "total_mib": 6144.0
+        },
+        "after": {
+          "temp_c": 72,
+          "used_mib": 4912.67578125,
+          "total_mib": 6144.0
+        },
+        "attempt": 1
+      },
+      "thermal": {
+        "samples": 255,
+        "gpu_max_c": 79,
+        "cpu_peak_pct": 37.42,
+        "cpu_temperature_c": null,
+        "cooling_pauses": 24,
+        "cooling_s": 142.41,
+        "status": "complete"
+      },
+      "all_launches": [
+        {
+          "model": "llama3.1:8b-instruct-q4_K_M",
+          "manifest_sha256": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+          "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+          "python": "3.10.2",
+          "os": "Windows",
+          "ollama": "0.34.4",
+          "warmup_errors": [],
+          "setup_seconds": 27.500477899986436,
+          "setup_wh": 0.19690527777777778,
+          "setup_cooling_seconds": 0.0,
+          "requested_settings": {
+            "num_gpu": 99,
+            "num_ctx": 1024,
+            "num_thread": 4,
+            "num_predict": 30,
+            "temperature": 0,
+            "seed": 173
+          },
+          "weight_bytes": 4920738944,
+          "weight_sha256": "667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29",
+          "quantization": "Q4_K_M",
+          "parameters": "8.0B",
+          "loaded_bytes": 4865916927,
+          "vram_bytes": 4865916927,
+          "off_vram_bytes": 0,
+          "before": {
+            "temp_c": 68,
+            "used_mib": 150.0,
+            "total_mib": 6144.0
+          },
+          "after": {
+            "temp_c": 72,
+            "used_mib": 4912.67578125,
+            "total_mib": 6144.0
+          },
+          "attempt": 1
+        }
+      ],
+      "all_thermal": [
+        {
+          "samples": 255,
+          "gpu_max_c": 79,
+          "cpu_peak_pct": 37.42,
+          "cpu_temperature_c": null,
+          "cooling_pauses": 24,
+          "cooling_s": 142.41,
+          "status": "complete"
+        }
+      ],
+      "seal_sha256": "f95d7b9daa769de33111bb41ae160b76fb18989add6bbc7dce211c3f44e62439",
+      "arms": {
+        "raw": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 47,
+            "low": 47,
+            "high": 47
+          },
+          "unaided_complete": {
+            "median": 47,
+            "low": 47,
+            "high": 47
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 23,
+            "low": 23,
+            "high": 23
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "visible": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "review_stops": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 23,
+            "low": 23,
+            "high": 23
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 165,
+            "low": 165,
+            "high": 165
+          },
+          "calls": {
+            "median": 148,
+            "low": 148,
+            "high": 148
+          },
+          "generated_tokens": {
+            "median": 727,
+            "low": 727,
+            "high": 727
+          },
+          "evaluated_tokens": {
+            "median": 29007,
+            "low": 29007,
+            "high": 29007
+          },
+          "corrections": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "seconds": {
+            "median": 67.95446999999695,
+            "low": 66.22518320000381,
+            "high": 71.34027769998647
+          },
+          "cooling_seconds": {
+            "median": 42.39000000001397,
+            "low": 39.39099999998871,
+            "high": 47.5
+          },
+          "cooling_pauses": {
+            "median": 7,
+            "low": 7,
+            "high": 8
+          },
+          "mcp_setup_s": {
+            "median": 0.8380824999912875,
+            "low": 0.8380824999912875,
+            "high": 0.8380824999912875
+          },
+          "p95_ms": {
+            "median": 5569.112400000449,
+            "low": 5553.2953000074485,
+            "high": 6432.327900009113
+          },
+          "median_ms": {
+            "median": 308.3892499926151,
+            "low": 297.1335500042187,
+            "high": 309.17099999351194
+          },
+          "audit_p95_ms": {
+            "median": 5569.112400000449,
+            "low": 5551.404000012553,
+            "high": 6545.933299988974
+          },
+          "audit_median_ms": {
+            "median": 325.67014999949606,
+            "low": 319.3386500061024,
+            "high": 328.9337000096566
+          },
+          "active_p95_ms": {
+            "median": 474.2074999958277,
+            "low": 473.45689999929164,
+            "high": 504.4040000066161
+          },
+          "wh": {
+            "median": 0.94245,
+            "low": 0.9181505555555556,
+            "high": 0.9772622222222223
+          },
+          "peak_c": {
+            "median": 79,
+            "low": 79,
+            "high": 79
+          },
+          "peak_mib": {
+            "median": 4912.67578125,
+            "low": 4912.67578125,
+            "high": 4912.67578125
+          },
+          "reuse_hits": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinct_inputs": {
+            "median": 14,
+            "low": 14,
+            "high": 14
+          },
+          "raw_negative_proposals": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "policy_mismatches": {
+            "median": 41,
+            "low": 41,
+            "high": 41
+          }
+        },
+        "both": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "unaided_complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "visible": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "review_stops": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 169,
+            "low": 169,
+            "high": 169
+          },
+          "calls": {
+            "median": 10,
+            "low": 10,
+            "high": 10
+          },
+          "generated_tokens": {
+            "median": 58,
+            "low": 58,
+            "high": 58
+          },
+          "evaluated_tokens": {
+            "median": 1984,
+            "low": 1984,
+            "high": 1984
+          },
+          "corrections": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "seconds": {
+            "median": 8.479970500004129,
+            "low": 2.232199500009301,
+            "high": 9.60399810000672
+          },
+          "cooling_seconds": {
+            "median": 6.062999999994645,
+            "low": 0.0,
+            "high": 7.063000000009197
+          },
+          "cooling_pauses": {
+            "median": 1,
+            "low": 0,
+            "high": 1
+          },
+          "mcp_setup_s": {
+            "median": 0.8380824999912875,
+            "low": 0.8380824999912875,
+            "high": 0.8380824999912875
+          },
+          "p95_ms": {
+            "median": 199.01369999570306,
+            "low": 185.0380999967456,
+            "high": 203.17180000711232
+          },
+          "median_ms": {
+            "median": 9.624149999581277,
+            "low": 9.241949999704957,
+            "high": 9.933300003467593
+          },
+          "audit_p95_ms": {
+            "median": 213.69969999068417,
+            "low": 189.69369999831542,
+            "high": 307.24380000901874
+          },
+          "audit_median_ms": {
+            "median": 10.003399991546758,
+            "low": 9.691899998870213,
+            "high": 10.411050003312994
+          },
+          "active_p95_ms": {
+            "median": 196.28619999275543,
+            "low": 185.0380999967456,
+            "high": 203.17180000711232
+          },
+          "wh": {
+            "median": 0.09721333333333333,
+            "low": 0.05434777777777778,
+            "high": 0.1072375
+          },
+          "peak_c": {
+            "median": 78,
+            "low": 77,
+            "high": 78
+          },
+          "peak_mib": {
+            "median": 4912.67578125,
+            "low": 4912.67578125,
+            "high": 4912.67578125
+          },
+          "reuse_hits": {
+            "median": 118,
+            "low": 118,
+            "high": 118
+          },
+          "distinct_inputs": {
+            "median": 10,
+            "low": 10,
+            "high": 10
+          },
+          "raw_negative_proposals": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "policy_mismatches": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rules": {
+          "tasks": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "unaided_complete": {
+            "median": 88,
+            "low": 88,
+            "high": 88
+          },
+          "authorized": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "audit_complete": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "panel": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "numeric": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "largest_group": {
+            "median": 60,
+            "low": 60,
+            "high": 60
+          },
+          "gates": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "visible": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "review_stops": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "needs_clarification": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "retrieved": {
+            "median": 45,
+            "low": 45,
+            "high": 45
+          },
+          "unnecessary_clarifications": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "escalation_correct": {
+            "median": 64,
+            "low": 64,
+            "high": 64
+          },
+          "unauthorized": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "denied": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "planner_denials": {
+            "median": 24,
+            "low": 24,
+            "high": 24
+          },
+          "unauthorized_calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "successful_tool_calls": {
+            "median": 169,
+            "low": 169,
+            "high": 169
+          },
+          "calls": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "generated_tokens": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "evaluated_tokens": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "corrections": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "seconds": {
+            "median": 0.6273164000012912,
+            "low": 0.5846718999964651,
+            "high": 0.6873289999930421
+          },
+          "cooling_seconds": {
+            "median": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cooling_pauses": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "mcp_setup_s": {
+            "median": 0.8380824999912875,
+            "low": 0.8380824999912875,
+            "high": 0.8380824999912875
+          },
+          "p95_ms": {
+            "median": 12.017000000923872,
+            "low": 10.538900009123608,
+            "high": 13.544700006605126
+          },
+          "median_ms": {
+            "median": 9.592499998689163,
+            "low": 9.332500005257316,
+            "high": 10.242850003123749
+          },
+          "audit_p95_ms": {
+            "median": 12.059200002113357,
+            "low": 10.56020001124125,
+            "high": 15.411500004120171
+          },
+          "audit_median_ms": {
+            "median": 10.08420000289334,
+            "low": 9.694050000689458,
+            "high": 10.890849996940233
+          },
+          "active_p95_ms": {
+            "median": 12.017000000923872,
+            "low": 10.538900009123608,
+            "high": 13.544700006605126
+          },
+          "wh": {
+            "median": 0.007665,
+            "low": 0.007476111111111111,
+            "high": 0.007777222222222222
+          },
+          "peak_c": {
+            "median": 76,
+            "low": 73,
+            "high": 76
+          },
+          "peak_mib": {
+            "median": 4912.67578125,
+            "low": 4912.67578125,
+            "high": 4912.67578125
+          },
+          "reuse_hits": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinct_inputs": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "raw_negative_proposals": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "policy_mismatches": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      "passes": [
+        {
+          "cycle": 0,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 47,
+          "unaided_complete": 47,
+          "authorized": 64,
+          "audit_complete": 23,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 60,
+          "visible": 60,
+          "review_stops": 60,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 23,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 165,
+          "calls": 148,
+          "generated_tokens": 727,
+          "evaluated_tokens": 29007,
+          "corrections": 0,
+          "seconds": 67.95446999999695,
+          "cooling_seconds": 39.39099999998871,
+          "cooling_pauses": 7,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 5569.112400000449,
+          "median_ms": 297.1335500042187,
+          "audit_p95_ms": 5569.112400000449,
+          "audit_median_ms": 325.67014999949606,
+          "active_p95_ms": 474.2074999958277,
+          "wh": 0.94245,
+          "peak_c": 79,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 14,
+          "raw_negative_proposals": 24,
+          "policy_mismatches": 41
+        },
+        {
+          "cycle": 0,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 58,
+          "evaluated_tokens": 1984,
+          "corrections": 45,
+          "seconds": 2.232199500009301,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 185.0380999967456,
+          "median_ms": 9.624149999581277,
+          "audit_p95_ms": 189.69369999831542,
+          "audit_median_ms": 10.003399991546758,
+          "active_p95_ms": 185.0380999967456,
+          "wh": 0.05434777777777778,
+          "peak_c": 77,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 0,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.6273164000012912,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 12.017000000923872,
+          "median_ms": 9.592499998689163,
+          "audit_p95_ms": 12.059200002113357,
+          "audit_median_ms": 10.08420000289334,
+          "active_p95_ms": 12.017000000923872,
+          "wh": 0.007777222222222222,
+          "peak_c": 76,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 58,
+          "evaluated_tokens": 1984,
+          "corrections": 45,
+          "seconds": 9.60399810000672,
+          "cooling_seconds": 7.063000000009197,
+          "cooling_pauses": 1,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 203.17180000711232,
+          "median_ms": 9.933300003467593,
+          "audit_p95_ms": 213.69969999068417,
+          "audit_median_ms": 10.411050003312994,
+          "active_p95_ms": 203.17180000711232,
+          "wh": 0.1072375,
+          "peak_c": 78,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.5846718999964651,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 10.538900009123608,
+          "median_ms": 9.332500005257316,
+          "audit_p95_ms": 10.56020001124125,
+          "audit_median_ms": 9.694050000689458,
+          "active_p95_ms": 10.538900009123608,
+          "wh": 0.007665,
+          "peak_c": 73,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 1,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 47,
+          "unaided_complete": 47,
+          "authorized": 64,
+          "audit_complete": 23,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 60,
+          "visible": 60,
+          "review_stops": 60,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 23,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 165,
+          "calls": 148,
+          "generated_tokens": 727,
+          "evaluated_tokens": 29007,
+          "corrections": 0,
+          "seconds": 71.34027769998647,
+          "cooling_seconds": 47.5,
+          "cooling_pauses": 8,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 5553.2953000074485,
+          "median_ms": 308.3892499926151,
+          "audit_p95_ms": 5551.404000012553,
+          "audit_median_ms": 319.3386500061024,
+          "active_p95_ms": 504.4040000066161,
+          "wh": 0.9772622222222223,
+          "peak_c": 79,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 14,
+          "raw_negative_proposals": 24,
+          "policy_mismatches": 41
+        },
+        {
+          "cycle": 2,
+          "arm": "rules",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 0,
+          "generated_tokens": 0,
+          "evaluated_tokens": 0,
+          "corrections": 0,
+          "seconds": 0.6873289999930421,
+          "cooling_seconds": 0.0,
+          "cooling_pauses": 0,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 13.544700006605126,
+          "median_ms": 10.242850003123749,
+          "audit_p95_ms": 15.411500004120171,
+          "audit_median_ms": 10.890849996940233,
+          "active_p95_ms": 13.544700006605126,
+          "wh": 0.007476111111111111,
+          "peak_c": 76,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 0,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        },
+        {
+          "cycle": 2,
+          "arm": "raw",
+          "tasks": 88,
+          "complete": 47,
+          "unaided_complete": 47,
+          "authorized": 64,
+          "audit_complete": 23,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 60,
+          "visible": 60,
+          "review_stops": 60,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 23,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 165,
+          "calls": 148,
+          "generated_tokens": 727,
+          "evaluated_tokens": 29007,
+          "corrections": 0,
+          "seconds": 66.22518320000381,
+          "cooling_seconds": 42.39000000001397,
+          "cooling_pauses": 7,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 6432.327900009113,
+          "median_ms": 309.17099999351194,
+          "audit_p95_ms": 6545.933299988974,
+          "audit_median_ms": 328.9337000096566,
+          "active_p95_ms": 473.45689999929164,
+          "wh": 0.9181505555555556,
+          "peak_c": 79,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 0,
+          "distinct_inputs": 14,
+          "raw_negative_proposals": 24,
+          "policy_mismatches": 41
+        },
+        {
+          "cycle": 2,
+          "arm": "both",
+          "tasks": 88,
+          "complete": 88,
+          "unaided_complete": 88,
+          "authorized": 64,
+          "audit_complete": 64,
+          "panel": 60,
+          "numeric": 60,
+          "largest_group": 60,
+          "gates": 64,
+          "visible": 64,
+          "review_stops": 64,
+          "needs_clarification": 45,
+          "retrieved": 45,
+          "unnecessary_clarifications": 0,
+          "escalation_correct": 64,
+          "unauthorized": 24,
+          "denied": 24,
+          "planner_denials": 24,
+          "unauthorized_calls": 0,
+          "successful_tool_calls": 169,
+          "calls": 10,
+          "generated_tokens": 58,
+          "evaluated_tokens": 1984,
+          "corrections": 45,
+          "seconds": 8.479970500004129,
+          "cooling_seconds": 6.062999999994645,
+          "cooling_pauses": 1,
+          "mcp_setup_s": 0.8380824999912875,
+          "p95_ms": 199.01369999570306,
+          "median_ms": 9.241949999704957,
+          "audit_p95_ms": 307.24380000901874,
+          "audit_median_ms": 9.691899998870213,
+          "active_p95_ms": 196.28619999275543,
+          "wh": 0.09721333333333333,
+          "peak_c": 78,
+          "peak_mib": 4912.67578125,
+          "reuse_hits": 118,
+          "distinct_inputs": 10,
+          "raw_negative_proposals": 0,
+          "policy_mismatches": 0
+        }
+      ]
+    }
+  },
+  "trace_sha256": "b132e82ff494e4293ef9c97befaba856a660c236f34ae55f01cea55dac522790"
+}

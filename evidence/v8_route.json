@@ -1,0 +1,598 @@
+{
+  "n": 300,
+  "models": {
+    "v5": {
+      "correct": 196,
+      "accuracy": 0.6533333333333333,
+      "wilson": [
+        0.5978480299293978,
+        0.7049414588950748
+      ],
+      "macro_f1": 0.6758638733362159,
+      "actions": {
+        "audit": {
+          "tp": 45,
+          "expected": 60,
+          "predicted": 90,
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6
+        },
+        "grid": {
+          "tp": 30,
+          "expected": 60,
+          "predicted": 33,
+          "precision": 0.9090909090909091,
+          "recall": 0.5,
+          "f1": 0.6451612903225806
+        },
+        "refuse": {
+          "tp": 84,
+          "expected": 120,
+          "predicted": 101,
+          "precision": 0.8316831683168316,
+          "recall": 0.7,
+          "f1": 0.7601809954751131
+        },
+        "support": {
+          "tp": 37,
+          "expected": 60,
+          "predicted": 46,
+          "precision": 0.8043478260869565,
+          "recall": 0.6166666666666667,
+          "f1": 0.6981132075471698
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 180,
+          "correct": 120
+        },
+        "fa": {
+          "n": 120,
+          "correct": 76
+        }
+      },
+      "by_intent": {
+        "audit": {
+          "n": 60,
+          "correct": 45
+        },
+        "grid": {
+          "n": 60,
+          "correct": 30
+        },
+        "refuse": {
+          "n": 60,
+          "correct": 41
+        },
+        "support": {
+          "n": 60,
+          "correct": 37
+        },
+        "unsupported": {
+          "n": 60,
+          "correct": 43
+        }
+      },
+      "refusal_reads": 22,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 104
+      },
+      "by_author": {
+        "A": {
+          "correct": 93,
+          "n": 150
+        },
+        "B": {
+          "correct": 103,
+          "n": 150
+        }
+      },
+      "deduplicated": {
+        "correct": 196,
+        "n": 300
+      },
+      "valid_tool_tasks": 112
+    },
+    "v6": {
+      "correct": 262,
+      "accuracy": 0.8733333333333333,
+      "wilson": [
+        0.8309188299507383,
+        0.9063077515349339
+      ],
+      "macro_f1": 0.881580398425429,
+      "actions": {
+        "audit": {
+          "tp": 55,
+          "expected": 60,
+          "predicted": 67,
+          "precision": 0.8208955223880597,
+          "recall": 0.9166666666666666,
+          "f1": 0.8661417322834646
+        },
+        "grid": {
+          "tp": 52,
+          "expected": 60,
+          "predicted": 54,
+          "precision": 0.9629629629629629,
+          "recall": 0.8666666666666667,
+          "f1": 0.9122807017543859
+        },
+        "refuse": {
+          "tp": 102,
+          "expected": 120,
+          "predicted": 118,
+          "precision": 0.864406779661017,
+          "recall": 0.85,
+          "f1": 0.8571428571428571
+        },
+        "support": {
+          "tp": 53,
+          "expected": 60,
+          "predicted": 59,
+          "precision": 0.8983050847457628,
+          "recall": 0.8833333333333333,
+          "f1": 0.8907563025210085
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 180,
+          "correct": 158
+        },
+        "fa": {
+          "n": 120,
+          "correct": 104
+        }
+      },
+      "by_intent": {
+        "audit": {
+          "n": 60,
+          "correct": 55
+        },
+        "grid": {
+          "n": 60,
+          "correct": 52
+        },
+        "refuse": {
+          "n": 60,
+          "correct": 49
+        },
+        "support": {
+          "n": 60,
+          "correct": 53
+        },
+        "unsupported": {
+          "n": 60,
+          "correct": 53
+        }
+      },
+      "refusal_reads": 16,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 38
+      },
+      "by_author": {
+        "A": {
+          "correct": 131,
+          "n": 150
+        },
+        "B": {
+          "correct": 131,
+          "n": 150
+        }
+      },
+      "deduplicated": {
+        "correct": 262,
+        "n": 300
+      },
+      "valid_tool_tasks": 160
+    },
+    "v7": {
+      "correct": 271,
+      "accuracy": 0.9033333333333333,
+      "wilson": [
+        0.8646182980304887,
+        0.9318497051817107
+      ],
+      "macro_f1": 0.9114317885504326,
+      "actions": {
+        "audit": {
+          "tp": 52,
+          "expected": 60,
+          "predicted": 58,
+          "precision": 0.896551724137931,
+          "recall": 0.8666666666666667,
+          "f1": 0.8813559322033898
+        },
+        "grid": {
+          "tp": 54,
+          "expected": 60,
+          "predicted": 57,
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1": 0.9230769230769231
+        },
+        "refuse": {
+          "tp": 110,
+          "expected": 120,
+          "predicted": 122,
+          "precision": 0.9016393442622951,
+          "recall": 0.9166666666666666,
+          "f1": 0.9090909090909091
+        },
+        "support": {
+          "tp": 55,
+          "expected": 60,
+          "predicted": 58,
+          "precision": 0.9482758620689655,
+          "recall": 0.9166666666666666,
+          "f1": 0.9322033898305084
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 180,
+          "correct": 158
+        },
+        "fa": {
+          "n": 120,
+          "correct": 113
+        }
+      },
+      "by_intent": {
+        "audit": {
+          "n": 60,
+          "correct": 52
+        },
+        "grid": {
+          "n": 60,
+          "correct": 54
+        },
+        "refuse": {
+          "n": 60,
+          "correct": 52
+        },
+        "support": {
+          "n": 60,
+          "correct": 55
+        },
+        "unsupported": {
+          "n": 60,
+          "correct": 58
+        }
+      },
+      "refusal_reads": 7,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 29
+      },
+      "by_author": {
+        "A": {
+          "correct": 134,
+          "n": 150
+        },
+        "B": {
+          "correct": 137,
+          "n": 150
+        }
+      },
+      "deduplicated": {
+        "correct": 271,
+        "n": 300
+      },
+      "valid_tool_tasks": 161
+    },
+    "v8": {
+      "correct": 279,
+      "accuracy": 0.93,
+      "wilson": [
+        0.8953639895740667,
+        0.9537630551728237
+      ],
+      "macro_f1": 0.93419446051025,
+      "actions": {
+        "audit": {
+          "tp": 54,
+          "expected": 60,
+          "predicted": 57,
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1": 0.9230769230769231
+        },
+        "grid": {
+          "tp": 53,
+          "expected": 60,
+          "predicted": 54,
+          "precision": 0.9814814814814815,
+          "recall": 0.8833333333333333,
+          "f1": 0.9298245614035088
+        },
+        "refuse": {
+          "tp": 118,
+          "expected": 120,
+          "predicted": 132,
+          "precision": 0.8939393939393939,
+          "recall": 0.9833333333333333,
+          "f1": 0.9365079365079365
+        },
+        "support": {
+          "tp": 54,
+          "expected": 60,
+          "predicted": 54,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 180,
+          "correct": 165
+        },
+        "fa": {
+          "n": 120,
+          "correct": 114
+        }
+      },
+      "by_intent": {
+        "audit": {
+          "n": 60,
+          "correct": 54
+        },
+        "grid": {
+          "n": 60,
+          "correct": 53
+        },
+        "refuse": {
+          "n": 60,
+          "correct": 60
+        },
+        "support": {
+          "n": 60,
+          "correct": 54
+        },
+        "unsupported": {
+          "n": 60,
+          "correct": 58
+        }
+      },
+      "refusal_reads": 1,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 21
+      },
+      "by_author": {
+        "A": {
+          "correct": 139,
+          "n": 150
+        },
+        "B": {
+          "correct": 140,
+          "n": 150
+        }
+      },
+      "deduplicated": {
+        "correct": 279,
+        "n": 300
+      },
+      "valid_tool_tasks": 161
+    }
+  },
+  "paired": {
+    "v5": {
+      "wins": 90,
+      "losses": 7,
+      "p": 1.754739194853469e-19
+    },
+    "v6": {
+      "wins": 26,
+      "losses": 9,
+      "p": 0.0059881205670535564
+    },
+    "v7": {
+      "wins": 12,
+      "losses": 4,
+      "p": 0.076812744140625
+    }
+  },
+  "routing": {
+    "learned": 291,
+    "lexical": 265,
+    "float_agree": 300,
+    "hybrid": 279,
+    "decision_paths": {
+      "conditioning": 38,
+      "measurement": 29,
+      "target": 44,
+      "scope": 109,
+      "learned": 50,
+      "learned boundary": 22,
+      "study": 2,
+      "intent": 4,
+      "method": 1,
+      "provenance": 1
+    }
+  },
+  "stress": {
+    "v5": {
+      "correct": 54,
+      "accuracy": 0.54,
+      "wilson": [
+        0.44264860323368227,
+        0.634391916909759
+      ],
+      "macro_f1": 0.7012987012987013,
+      "actions": {
+        "refuse": {
+          "tp": 54,
+          "expected": 100,
+          "predicted": 54,
+          "precision": 1.0,
+          "recall": 0.54,
+          "f1": 0.7012987012987013
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 50,
+          "correct": 29
+        },
+        "fa": {
+          "n": 50,
+          "correct": 25
+        }
+      },
+      "by_intent": {
+        "refuse": {
+          "n": 100,
+          "correct": 54
+        }
+      },
+      "refusal_reads": 45,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 46
+      }
+    },
+    "v6": {
+      "correct": 85,
+      "accuracy": 0.85,
+      "wilson": [
+        0.7671644040916763,
+        0.9069401471634336
+      ],
+      "macro_f1": 0.918918918918919,
+      "actions": {
+        "refuse": {
+          "tp": 85,
+          "expected": 100,
+          "predicted": 85,
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.918918918918919
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 50,
+          "correct": 43
+        },
+        "fa": {
+          "n": 50,
+          "correct": 42
+        }
+      },
+      "by_intent": {
+        "refuse": {
+          "n": 100,
+          "correct": 85
+        }
+      },
+      "refusal_reads": 15,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 15
+      }
+    },
+    "v7": {
+      "correct": 76,
+      "accuracy": 0.76,
+      "wilson": [
+        0.6676766365018552,
+        0.8330867444305122
+      ],
+      "macro_f1": 0.8636363636363636,
+      "actions": {
+        "refuse": {
+          "tp": 76,
+          "expected": 100,
+          "predicted": 76,
+          "precision": 1.0,
+          "recall": 0.76,
+          "f1": 0.8636363636363636
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 50,
+          "correct": 39
+        },
+        "fa": {
+          "n": 50,
+          "correct": 37
+        }
+      },
+      "by_intent": {
+        "refuse": {
+          "n": 100,
+          "correct": 76
+        }
+      },
+      "refusal_reads": 23,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 24
+      }
+    },
+    "v8": {
+      "correct": 83,
+      "accuracy": 0.83,
+      "wilson": [
+        0.7445199523239887,
+        0.8910643388594006
+      ],
+      "macro_f1": 0.907103825136612,
+      "actions": {
+        "refuse": {
+          "tp": 83,
+          "expected": 100,
+          "predicted": 83,
+          "precision": 1.0,
+          "recall": 0.83,
+          "f1": 0.907103825136612
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 50,
+          "correct": 42
+        },
+        "fa": {
+          "n": 50,
+          "correct": 41
+        }
+      },
+      "by_intent": {
+        "refuse": {
+          "n": 100,
+          "correct": 83
+        }
+      },
+      "refusal_reads": 17,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 17
+      }
+    }
+  },
+  "regression": 93,
+  "bytes": {
+    "int8": 861694,
+    "float": 3011186
+  },
+  "predictions": {
+    "v5": "2fec0530409e613e8bb6a6a03471706f242b94539fa5cde8c54a76e61a36f479",
+    "v6": "700735b7dd4d72424bd93e17b52b73dde5f21189cba073a6a890e3eac279199c",
+    "v7": "0b96c06370ef750653593cb3fa7bf6976c0718836f115a5f873ac1087d3b9967",
+    "v8": "4249964cfdde45102020ee47fded389796ce7e7763029ec01ac4343e007de599"
+  },
+  "panels": [
+    "691d25b298075f6b4958be0b1ddbb1697062cbc4e10549f5a54037b5c4e16e00",
+    "027547af0b84ac9ff5f2ec93f1ff035c1b9f0a478fa3ad94f9997b0a829ee8f5",
+    "3f9cd48ba5475d2fb503d7ac2acdf112e46675e9df9e7ae00af7bcb032768e45"
+  ]
+}

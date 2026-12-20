@@ -1,0 +1,83 @@
+{
+  "catalog": "e55da4ee5d849e88c112a953ed21e07dfe51c93c98f250c16634e51a52460fb6",
+  "conflicts": {
+    "competing_review": {
+      "conflict": 1,
+      "won": 1
+    },
+    "denials": {
+      "action": 1,
+      "cross_scope_approval": 1,
+      "cross_scope_draft": 1,
+      "evidence": 1,
+      "late_reject": 1,
+      "missing_token": 1,
+      "no_confirmation": 1,
+      "pair": 1,
+      "patient": 1,
+      "tool_version": 1,
+      "unknown_action": 1,
+      "withheld": 1,
+      "wrong_approval": 1,
+      "wrong_draft": 1,
+      "wrong_role": 1
+    },
+    "distinct_scopes": 2,
+    "held_out_reads": 0
+  },
+  "recovery": {
+    "post": {
+      "after_recovery": {
+        "approved": 1,
+        "checked": 1,
+        "pending": 1
+      },
+      "before_recovery": {
+        "approved": 1,
+        "checked": 1,
+        "pending": 1
+      },
+      "held_out_reads": 1
+    },
+    "pre": {
+      "after_recovery": {
+        "approved": 1,
+        "checked": 1,
+        "pending": 1
+      },
+      "before_recovery": {
+        "approved": 1,
+        "pending": 1
+      },
+      "held_out_reads": 2
+    }
+  },
+  "schema": 1,
+  "tool_version": "4bebd661428e703d263f8d88a64518e7551ad534544fc603e46d55006c9bb68f",
+  "workload": {
+    "approved_check_deliveries": 72,
+    "committed": {
+      "approved": 18,
+      "checked": 18,
+      "pending": 35,
+      "rejected": 17
+    },
+    "denied_before_hidden_read": {
+      "pending": 35,
+      "rejected": 17
+    },
+    "duplicate_drafts_avoided": 245,
+    "journal": {
+      "drafts": 35,
+      "held_out_reads": 18,
+      "visible_reads": 105
+    },
+    "matched_draft_receipts": 280,
+    "naive": {
+      "drafts": 280,
+      "visible_reads": 840
+    },
+    "unique_requests": 35,
+    "workers": 4
+  }
+}

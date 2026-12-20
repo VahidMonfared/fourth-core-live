@@ -1,0 +1,54 @@
+{
+  "primary": {
+    "agree": {
+      "n": 276,
+      "correct": 273,
+      "declines": 112,
+      "reads": 164,
+      "refusal_reads": 1,
+      "model_label": 273,
+      "wilson": [
+        0.9685354085241715,
+        0.9962966114982799
+      ]
+    },
+    "differ": {
+      "n": 24,
+      "correct": 6,
+      "declines": 20,
+      "reads": 1,
+      "refusal_reads": 0,
+      "model_label": 18,
+      "wilson": [
+        0.11999366228595006,
+        0.44899444005154
+      ]
+    }
+  },
+  "stress": {
+    "differ": {
+      "n": 64,
+      "correct": 63,
+      "declines": 63,
+      "reads": 1,
+      "refusal_reads": 1,
+      "model_label": 1,
+      "wilson": [
+        0.9166589839990573,
+        0.9972364580766626
+      ]
+    },
+    "agree": {
+      "n": 36,
+      "correct": 20,
+      "declines": 20,
+      "reads": 16,
+      "refusal_reads": 16,
+      "model_label": 20,
+      "wilson": [
+        0.39581061755697294,
+        0.7045873125991978
+      ]
+    }
+  }
+}

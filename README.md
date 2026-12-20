@@ -1,5 +1,20 @@
 # Fourth Core
 
+## [Try the current version](https://vahidmonfared.github.io/fourth-core-live/#question)
+
+[Run the agent](https://vahidmonfared.github.io/fourth-core-live/#question) · [Open local files](https://vahidmonfared.github.io/fourth-core-live/files.html) · [Explore measured results](https://vahidmonfared.github.io/fourth-core-live/bench.html#latest) · [Three-minute walkthrough](evidence/v8_guide.md)
+
+Does a cell pair stay close in a fourth field of the same tumor? Click **Run P18** to see how the spatial reference changes two signs. **Preview tool** shows the proposed action before a typed request runs. **Search evidence** retrieves a cited passage. The optional language model runs on the device and can choose a second check. Local files provides a separate workspace for public tables, coordinates, images and notes. Never enter confidential data.
+
+* [Question to answer](evidence/v8_route.md) · V8 verified 279 of 300 authored English and Persian requests. The original V5 verified 196 on the same panel. The classifier alone matched 291 tool labels. Of 100 separate mixed-intent prompts, 17 triggered public reads when the agent should have declined.
+* [Three local models](evidence/v6_gpu.md) · Validating and reusing Qwen 3B proposals reduced calls from 152 to ten per 88-task pass. Direct rules completed all cases with less time and GPU energy. [GPU figure](evidence/v8_gpu.pdf)
+* [PubMedQA](evidence/v6_gpu_pqa.md) · Qwen 3B, Qwen 7B and Llama 8B matched 337, 330 and 294 of 500 official labels. [Published comparisons](evidence/v6_global.md) use other prompts and hardware.
+* [Retry experiment](evidence/v8_journal.md) · A standalone SQLite prototype recorded 35 drafts across 280 repeated deliveries. It is separate from this static deployment.
+
+These are research software tests. The website has no clinical authorization, hospital integration or patient-facing decision support. The source atlas and reviewed examples are public. The website does not enforce access control on its public assets.
+
+![Model proposals, verification, latency and GPU energy](evidence/v8_gpu.png)
+
 [**Open the interactive agent**](https://vahidmonfared.github.io/fourth-core-live/) · [Transfer study](evidence/external.md) · [Model comparisons](evidence/upgrade.md) · [Routing test](evidence/browser_routing.md)
 
 Can a cell neighborhood pattern seen in three regions of a tumor be verified in a fourth? Explore 251,028 cells in 140 colorectal tissue cores. This research demonstration uses public annotated coordinates. It measures spatial proximity. It cannot diagnose disease, establish signaling or predict treatment response.

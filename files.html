@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; media-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore a public spatial field, numeric table, research note or image on your own device with Fourth Core.">
+  <title>Local files · Fourth Core</title>
+  <link rel="stylesheet" href="./files.css?v=91647a5a12">
+  <script src="./files.js?v=899d26b22a" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to workspace</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true">
+          <g fill="currentColor"><circle cx="10" cy="10" r="8"/><circle cx="29" cy="10" r="8"/><circle cx="10" cy="29" r="8"/></g>
+          <circle cx="29" cy="29" r="8" fill="none" stroke="#cd5941" stroke-width="2.5"/><circle cx="29" cy="29" r="2.8" fill="#cd5941"/>
+        </svg>
+        Fourth Core
+      </a>
+      <nav aria-label="Fourth Core">
+        <a href="./index.html">Workspace</a>
+        <a href="./validation.html#quality">Validation</a>
+        <a href="#main" aria-current="page">Local files</a>
+      </nav>
+      <span class="local">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>
+        </svg>
+        On this device
+      </span>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Local analysis &nbsp; / &nbsp; Research only</p>
+        <h1>Ask about <em>your file.</em></h1>
+        <p>Use public or de-identified data only. <strong>Never open personal health information.</strong><br>The page reads one file in memory. It makes no uploads and saves no history.</p>
+      </div>
+      <div class="drop" id="drop">
+        <input id="file" type="file" accept=".csv,.tsv,.md,.txt,.png,.jpg,.jpeg" autocomplete="off" hidden>
+        <button class="primary" id="choose" type="button" aria-describedby="limits">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 15V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 19l2-8h17l-2 8z" stroke-linejoin="round"/>
+          </svg>
+          Open a file
+        </button>
+        <p id="limits"><b>Or drop one here</b><br>CSV, TSV, TXT, MD · 2 MiB<br>PNG, JPEG · 6 MiB / 4 MP</p>
+      </div>
+    </div>
+    <noscript>Open this page with JavaScript enabled to run the local analysis.</noscript>
+    <div class="strip">
+      <div role="group" class="samples" aria-label="Public examples">
+        <span>Try an example</span>
+        <button type="button" id="sample-cells" aria-pressed="false">Cell map</button>
+        <button type="button" id="sample-table" aria-pressed="false">Table</button>
+        <button type="button" id="sample-text" aria-pressed="false">Note</button>
+        <button type="button" id="sample-image" aria-pressed="false">Image</button>
+      </div>
+      <button type="button" id="clear">Clear workspace</button>
+    </div>
+    <p id="status" role="status">Preparing the public example…</p>
+    <p id="error" role="alert" hidden></p>
+    <div class="work" id="work" hidden>
+      <section class="view" aria-labelledby="view-title">
+        <div class="view-head">
+          <div>
+            <p id="origin" class="eyebrow"></p>
+            <h2 id="view-title"></h2>
+          </div>
+          <p id="scope"></p>
+        </div>
+        <div class="controls" id="controls" hidden>
+          <label><span id="first-label">Type A</span><select id="first" dir="auto"></select></label>
+          <label id="second-wrap"><span id="second-label">Type B</span><select id="second" dir="auto"></select></label>
+          <label id="knn-wrap">Neighbors<select id="knn"></select></label>
+        </div>
+        <div class="plot" id="plot">
+          <canvas id="picture" width="1200" height="640" aria-label="Current data visualization" role="img"></canvas>
+          <div id="legend"></div>
+          <div class="pixel-meta" id="pixel-meta" hidden>
+            <canvas id="hist" width="520" height="160" role="img" aria-label="Brightness histogram from 0 at left to 255 at right"></canvas>
+            <p>Brightness · 0 to 255</p>
+          </div>
+        </div>
+        <div id="lines" dir="auto" hidden tabindex="0" role="region" aria-label="Source lines"></div>
+        <div class="view-more">
+          <p id="view-note"></p>
+          <dl id="facts"></dl>
+        </div>
+      </section>
+      <section class="ask" aria-labelledby="ask-title">
+        <div class="ask-head">
+          <h2 id="ask-title">Ask a question</h2>
+          <span>English &nbsp; / &nbsp; <span lang="fa">فارسی</span></span>
+        </div>
+        <label class="sr" for="question">Type a question about the open file</label>
+        <div class="compose">
+          <textarea id="question" maxlength="300" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" aria-describedby="guide" dir="auto" placeholder="Ask about the open file…"></textarea>
+          <button class="primary" type="button" id="ask" aria-label="Ask about this file">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12h17m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p id="guide"></p>
+        <div id="prompts" aria-label="Suggested questions"></div>
+        <article id="answer" aria-live="polite" aria-atomic="true"></article>
+        <details id="method"><summary>How this result was obtained</summary><p id="trace"></p></details>
+      </section>
+    </div>
+    <p id="source" hidden></p>
+    <div class="limits">
+      <details>
+        <summary>Prepare a file</summary>
+        <p><b>Cells</b> · One field with equal x and y units. Use <code>x,y,type</code>, one cell per row, 2–5,000 cells and up to 64 labels. Coordinates must be finite and between −10⁹ and 10⁹. Identical positions count as separate cells.</p>
+        <p><b>Tables</b> · UTF-8, a header and comma, tab or semicolon separators. Up to 50,000 records, 100 columns and 250,000 fields. At least one numeric column. Empty, NA, N/A, null and NaN entries are treated as missing.</p>
+        <p><b>Notes</b> · UTF-8 plain text or Markdown. Up to 20,000 lines. Search returns excerpts in the original language. It does not follow links or instructions.</p>
+        <p><b>Images</b> · A single static PNG or JPEG, up to 4,096 pixels per side and 4 million pixels total. Pixel summaries describe the decoded image only.</p>
+      </details>
+      <details>
+        <summary>Privacy and boundaries</summary>
+        <p>This tool uses calculations and word matching on your device. It has no remote model, persistent file store, analytics or automatic uploads. After loading these three page files, it works offline. For a disconnected session open a trusted local copy.</p>
+        <p>Use files you may share publicly. This page cannot reliably detect identifiers or remove health information. Check names, image labels, notes and metadata beforehand. Browser extensions and your device are outside this page’s control.</p>
+        <p>Clear the workspace to remove the active file and question from the interface. This does not erase the source file or guarantee secure memory erasure. These summaries do not diagnose, predict clinical outcomes or run the study models on new files.</p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
