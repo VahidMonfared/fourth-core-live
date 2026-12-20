@@ -52,8 +52,24 @@ export async function select(question,evidence,options,progress) {
   const clean=t=>t.replace(/[<>|]/g," ").slice(0,148);
   const prompt="<|im_start|>system\nSelect the most useful follow-up analysis. Answer only A, B or C.<|im_end|>\n<|im_start|>user\nQuestion: "+clean(question)+"\nEvidence: "+clean(evidence)+"\n"+options.map((o,i)=>letters[i]+". "+o[1]).join("\n")+"\nWhich tool should I use next?<|im_end|>\n<|im_start|>assistant\n";
   const start=performance.now();
-  const result=await lm.createCompletion(prompt,{nPredict:2, sampling:{temp:0.01,top_k:1,grammar:'root ::= "A" | "B" | "C"'},useCache:false});
-  const index=letters.indexOf(result.trim());
-  if(index<0) throw Error("No valid tool was selected");
-  return {key:options[index][0],label:options[index][1],choice:letters[index],options,sha256:digest,ms:Math.round(performance.now()-start)};
+  // Closed-set decoding. Sum the probability of each letter with and without a
+  // leading space. No free-form completion can be interpreted as a tool name.
+  await lm.kvClear();
+  const ids=await lm.tokenize(prompt,true);
+  await lm.decode(ids,{});
+  const distribution=new Map((await lm.getLogits(-1)).map(({token,p})=>[token,p]));
+  const scores=[];
+  for(const letter of letters) {
+    const alternatives=new Set();
+    for(const prefix of [""," "]) {
+      const tokens=await lm.tokenize(prefix+letter,false);
+      if(tokens.length===1) alternatives.add(tokens[0]);
+    }
+    scores.push([...alternatives].reduce((n,i)=>n+(distribution.get(i)||0),0));
+  }
+  const total=scores.reduce((s,n)=>s+n,0);
+  if(!(total>0)) throw Error("No tool token found in "+distribution.size+" model outputs");
+  const index=scores.indexOf(Math.max(...scores));
+  return {key:options[index][0],label:options[index][1],choice:letters[index],options,
+    relativeTokenWeights:scores.map(n=>n/total),sha256:digest,ms:Math.round(performance.now()-start)};
 }

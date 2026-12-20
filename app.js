@@ -124,7 +124,17 @@ function showTab(id) {
 
 async function api(path, body, shortcut) {
   if (publicLab) {
-    if(path==="ask") return publicLab.ask(body,shortcut,msg=>$("activity").textContent=msg);
+    if(path==="ask") return publicLab.ask(body,shortcut,msg=>$("activity").textContent=msg,data=>{
+      if (data.audit) {
+        activeAudit={data,request:body};
+        renderMaps();
+        $("atlas-content").hidden=false;
+        $("review-box").hidden=true;
+      }
+      $("response").replaceChildren(element("h3","",body.question),element("p","answer",data.answer));
+      $("agent-links").replaceChildren();
+      $("provenance").hidden=true;
+    });
     if(path==="review") return publicLab.review(body);
     if(path==="catalog") return publicLab.catalog();
     throw Error("Unknown action");

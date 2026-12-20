@@ -1,0 +1,7 @@
+# Exploratory transfer of the CRC ensemble to TONIC
+
+This plan follows the [CRC model plan](upgrade_plan.md) and [TONIC field selection](external_plan.md). The first TONIC gate and logistic results were already known. Before applying the ensemble to TONIC, retain the CRC settings for all members and both rankings. Learn the stacking weights on five patient-grouped inner folds of CRC and fit the final members using all 35 CRC patients. No normalization, calibration, training, model choice or threshold selection uses TONIC. The target is direction of contact enrichment at ten neighbors. No patient outcome is modeled.
+
+Use the same four fields per donor in ascending source order. Score all 21 pairs per field once. Compare eight-slot yield, conditional agreement and coverage against CRC-trained logistic and smoothed pair baselines. Include the inexpensive visible update and matched wrong-sign penalties. Repeat the primary comparison with the original gate's own number of slots per field. Report the change from the original gate and compare to the cheaper rankers. Preserve patient blocks for 5,000 bootstrap replicates with seed 184287.
+
+Display unlike pairs and non-stromal pairs among the same issued calls, without reranking or selecting a new budget. Omitting a pair from reporting does not remove its contribution to the shared spatial context. This is a check on coarse label harmonization. Only grouped counts, metrics, source weights and run metadata leave memory.

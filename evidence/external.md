@@ -59,4 +59,4 @@ python scripts/external_verify.py
 python scripts/external_figure.py
 ```
 
-The aggregate [scores and intervals](external.json), annotation check and vector figure require no raw files for viewing. Both downloads check the expected byte ranges and the scripts validate content hashes. Source data remain under the ignored local data directory. Credit the public TONIC authors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for these derived aggregates and state that region selection, cell grouping, graph analysis and scoring are new analyses.
+The aggregate [scores and intervals](external.json), [annotation check](external_versions.json) and vector figure require no raw files for viewing. Both downloads check the expected byte ranges and the scripts validate content hashes. Source data remain under the ignored local data directory. Credit the public TONIC authors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for these derived aggregates and state that region selection, cell grouping, graph analysis and scoring are new analyses.

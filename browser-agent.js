@@ -68,7 +68,7 @@ function rank(r,policy) {
     return {pair:p.id,joint:a[2],rank:a[order]};
   }).sort((a,b)=>a.rank-b.rank).slice(0,8);
 }
-async function ask(request,preset,progress) {
+async function ask(request,preset,progress,preview) {
   const start=performance.now();
   const route=preset?{topic:preset,reason:"Shortcut"}:FourthRouter.plan(request.question,model);
   let topic=route.topic;
@@ -90,16 +90,17 @@ async function ask(request,preset,progress) {
     data.trace.splice(-1,0,{tool:"Replay the nested ensemble",detail:"Archived with "+request.patient+" excluded. Review priority "+rank8+"/21, or "+averse+"/21 with a higher error penalty."});
   }
   if(request.use_llm && topic!=="refuse"){
+    if (preview) preview(data);
     const menu=({"compare":["external","budget","phenotype","runtime"],"sources":["external","compare","budget"],"audit":["grid","features","support","explain"],"explain":["features","support","grid","neuron"]})[data.intent];
     const options=menu.filter(k=>k!==topic).slice(0,3).map(k=>[k,about[k]]);
     try{
-      const {select}=await import("./copilot.mjs");
+      const {select}=await import("./copilot.mjs?v=2");
       const chosen=await select(request.question,data.answer,options,progress);
       if(!options.some(([k])=>k===chosen.key)) throw Error("Unknown tool");
       const answer=chosen.key==="external"?transfer(request.pair):await FourthStudy.supplement(data.run,chosen.key);
       data.follow={...chosen,answer};
       data.engine="SmolLM2 · 135M + tools";
-      data.trace.push({tool:"On-device SmolLM2",detail:chosen.choice+" · "+chosen.label+" · "+chosen.ms+" ms inference · numeric output supplied by tool.",ms:Math.round(performance.now()-start)});
+      data.trace.push({tool:"On-device SmolLM2",detail:chosen.choice+" · "+chosen.label+" · "+chosen.ms+" ms inference · numeric output supplied by tool. Relative token weights A/B/C "+chosen.relativeTokenWeights.map(x=>x.toFixed(3)).join(" / ")+". These are not probabilities of being correct.",ms:Math.round(performance.now()-start)});
     }catch(err){
       data.warning="SmolLM2 could not run on this device. The primary analysis used the local tools only. Check your connection and retry.";
       data.trace.push({tool:"LLM unavailable",detail:String(err.message).slice(0,160)});
