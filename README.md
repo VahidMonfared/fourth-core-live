@@ -10,7 +10,7 @@ Jump to [a sign reversal](https://vahidmonfared.github.io/fourth-core-live/?case
 
 1. Press **Audit**. Inspect the three maps and the decision. Click any map, then select a cell to see its ten nearest neighbors.
 2. Open **Second read** to compare the fitted models. The ensemble uses archived patient-excluded predictions.
-3. Choose **Reveal core** to check the hidden observation, or **Reject** to leave it hidden in this run. Export **Run JSON** for a record. The archive is public and review is a workflow control.
+3. Choose **Reveal core** to check the hidden observation, or **Reject** to leave it hidden in this run. Press **Verify from cell coordinates** to rebuild the graphs for every visible map and compare the stored scores with an independent distance calculation. Export **Run JSON** for a record. The archive is public and review is a workflow control.
 4. Type `P18, B cells and CD8, hold out 35_A. Check the local background.` Try `Which features drove the estimate?` or `What happened when neurons were switched off?`
 5. Run **Rank 8 pairs**. Change the ranking policy to compare yield against the cost of a wrong call. **External test** reports aggregate results for the selected pair on independent breast cancer data. Select B × Mac to see a failure.
 6. Turn on **SmolLM2** and ask another question. A small language model reads your question and initial result on this device and chooses a second analysis from three permitted tools. The selected tool computes or looks up the answer. The model cannot supply measurements or approve a reveal.

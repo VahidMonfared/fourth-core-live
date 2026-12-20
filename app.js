@@ -77,7 +77,10 @@ function exportLink(entry) {
     anchor.removeAttribute("target");
     anchor.href="#";
     anchor.addEventListener("click",()=>{
-      const blob = new Blob([JSON.stringify(publicLab.record(entry.data.run),null,2)],{type:"application/json"});
+      const record=publicLab.record(entry.data.run);
+      if(entry.counts) record.coordinate_check=entry.counts;
+      if(entry.order) record.displayed_ranking={method:entry.order,rows:entry.order==="live"?entry.data.audit.ranked:publicLab.rank(entry.request,entry.order)};
+      const blob = new Blob([JSON.stringify(record,null,2)],{type:"application/json"});
       const url=URL.createObjectURL(blob);
       anchor.href=url;
       setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -252,6 +255,87 @@ function nearest(cells, x, y, limit, skip = -1) {
 function pairLink(center, neighbor, pair, types = catalog.types) {
   const a = types[center[2]], b = types[neighbor[2]];
   return (a === pair.a && b === pair.b) || (a === pair.b && b === pair.a);
+}
+
+// Rebuild the directed graph by exhaustive distances. The study was prepared
+// with a separate Python KD-tree implementation. This has no model inputs.
+function rebuildGraph(cells,types){
+  const n=cells.length, t=types.length;
+  const count=new Int32Array(t);
+  const edges=[5,10,20].map(()=>new Int32Array(t*t));
+  const grid=new Int32Array(16*16), tileCount=new Int32Array(16*t), sizes=new Int32Array(16);
+  const xs=cells.map(c=>c[0]), ys=cells.map(c=>c[1]);
+  const x0=Math.min(...xs), y0=Math.min(...ys), dx=Math.max(...xs)-x0+1,dy=Math.max(...ys)-y0+1;
+  const tile=cells.map(([x,y,c])=>{
+    const b=Math.floor(4*(x-x0)/dx)+4*Math.floor(4*(y-y0)/dy);
+    sizes[b]++; tileCount[b*t+c]++;count[c]++;
+    return b;
+  });
+  cells.forEach(([x,y,c],i)=>{
+    const near=nearest(cells,x,y,20,i);
+    near.forEach(({i:j},rank)=>{
+      const link=c*t+cells[j][2];
+      edges[2][link]++;
+      if(rank<10) {edges[1][link]++;grid[16*tile[i]+tile[j]]++;}
+      if(rank<5) edges[0][link]++;
+    });
+  });
+  return pair=>{
+    const a=types.indexOf(pair.a),b=types.indexOf(pair.b);
+    const observed=edges.map(m=>m[a*t+b]+(a===b?0:m[b*t+a]));
+    const E=10*count[a]*(count[b]-Number(a===b))*(a===b?1:2)/(n-1);
+    const scores=observed.map((o,i)=>Math.log2((o+.5)/(E*[.5,1,2][i]+.5)));
+    let expected=0;
+    for(let k=0;k<256;k++){
+      if(!grid[k]) continue;
+      const u=Math.floor(k/16),v=k%16;
+      const term=(i,j)=>tileCount[u*t+i]*(tileCount[v*t+j]-Number(u===v&&i===j));
+      expected+=grid[k]*(term(a,b)+(a===b?0:term(b,a)))/(sizes[u]*(sizes[v]-Number(u===v)));
+    }
+    return {O:observed[1],E,L5:scores[0],score:scores[1],L20:scores[2],local:Math.log2((observed[1]+.5)/(expected+.5))};
+  };
+}
+
+function renderCheck(entry){
+  $("check-coordinates").hidden=!publicLab;
+  if(!publicLab) return;
+  const out=$("recount-output");
+  out.replaceChildren();
+  if(!entry.counts) return;
+  const ok=entry.counts.every(x=>x.matches);
+  const message=ok?"Reproduced "+entry.counts.length*4+" scores from "+fmt(entry.counts.reduce((s,x)=>s+x.cells,0))+" cells.":"Mismatch. Check the source files before using these results.";
+  out.append(element("strong",ok?"":"problem",message));
+  for(const row of entry.counts){
+    out.append(element("p","",row.id+"  ·  "+row.O+" links vs "+row.E.toFixed(2)+" expected  ·  "+signed(row.score)));
+  }
+  out.append(element("p","detail","Rebuilt 5, 10 and 20-neighbor scores plus the local reference. Counts shown at k = 10. This verifies arithmetic. A forecast can still be wrong."));
+}
+
+async function verifyMaps(){
+  if (busy||!activeAudit) return;
+  const entry=activeAudit, audit=entry.data.audit, pair=pairFor(audit.pair);
+  const maps=audit.cores.slice();
+  if(entry.review?.core) maps.push(entry.review.core);
+  const rows=[];
+  setBusy(true,"Rebuilding cell neighborhoods…");
+  $("recount").disabled=true;
+  try {
+    for(const core of maps){
+      $("recount-output").textContent="Checking "+core.id+" from "+fmt(core.cells.length)+" cells…";
+      await new Promise(resolve=>setTimeout(resolve,20));
+      const values=rebuildGraph(core.cells,catalog.types)(pair);
+      const matches=Object.entries(values).every(([key,v])=>Math.abs(core[key]-v)<1e-9);
+      rows.push({id:core.id,cells:core.cells.length,...values,matches});
+    }
+    entry.counts=rows;
+    renderCheck(entry);
+  } catch(error) {
+    $("recount-output").textContent="Could not verify these cells.";
+    showError(error);
+  } finally {
+    $("recount").disabled=false;
+    setBusy(false);
+  }
 }
 
 function drawNeighbors(canvas, cells, index, pair, k) {
@@ -462,6 +546,7 @@ function renderReview() {
   $("note").value = activeAudit.draft || "";
   $("review-form").hidden = Boolean(review);
   $("review-response").textContent = review?.answer || "";
+  renderCheck(activeAudit);
   $("review-links").replaceChildren();
   if (activeAudit !== responseEntry) {
     $("review-links").append(button("View audit trace", () => {
@@ -683,6 +768,7 @@ async function reviewAudit(action) {
       throw new Error("The held-out core could not be verified. Check this run’s JSON record.");
     }
     activeAudit.review = {...review, action, core: action === "reveal" ? review.core : null};
+    if(action==="reveal") delete activeAudit.counts;
     activeAudit.draft = "";
     renderAnswer(activeAudit);
     renderHistory();
@@ -696,6 +782,7 @@ async function reviewAudit(action) {
 
 function wireEvents() {
   if(publicLab){
+    $("recount").addEventListener("click",verifyMaps);
     $("slots").addEventListener("input",renderCapacity);
     $("validation").hidden=false;
     $("tools-demo").hidden=false;
@@ -800,5 +887,5 @@ if (typeof document !== "undefined") {
   wireEvents();
   init();
 } else if (typeof module !== "undefined") {
-  module.exports = {nearest, pairLink};
+  module.exports = {nearest, pairLink, rebuildGraph};
 }

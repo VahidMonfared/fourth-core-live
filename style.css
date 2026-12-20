@@ -31,6 +31,12 @@
 #pathway {display:flex; gap:.4rem; flex-wrap:wrap; margin:.75rem 0; font-size:.76rem}
 #pathway span {padding:.2rem .42rem; border-radius:.3rem; background:var(--sea);color:var(--teal)}
 #pathway .stop {background:var(--salmon); color:var(--rust)}
+#check-coordinates {margin-top:.9rem}
+#recount {font-size:.81rem;padding:.38rem .68rem; color:var(--teal)}
+#recount-output:not(:empty) {margin:.6rem 0; padding:.85rem; background:var(--white);border-left:3px solid var(--teal);font-size:.8rem}
+#recount-output p {margin:.38rem 0;font:.78rem/1.45 var(--mono)}
+#recount-output .detail {font:inherit; color:var(--sub)}
+#recount-output .problem {color:var(--rust)}
 #rank-mode {font-size:.84rem; width:100%; margin-top:.8rem}
 #validation {margin:1.5rem 0 2rem; padding:clamp(1rem,3vw,2.3rem); border-radius:1rem; background:var(--white);border:1px solid var(--line)}
 #validation h2 {margin:.6rem 0 1rem}
