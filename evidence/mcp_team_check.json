@@ -1,0 +1,6 @@
+{
+  "branches": 4,
+  "human_stops": 4,
+  "successful_tool_calls": 9,
+  "denied_role_requests": 3
+}

@@ -4,6 +4,12 @@
 
 Can a cell neighborhood pattern seen in three regions of a tumor be verified in a fourth? Explore 251,028 cells in 140 colorectal tissue cores. This research demonstration uses public annotated coordinates. It measures spatial proximity. It cannot diagnose disease, establish signaling or predict treatment response.
 
+## [Review the independent breast study](https://vahidmonfared.github.io/fourth-core-live/?case=reliability)
+
+Try the [SHAP team](https://vahidmonfared.github.io/fourth-core-live/?case=shap). Ask **Show SHAP for P01 CD8 and Stroma, hold out 1_A**. The analyst ranks the pair, the reviewer requests three new rankings and the explainer verifies the signed contributions. Switch the SHAP output or [edit a visible observation in the earlier count model](https://vahidmonfared.github.io/fourth-core-live/?case=triangle).
+
+In 12 independent breast IMC participants, the V4 model delivered 344/384 successes. A stricter rule retained 229 calls of which 224 were correct. Other models reached the same count at matched volume. See [the study report](evidence/v4_results.md), [results table](evidence/v4_table.csv), [surrogate tree](evidence/v4_tree.md), [TreeSHAP](evidence/v4_interactions.md) and [research context](evidence/v4_landscape.md). The local research implementation also has [MCP client tests](evidence/mcp_check.json) and a [supervised tool workflow](evidence/mcp_team_check.json). These local processes are separate from the website.
+
 ## [Compare 15 methods in three studies](https://vahidmonfared.github.io/fourth-core-live/?case=challenge)
 
 The common panel covers 1,014,499 cells in 360 regions from 90 people. On the new PUCH melanoma study, the three-state model returned 452 correct forecasts in 576 slots, versus 451 for the simple update. The difference is inconclusive. The highest observed count was 456. [Analysis and limits](evidence/world_results.md) · [All 135 rows](evidence/world_table.csv) · [Scope detection](evidence/agent_holdout.md) · [Separate phenotype comparison](evidence/phenotype_world.md)
@@ -51,6 +57,8 @@ Additional checks include [keeping every original call](evidence/preserve.md), [
 Clone or download this public repository. In its root run `python -m http.server 8080 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:8080/). Use a current browser with JavaScript, Web Crypto and WebAssembly. HTTPS or localhost is required. Training and raw image files are outside this static demo.
 
 ## Data attribution
+
+Tietscher et al., [breast IMC study](https://doi.org/10.1038/s41467-022-35238-w), [public source data](https://doi.org/10.5281/zenodo.4911135). We harmonized cell classes and selected four protein-panel regions per person. The static site distributes study-level summaries.
 
 Xiao et al., [melanoma imaging mass cytometry](https://doi.org/10.1038/s43856-022-00197-2), [PUCH study data](https://doi.org/10.5281/zenodo.6838169) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We adapted the cell labels and selected four fields per eligible person. Only aggregate PUCH results are served.
 

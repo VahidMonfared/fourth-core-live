@@ -1,0 +1,386 @@
+{
+  "tietscher": {
+    "issued": {
+      "issued": 384,
+      "correct": 344,
+      "wrong": 20,
+      "uncheckable": 20,
+      "yield_all": 0.8958333333333334,
+      "agreement": 0.945054945054945
+    },
+    "kept": {
+      "issued": 229,
+      "correct": 224,
+      "wrong": 4,
+      "uncheckable": 1,
+      "yield_all": 0.9781659388646288,
+      "agreement": 0.9824561403508771
+    },
+    "different": {
+      "issued": 136,
+      "correct": 132,
+      "wrong": 4,
+      "uncheckable": 0,
+      "yield_all": 0.9705882352941176,
+      "agreement": 0.9705882352941176
+    },
+    "same": {
+      "issued": 93,
+      "correct": 92,
+      "wrong": 0,
+      "uncheckable": 1,
+      "yield_all": 0.989247311827957,
+      "agreement": 1.0
+    },
+    "deferred": {
+      "issued": 155,
+      "correct": 120,
+      "wrong": 16,
+      "uncheckable": 19,
+      "yield_all": 0.7741935483870968,
+      "agreement": 0.8823529411764706
+    },
+    "not_stable_among_90": 0,
+    "min_per_field": 3,
+    "max_per_field": 5,
+    "n_pairs": 5,
+    "comparators_same_counts": {
+      "v4": {
+        "issued": 229,
+        "correct": 224,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9781659388646288,
+        "agreement": 0.9824561403508771
+      },
+      "crc45": {
+        "issued": 229,
+        "correct": 219,
+        "wrong": 0,
+        "uncheckable": 10,
+        "yield_all": 0.9563318777292577,
+        "agreement": 1.0
+      },
+      "breast45": {
+        "issued": 229,
+        "correct": 224,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9781659388646288,
+        "agreement": 0.9824561403508771
+      },
+      "uncorrected": {
+        "issued": 229,
+        "correct": 224,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9781659388646288,
+        "agreement": 0.9824561403508771
+      },
+      "prior": {
+        "issued": 229,
+        "correct": 221,
+        "wrong": 7,
+        "uncheckable": 1,
+        "yield_all": 0.9650655021834061,
+        "agreement": 0.9692982456140351
+      },
+      "joint": {
+        "issued": 229,
+        "correct": 224,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9781659388646288,
+        "agreement": 0.9824561403508771
+      },
+      "xgb": {
+        "issued": 229,
+        "correct": 223,
+        "wrong": 5,
+        "uncheckable": 1,
+        "yield_all": 0.9737991266375546,
+        "agreement": 0.9780701754385965
+      },
+      "extra": {
+        "issued": 229,
+        "correct": 223,
+        "wrong": 5,
+        "uncheckable": 1,
+        "yield_all": 0.9737991266375546,
+        "agreement": 0.9780701754385965
+      },
+      "direct": {
+        "issued": 229,
+        "correct": 224,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9781659388646288,
+        "agreement": 0.9824561403508771
+      },
+      "update": {
+        "issued": 229,
+        "correct": 224,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9781659388646288,
+        "agreement": 0.9824561403508771
+      }
+    }
+  },
+  "extension": {
+    "issued": {
+      "issued": 96,
+      "correct": 85,
+      "wrong": 10,
+      "uncheckable": 1,
+      "yield_all": 0.8854166666666666,
+      "agreement": 0.8947368421052632
+    },
+    "kept": {
+      "issued": 53,
+      "correct": 48,
+      "wrong": 4,
+      "uncheckable": 1,
+      "yield_all": 0.9056603773584906,
+      "agreement": 0.9230769230769231
+    },
+    "different": {
+      "issued": 32,
+      "correct": 28,
+      "wrong": 4,
+      "uncheckable": 0,
+      "yield_all": 0.875,
+      "agreement": 0.875
+    },
+    "same": {
+      "issued": 21,
+      "correct": 20,
+      "wrong": 0,
+      "uncheckable": 1,
+      "yield_all": 0.9523809523809523,
+      "agreement": 1.0
+    },
+    "deferred": {
+      "issued": 43,
+      "correct": 37,
+      "wrong": 6,
+      "uncheckable": 0,
+      "yield_all": 0.8604651162790697,
+      "agreement": 0.8604651162790697
+    },
+    "not_stable_among_90": 0,
+    "min_per_field": 3,
+    "max_per_field": 5,
+    "n_pairs": 5,
+    "comparators_same_counts": {
+      "v4": {
+        "issued": 53,
+        "correct": 48,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9056603773584906,
+        "agreement": 0.9230769230769231
+      },
+      "crc45": {
+        "issued": 53,
+        "correct": 50,
+        "wrong": 2,
+        "uncheckable": 1,
+        "yield_all": 0.9433962264150944,
+        "agreement": 0.9615384615384616
+      },
+      "breast45": {
+        "issued": 53,
+        "correct": 48,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9056603773584906,
+        "agreement": 0.9230769230769231
+      },
+      "uncorrected": {
+        "issued": 53,
+        "correct": 48,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9056603773584906,
+        "agreement": 0.9230769230769231
+      },
+      "prior": {
+        "issued": 53,
+        "correct": 48,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9056603773584906,
+        "agreement": 0.9230769230769231
+      },
+      "joint": {
+        "issued": 53,
+        "correct": 50,
+        "wrong": 2,
+        "uncheckable": 1,
+        "yield_all": 0.9433962264150944,
+        "agreement": 0.9615384615384616
+      },
+      "xgb": {
+        "issued": 53,
+        "correct": 51,
+        "wrong": 2,
+        "uncheckable": 0,
+        "yield_all": 0.9622641509433962,
+        "agreement": 0.9622641509433962
+      },
+      "extra": {
+        "issued": 53,
+        "correct": 51,
+        "wrong": 2,
+        "uncheckable": 0,
+        "yield_all": 0.9622641509433962,
+        "agreement": 0.9622641509433962
+      },
+      "direct": {
+        "issued": 53,
+        "correct": 50,
+        "wrong": 2,
+        "uncheckable": 1,
+        "yield_all": 0.9433962264150944,
+        "agreement": 0.9615384615384616
+      },
+      "update": {
+        "issued": 53,
+        "correct": 48,
+        "wrong": 4,
+        "uncheckable": 1,
+        "yield_all": 0.9056603773584906,
+        "agreement": 0.9230769230769231
+      }
+    }
+  },
+  "puch": {
+    "issued": {
+      "issued": 576,
+      "correct": 456,
+      "wrong": 78,
+      "uncheckable": 42,
+      "yield_all": 0.7916666666666666,
+      "agreement": 0.8539325842696629
+    },
+    "kept": {
+      "issued": 285,
+      "correct": 261,
+      "wrong": 17,
+      "uncheckable": 7,
+      "yield_all": 0.9157894736842105,
+      "agreement": 0.9388489208633094
+    },
+    "different": {
+      "issued": 144,
+      "correct": 121,
+      "wrong": 17,
+      "uncheckable": 6,
+      "yield_all": 0.8402777777777778,
+      "agreement": 0.8768115942028986
+    },
+    "same": {
+      "issued": 141,
+      "correct": 140,
+      "wrong": 0,
+      "uncheckable": 1,
+      "yield_all": 0.9929078014184397,
+      "agreement": 1.0
+    },
+    "deferred": {
+      "issued": 291,
+      "correct": 195,
+      "wrong": 61,
+      "uncheckable": 35,
+      "yield_all": 0.6701030927835051,
+      "agreement": 0.76171875
+    },
+    "not_stable_among_90": 0,
+    "min_per_field": 2,
+    "max_per_field": 5,
+    "n_pairs": 5,
+    "comparators_same_counts": {
+      "v4": {
+        "issued": 285,
+        "correct": 261,
+        "wrong": 17,
+        "uncheckable": 7,
+        "yield_all": 0.9157894736842105,
+        "agreement": 0.9388489208633094
+      },
+      "crc45": {
+        "issued": 285,
+        "correct": 264,
+        "wrong": 9,
+        "uncheckable": 12,
+        "yield_all": 0.9263157894736842,
+        "agreement": 0.967032967032967
+      },
+      "breast45": {
+        "issued": 285,
+        "correct": 261,
+        "wrong": 17,
+        "uncheckable": 7,
+        "yield_all": 0.9157894736842105,
+        "agreement": 0.9388489208633094
+      },
+      "uncorrected": {
+        "issued": 285,
+        "correct": 261,
+        "wrong": 17,
+        "uncheckable": 7,
+        "yield_all": 0.9157894736842105,
+        "agreement": 0.9388489208633094
+      },
+      "prior": {
+        "issued": 285,
+        "correct": 259,
+        "wrong": 19,
+        "uncheckable": 7,
+        "yield_all": 0.9087719298245615,
+        "agreement": 0.9316546762589928
+      },
+      "joint": {
+        "issued": 285,
+        "correct": 266,
+        "wrong": 12,
+        "uncheckable": 7,
+        "yield_all": 0.9333333333333333,
+        "agreement": 0.9568345323741008
+      },
+      "xgb": {
+        "issued": 285,
+        "correct": 256,
+        "wrong": 24,
+        "uncheckable": 5,
+        "yield_all": 0.8982456140350877,
+        "agreement": 0.9142857142857143
+      },
+      "extra": {
+        "issued": 285,
+        "correct": 259,
+        "wrong": 18,
+        "uncheckable": 8,
+        "yield_all": 0.9087719298245615,
+        "agreement": 0.9350180505415162
+      },
+      "direct": {
+        "issued": 285,
+        "correct": 261,
+        "wrong": 17,
+        "uncheckable": 7,
+        "yield_all": 0.9157894736842105,
+        "agreement": 0.9388489208633094
+      },
+      "update": {
+        "issued": 285,
+        "correct": 261,
+        "wrong": 17,
+        "uncheckable": 7,
+        "yield_all": 0.9157894736842105,
+        "agreement": 0.9388489208633094
+      }
+    }
+  }
+}

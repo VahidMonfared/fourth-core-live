@@ -13,6 +13,8 @@ const questions = {
   external:"Does this rule transfer to the TONIC breast cancer cohort?",
   stack:"How does the nested ensemble handle the cost of errors?",
   world:"How did the models perform on PUCH?",
+  attribution:"Explain this case with SHAP and check each visible field.",
+  reliability:"How reliable was the V4 model on Tietscher?",
   grid:"What changes under a local background?",
   features:"Which features drove this estimate?",
   neuron:"What happened when neurons were switched off?",
@@ -25,6 +27,7 @@ const intents = {
   sources: "Provenance", refuse: "Outside scope", rank: "Pair ranking", budget: "Fixed budget",
   external:"External test", stack:"V2 ensemble", grid:"Local check", features:"Features",
   world:"Three studies",
+  attribution:"SHAP team",reliability:"Reliability",
   support:"Link counts", phenotype:"Sampling", neuron:"Ablation", runtime:"Hardware"
 };
 const historyList = [];
@@ -619,6 +622,7 @@ function renderAnswer(entry) {
   question.dir = "auto";
   $("response").replaceChildren(info, question, element("p", "answer", data.answer));
   if (data.audit?.ranked?.length) renderRanking(entry);
+  if(data.team)FourthTeam.show($("response"),data.team);
   if(data.follow){
     const panel=element("div","follow");
     panel.append(element("div","mini","SmolLM2 chose a follow-up"),element("strong","",data.follow.label),element("p","answer",data.follow.answer));
@@ -643,6 +647,7 @@ function renderAnswer(entry) {
   $("provenance").hidden = !trace.length;
   $("agent-links").replaceChildren(exportLink(entry), button("Study figures", () => showTab("study")));
   if(topic==="world") $("agent-links").prepend(button("Explore all 15 methods",()=>openChallenge(data.panel)));
+  if(data.team||topic==="reliability") $("agent-links").prepend(button("Open reliability lab",()=>{showTab("study");$("reliability").scrollIntoView({block:"start"});}));
   renderReview();
 }
 
@@ -713,6 +718,9 @@ function renderStudy() {
   if(publicLab) {
     FourthChallenge.mount(publicLab.world());
     FourthPocket.mount($("pocket"));
+    FourthReliability.mount(publicLab.world());
+    $("evidence-lab").hidden=false;
+    FourthEvidence.mount($("evidence-lab"));
   }
   if(publicLab){$("capacity").hidden=false;renderCapacity();}
   const total = catalog.patients.reduce((sum, p) => sum + p.cores.length, 0);
@@ -816,7 +824,7 @@ function wireEvents() {
       $("question").value="P18, B cells and CD8, hold out 35_A. Check the local background.";
       $("question").focus();
     });
-    for(const key of ["world","external","stack","features","neuron","support","grid","phenotype","runtime"]){
+    for(const key of ["attribution","reliability","world","external","stack","features","neuron","support","grid","phenotype","runtime"]){
       const item=element("button","",intents[key]);item.type="button";item.dataset.intent=key;
       $("prompts").append(item);
     }
@@ -884,7 +892,8 @@ async function init() {
     $("example-menu").hidden = !catalog.examples.length;
     const example=publicLab ? new URLSearchParams(location.search).get("case"):"";
     const demoIndex=example==="extra"?5:example==="reversal"?4:example==="miss"?2:example==="mixed"?1:0;
-    if (catalog.examples.length) loadCase(catalog.examples[demoIndex]||catalog.examples[0]);
+    if (example==="shap")loadCase({patient:"P01",pair:"CD8_Stroma",hidden:"1_A"});
+    else if (catalog.examples.length) loadCase(catalog.examples[demoIndex]||catalog.examples[0]);
     else updateCores();
     $("model").checked = !publicLab && Boolean(catalog.edge);
     $("model-label").textContent = publicLab?"SmolLM2":catalog.edge ? "Local LLM" : "Rules only";
@@ -893,8 +902,13 @@ async function init() {
       : "The language model is unavailable. The agent uses local rules.";
     renderStudy();
     $("workspace").hidden = false;
-    await ask(example==="reversal"?questions.grid:example==="rank"?questions.rank:questions.audit, true);
-    if (example==="challenge") {
+    await ask(example==="shap"?questions.attribution:example==="reversal"?questions.grid:example==="rank"?questions.rank:questions.audit, true);
+    if(example==="shap"){
+      $("response").scrollIntoView({block:"center"});
+    } else if(example==="reliability"||example==="triangle"){
+      showTab("study");
+      $(example==="triangle"?"evidence-lab":"reliability").scrollIntoView({block:"start"});
+    } else if (example==="challenge") {
       openChallenge();
     } else if (example==="transfer") {
       showTab("study");

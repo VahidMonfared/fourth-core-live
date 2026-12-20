@@ -9,13 +9,19 @@
   <link rel="stylesheet" href="./style.css?v=cb0ff949fc">
   <link rel="stylesheet" href="./challenge.css?v=cdae043160">
   <link rel="stylesheet" href="./pocket.css?v=6ef1a1424a">
-  <script defer src="./browser-study.js?v=b6206da9e7"></script>
+  <link rel="stylesheet" href="./reliability.css?v=95f5f9b0e5">
+  <link rel="stylesheet" href="./evidence-lab.css?v=8ece58edcc">
+  <script defer src="./browser-study.js?v=625829bc4b"></script>
   <script defer src="./router.js?v=32d620deed"></script>
   <script defer src="./scope.js?v=94115fae58"></script>
   <script defer src="./challenge.js?v=a999baca61"></script>
   <script defer src="./pocket.js?v=b38f5b5a94"></script>
-  <script defer src="./browser-agent.js?v=f1a87170a7"></script>
-  <script src="./app.js?v=6ae685f5bb" defer></script>
+  <script defer src="./score-v4.js?v=634f7ebb4a"></script>
+  <script defer src="./team.js?v=8176d0bc93"></script>
+  <script defer src="./reliability.js?v=8feb7df726"></script>
+  <script defer src="./evidence-lab.js?v=7e90603f06"></script>
+  <script defer src="./browser-agent.js?v=d8fe9e8fdb"></script>
+  <script src="./app.js?v=9434b707d7" defer></script>
 </head>
 <body>
   <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -164,6 +170,25 @@
         </div>
       </div>
       <dl id="metrics"></dl>
+      <section id="reliability" hidden aria-labelledby="rel-title">
+        <div class="eyebrow">V4 · Evidence review · Breast-trained model</div>
+        <h2 id="rel-title">What does a confident answer leave out?</h2>
+        <p>The model gets eight review slots per hidden field. Raise the minimum score to see how many correct forecasts it sets aside. The threshold policies require the chosen direction to survive omission of each visible field.</p>
+        <div class="ch-controls">
+          <label>Evidence source<select id="rel-cohort"><option value="tietscher">Tietscher · Breast IMC</option><option value="puch">PUCH · Melanoma IMC</option><option value="extension">TONIC · Additional breast MIBI</option></select></label>
+          <label>Review policy<select id="rel-level"><option value="all">All eight per field</option><option value="80">Score ≥ 80% and stable sign</option><option value="90" selected>Score ≥ 90% and stable sign</option><option value="95">Score ≥ 95% and stable sign</option></select></label>
+        </div>
+        <div id="rel-name"></div>
+        <div id="rel-card" aria-live="polite"><div><div id="rel-percent"></div><span id="rel-rate"></span><span id="rel-ci"></span></div><div><div id="rel-marks" aria-hidden="true"></div><div id="rel-key"></div></div></div>
+        <p id="rel-explain"></p>
+        <details open><summary>Compare all eight slots before deferral</summary>
+          <div id="rel-models"></div>
+          <p>Each mark above is a review slot, grouped by outcome. A slot can fail through a wrong direction or too little evidence. A high score cannot guarantee replication. The COZIpy row is a forecasting adaptation.</p>
+        </details>
+        <details><summary>Why check the tree and remove features?</summary><p id="rel-tree"></p><p id="rel-deletion"></p></details>
+        <div class="links"><a href="?case=shap">Run the SHAP team ↗</a><a href="?case=triangle">Change an observation ↗</a><a href="evidence/v4_summary.png" target="_blank" rel="noopener">Figure ↗</a><a href="evidence/v4_table.csv" download>Results ↓</a><a href="evidence/v4_pairs.csv" download>Pair audit ↓</a><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v4_results.md" target="_blank" rel="noopener">Methods ↗</a></div>
+      </section>
+      <section id="evidence-lab" hidden></section>
       <section id="challenge" hidden aria-labelledby="challenge-title">
         <div class="eyebrow">Cross-study benchmark · 90 people · 360 regions · 1,014,499 cells</div>
         <h2 id="challenge-title">Which eight forecasts deserve review?</h2>

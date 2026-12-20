@@ -9,7 +9,8 @@ const about={
   grid:"Check local background", features:"Explain fusion weights", support:"Count observed and expected links",
   explain:"Read the decision rule", budget:"Compare fixed review capacity", phenotype:"Check sensitivity to sampling",
   neuron:"Ablate neural units", runtime:"Inspect the GPU benchmark", compare:"Compare model performance",
-  external:"Verify transfer to breast cancer", stack:"Compare the two ranking policies", world:"Compare forecasts across studies"
+  external:"Verify transfer to breast cancer", stack:"Compare the two ranking policies", world:"Compare forecasts across studies",
+  attribution:"Explain a case with the SHAP team",reliability:"Assess V4 evidence limits"
 };
 async function get(file) {
   const r=await fetch(new URL(file,base),{cache:"no-cache"});
@@ -20,7 +21,15 @@ async function catalog(){
   [study,model,v2,tonic,routing]=await Promise.all([FourthStudy.catalog(),get("intent-model.json"),get("replay.json"),get("evidence/external.json"),get("evidence/routing.json")]);
   study.edge=true;
   const [data,limits,repeated]=await Promise.all([get("evidence/world.json"),get("evidence/world_limits.json"),get("evidence/thousand.json")]);
-  world={data,limits,repeated};
+  const [v4,trained,local,checked]=await Promise.all(["v4","v4_model","v4_local","v4_audit"].map(f=>get("evidence/"+f+".json")));
+  const [tree,shap]=await Promise.all([get("evidence/v4_tree.json"),get("evidence/v4_shap.json")]);
+  world={data,limits,repeated,v4,trained,local,checked,tree,shap};
+  study.figures.unshift(
+    {title:"How many forecasts survive a stricter review?",url:"evidence/v4_summary.png",detail:"Tietscher breast IMC · 224 correct in 229 retained calls, 155 deferred. The retained set covers just five pair types out of 15."},
+    {title:"When does the decision tree disagree?",url:"evidence/v4_tree.png",detail:"The depth-three student matches the teacher on 693 of 720 directions, yet shares only 277 of 384 slots. Use it to explain decisions."},
+    {title:"Where do features interact in XGBoost?",url:"evidence/v4_interactions.png",detail:"Native TreeSHAP for the separate XGBoost comparator. Effects explain model margins and do not establish biological mechanisms."});
+  study.sources.push({title:"Tietscher et al. · Breast IMC study",url:"https://doi.org/10.1038/s41467-022-35238-w"},
+      {title:"PATH samples · public protein IMC data",url:"https://doi.org/10.5281/zenodo.4911135"});
   study.figures.push(
     {title:"When does adding spatial information help?",url:"evidence/thousand.png",detail:"In 1,000 matched training and test splits, adding contacts improved the phenotype ranking 658 times, tied 165 times and worsened it 177 times. The same 35 participants recur across splits."},
     {title:"What transfers to melanoma?",url:"evidence/world.png",detail:"A new test in 18 people. The three-state model made one more correct forecast than the simple update in 576 review slots. The difference is uncertain."},
@@ -46,9 +55,12 @@ function outside(q) {
   return FourthScope.unsupported(/\bpuch\b/i.test(q)?q.replace(/\bmelanoma\b/ig,"PUCH"):q);
 }
 function worldQuery(q){return /\b(puch|three studies|three cohorts|common panel|three.state model)\b|سه مطالعه|سه مجموعه|سه گروه/i.test(q);}
+function attributionQuery(q){return /\b(shap|shapley|feature deletion|review team|multi.agent)\b|شپ|حذف ویژگی/i.test(q);}
+function evidenceQuery(q){return /\b(tietscher|v4|reliability|selective yield|distillation|surrogate tree)\b|قابلیت اعتماد|تقطیر/i.test(q);}
 function resolve(question,current) {
   const q=question.normalize("NFKC").replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
-  if (outside(q) || worldQuery(q) || FourthRouter.plan(q,model).topic==="refuse") return current;
+  const initial=FourthRouter.plan(q,model);
+  if (outside(q)||initial.reason==="Scope boundary"||worldQuery(q)||evidenceQuery(q)||(!attributionQuery(q)&&initial.topic==="refuse"))return current;
   const id=Array.from(q.matchAll(/\b(?:P|patient\s*#?\s*)0*(\d{1,3})\b/ig),m=>"P"+m[1].padStart(2,"0"));
   const region=Array.from(q.matchAll(/\b(\d+_[A-Za-z])\b/g),m=>m[1].toUpperCase());
   if(new Set(id).size>1 || new Set(region).size>1) throw Error("Use one study patient and one held-out core per question.");
@@ -96,16 +108,28 @@ async function ask(request,preset,progress,preview) {
   const route=preset?{topic:preset,reason:"Shortcut"}:guard?{topic:"refuse",reason:"Scope boundary"}:FourthRouter.plan(request.question,model);
   let topic=route.topic;
   if(!preset && route.reason!=="Scope boundary") {
-    if (worldQuery(request.question)) topic="world";
+    if (evidenceQuery(request.question)) topic="reliability";
+    else if (attributionQuery(request.question)) topic="attribution";
+    else if (worldQuery(request.question)) topic="world";
     else if (/\b(tonic|tnbc|transfer|external validation|external cohort)\b|اعتبارسنجی خارجی/i.test(request.question)) topic="external";
     else if (/\b(ensemble|v2|wrong.averse|stacking|error penalty)\b/i.test(request.question)) topic="stack";
   }
-  const extra=["stack","external","world"].includes(topic);
-  const data=await FourthStudy.ask(request,extra?"compare":topic,preset?"Direct tool":"Local router");
+  const extra=["stack","external","world","reliability"].includes(topic);
+  const data=await FourthStudy.ask(request,extra?"compare":topic==="attribution"?"audit":topic,preset?"Direct tool":"Local router");
   data.topic=topic;
   data.trace[0].detail=route.reason+" · "+topic+" · "+request.patient+" · "+request.pair;
   if(guard) data.answer="I can check the public study examples and compare archived results. I cannot process personal data, run outside workflows, or load other studies. Try 'How did the models perform on PUCH?'";
-  if(topic==="world"){
+  if(topic==="attribution"){
+    const packet=await FourthTeam.run(request,world.trained,world.local,FourthStudy.visibleInputs);
+    data.answer=packet.answer;
+    data.team=packet;
+    if(!packet.unsupported)data.trace.splice(-1,0,...packet.trace);
+    else data.trace.splice(-1,0,{tool:"V4 unavailable",detail:"No common macrophage panel. V1 audit only."});
+  } else if(topic==="reliability"){
+    data.answer=FourthReliability.answer(world,request.question);
+    data.trace[0].detail="Study-level evidence · no individual case used";
+    data.trace[1]={tool:about.reliability,detail:"Previously frozen rule · 37 TONIC training participants · independent IMC and held-out MIBI panels."};
+  } else if(topic==="world"){
     data.panel=FourthChallenge.panelFor(request.question);
     data.answer=FourthChallenge.describe(world,data.panel);
     data.trace[0].detail="Archived benchmark · "+data.panel.cohort+" · "+data.panel.policy;
@@ -133,15 +157,19 @@ async function ask(request,preset,progress,preview) {
     }
     data.trace.splice(-1,0,{tool:"Replay the nested ensemble",detail:"Archived with "+request.patient+" excluded. Review priority "+rank8+"/21, or "+averse+"/21 with a higher error penalty."});
   }
-  if(request.use_llm && topic!=="refuse"){
+  if(request.use_llm && topic!=="refuse" && !data.team?.unsupported){
     if (preview) preview(data);
     const menu=({"compare":["external","budget","phenotype","runtime"],"sources":["external","compare","budget"],"audit":["grid","features","support","explain"],"explain":["features","support","grid","neuron"]})[data.intent];
-    const options=topic==="world"?[["cap","Explain the limit on checkable slots"],["diff","Require different cell types"],["pocket","Try the 45-count alternative"]]:menu.filter(k=>k!==topic).slice(0,3).map(k=>[k,about[k]]);
+    const options=topic==="attribution"?[["drop","Omit one region"],["verify","Check evidence support"],["direction","Explain sign sensitivity"]]:
+      topic==="reliability"?[["tree","Measure tree fidelity"],["sparse","Review sparse sampling"],["threshold","Check deferrals"]]:
+      topic==="world"?[["cap","Explain the limit on checkable slots"],["diff","Require different cell types"],["pocket","Try the 45-count alternative"]]:menu.filter(k=>k!==topic).slice(0,3).map(k=>[k,about[k]]);
     try{
       const {select}=await import("./copilot.mjs?v=2");
       const chosen=await select(request.question,data.answer,options,progress);
       if(!options.some(([k])=>k===chosen.key)) throw Error("Unknown tool");
-      const answer=topic==="world"?FourthChallenge.describe(world,data.panel,chosen.key):chosen.key==="external"?transfer(request.pair):
+      const answer=topic==="attribution"?FourthTeam.follow(data.team,chosen.key):
+        topic==="reliability"?FourthReliability.answer(world,"",chosen.key):
+        topic==="world"?FourthChallenge.describe(world,data.panel,chosen.key):chosen.key==="external"?transfer(request.pair):
         topic==="external"&&chosen.key==="budget"?transferBudget():
         (topic==="external"?"Colorectal source study · ":"")+await FourthStudy.supplement(data.run,chosen.key);
       data.follow={...chosen,answer};
@@ -157,7 +185,7 @@ async function ask(request,preset,progress,preview) {
 }
 function record(run){
   const current=FourthStudy.record(run);
-  return structuredClone({...current,runtime:"browser-v2",topic:evidence.get(run).topic,result:evidence.get(run),replay:v2.hashes,code:repo});
+  return structuredClone({...current,runtime:"browser-v4",topic:evidence.get(run).topic,result:evidence.get(run),replay:v2.hashes,code:repo});
 }
 function curve(n){
   return [["upgrade","V2 · yield"],["wrong_averse","V2 · error penalty"],["update","Updated rates"],["joint","Live logistic"],["vote","Majority by margin"]].map(

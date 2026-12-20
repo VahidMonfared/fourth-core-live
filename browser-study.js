@@ -308,7 +308,18 @@
     return describeVisible(topic,r,visible,rows,decide(rows),infer(s.linear[r.patient],rows,r.pair),s);
   }
 
+  async function visibleInputs(request,pairs){
+    const s=await study();
+    const ids=validate(s,request);
+    const fields=await Promise.all(ids.map(id=>core(s,request.patient,id)));
+    if(pairs.length!==15 || new Set(pairs).size!==15 || !pairs.every(p=>own(fields[0].rows,p)&&!p.includes("Mac")))throw Error("Invalid common panel.");
+    return {ids,observations:pairs.map(p=>fields.map(c=>{
+      const {E,L,local}=c.rows[p];
+      return [E,L,local];
+    }))};
+  }
   window.FourthStudy = Object.freeze({
+    visibleInputs,
     catalog: async () => copy((await study()).catalog),
     ask, review, supplement, record: run => copy(find(run)),
     history: () => [...sessions.values()].reverse().map(copy)

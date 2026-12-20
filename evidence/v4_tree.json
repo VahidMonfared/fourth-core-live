@@ -1,0 +1,367 @@
+{
+  "method": "Multi-output regression tree on frozen V4 soft probabilities",
+  "settings": {
+    "max_depth": 3,
+    "min_samples_leaf": 40,
+    "criterion": "squared_error",
+    "random_state": 184287
+  },
+  "sklearn": "1.7.1",
+  "training": "TONIC primary",
+  "donors_fit": 37,
+  "feature_order": [
+    "prior_checkable",
+    "prior_enriched_if_checkable",
+    "supported_fields",
+    "enriched_supported_fields",
+    "median_E",
+    "median_L",
+    "median_local"
+  ],
+  "class_order": [
+    "depleted",
+    "enriched",
+    "uncheckable"
+  ],
+  "nodes": [
+    {
+      "id": 0,
+      "train_rows": 2220,
+      "feature": "prior_enriched_if_checkable",
+      "threshold": 0.48631303012371063,
+      "le": 1,
+      "gt": 8
+    },
+    {
+      "id": 1,
+      "train_rows": 740,
+      "feature": "prior_enriched_if_checkable",
+      "threshold": 0.25663577020168304,
+      "le": 2,
+      "gt": 5
+    },
+    {
+      "id": 2,
+      "train_rows": 592,
+      "feature": "supported_fields",
+      "threshold": 2.5,
+      "le": 3,
+      "gt": 4
+    },
+    {
+      "id": 3,
+      "train_rows": 74,
+      "probabilities": [
+        0.6812857637672571,
+        0.05295782975400763,
+        0.26575640647873494
+      ]
+    },
+    {
+      "id": 4,
+      "train_rows": 518,
+      "probabilities": [
+        0.9412652915765247,
+        0.03567423361357562,
+        0.023060474809899235
+      ]
+    },
+    {
+      "id": 5,
+      "train_rows": 148,
+      "feature": "supported_fields",
+      "threshold": 2.5,
+      "le": 6,
+      "gt": 7
+    },
+    {
+      "id": 6,
+      "train_rows": 68,
+      "probabilities": [
+        0.45968624275767883,
+        0.2838721898361007,
+        0.2564415674062205
+      ]
+    },
+    {
+      "id": 7,
+      "train_rows": 80,
+      "probabilities": [
+        0.5803704461645584,
+        0.34018187310212417,
+        0.0794476807333174
+      ]
+    },
+    {
+      "id": 8,
+      "train_rows": 1480,
+      "feature": "median_E",
+      "threshold": 5.592739105224609,
+      "le": 9,
+      "gt": 12
+    },
+    {
+      "id": 9,
+      "train_rows": 448,
+      "feature": "supported_fields",
+      "threshold": 0.5,
+      "le": 10,
+      "gt": 11
+    },
+    {
+      "id": 10,
+      "train_rows": 204,
+      "probabilities": [
+        0.018511069948660332,
+        0.17822903576999188,
+        0.8032598942813468
+      ]
+    },
+    {
+      "id": 11,
+      "train_rows": 244,
+      "probabilities": [
+        0.043107415663882286,
+        0.34256129280000197,
+        0.6143312915361163
+      ]
+    },
+    {
+      "id": 12,
+      "train_rows": 1032,
+      "feature": "prior_enriched_if_checkable",
+      "threshold": 0.7059630453586578,
+      "le": 13,
+      "gt": 14
+    },
+    {
+      "id": 13,
+      "train_rows": 284,
+      "probabilities": [
+        0.3735073014632192,
+        0.5917786676167298,
+        0.03471403092005132
+      ]
+    },
+    {
+      "id": 14,
+      "train_rows": 748,
+      "probabilities": [
+        0.03529139238554176,
+        0.80909499832515,
+        0.15561360928930723
+      ]
+    }
+  ],
+  "pair_order": [
+    "B_B",
+    "B_CD4",
+    "B_CD8",
+    "B_Tumor",
+    "B_Stroma",
+    "CD4_CD4",
+    "CD4_CD8",
+    "CD4_Tumor",
+    "CD4_Stroma",
+    "CD8_CD8",
+    "CD8_Tumor",
+    "CD8_Stroma",
+    "Tumor_Tumor",
+    "Tumor_Stroma",
+    "Stroma_Stroma"
+  ],
+  "bootstrap_draws": 10000,
+  "seed": 184287,
+  "contrast": "V4 minus tree, correct per issued slot",
+  "hashes": {
+    "results/v4_model.json": "92426da4286fe9e8dfcbd96d64751cd7d9cb81e429f4daddfadf610bf4d5c0dc",
+    "scripts/v4_model.py": "3b8e8c309e81881ca5f7345646aa1c80af8d8a63fb93686be8f159cf788e5b37",
+    "scripts/v4_eval.py": "268b28c5723261a79fdf97726e9db993d13bbc57961fa02d6ad7f31f57eafb2e",
+    "scripts/v4_inputs.py": "7c1e7fb52afb0d0c2c91e7fffe6a04dfc4a1a3f70b2131c7c10384300d5bce00",
+    "scripts/v4_tree.py": "e9a6d7e310e33fdc8fce18272015bdb3fae9a4f4d2c8c35fa49564dd59d0b9eb"
+  },
+  "datasets": {
+    "tietscher": {
+      "metrics": {
+        "v4": {
+          "issued": 384,
+          "correct": 344,
+          "wrong": 20,
+          "uncheckable": 20,
+          "yield_all": 0.8958333333333334,
+          "agreement": 0.945054945054945,
+          "ci95": [
+            0.8489583333333334,
+            0.9427083333333334
+          ],
+          "checked": 364,
+          "support_coverage": 0.6086956521739131,
+          "direction_agreement_all_checked": 0.8996655518394648,
+          "logloss": 0.5454729106139835,
+          "brier": 0.3324411947996449,
+          "support_brier": 0.11037807803206755,
+          "correct_on_shared": 248,
+          "correct_on_unique": 96
+        },
+        "tree": {
+          "issued": 384,
+          "correct": 312,
+          "wrong": 24,
+          "uncheckable": 48,
+          "yield_all": 0.8125,
+          "agreement": 0.9285714285714286,
+          "ci95": [
+            0.7682291666666666,
+            0.8568359374999991
+          ],
+          "checked": 336,
+          "support_coverage": 0.5618729096989966,
+          "direction_agreement_all_checked": 0.8812709030100334,
+          "logloss": 0.6258817453425048,
+          "brier": 0.3673773052184943,
+          "support_brier": 0.11861399921083317,
+          "correct_on_shared": 248,
+          "correct_on_unique": 64
+        }
+      },
+      "contrasts": {
+        "tree": {
+          "delta": 0.08333333333333333,
+          "ci95": [
+            0.041666666666666664,
+            0.12239583333333333
+          ],
+          "p": 0.0078125,
+          "higher": 9,
+          "tied": 1,
+          "lower": 2,
+          "holm_p": 0.0078125
+        }
+      },
+      "n_people": 12,
+      "n_fields": 48,
+      "candidates": 720,
+      "eligible": 598,
+      "fidelity": {
+        "same_sign": 693,
+        "sign_rate": 0.9625,
+        "same_state": 671,
+        "state_rate": 0.9319444444444445,
+        "state_mae": [
+          0.050128933350547286,
+          0.09095663248367294,
+          0.07135649255445374
+        ],
+        "mean_total_variation": 0.10622102919433686,
+        "mean_score_mae": 0.09271379574998728,
+        "mean_spearman": 0.7288128716131915,
+        "fields_with_spearman": 48,
+        "same_pairs": 277,
+        "overlap_rate": 0.7213541666666666,
+        "same_signed_pairs": 277,
+        "signed_overlap_rate": 0.7213541666666666,
+        "exact_shortlists": 9,
+        "exact_signed_shortlists": 9,
+        "boundary_tied_fields": {
+          "v4": 0,
+          "tree": 31
+        },
+        "pair_sign_variation": {
+          "v4": 3,
+          "tree": 0
+        }
+      }
+    },
+    "extension": {
+      "metrics": {
+        "v4": {
+          "issued": 96,
+          "correct": 85,
+          "wrong": 10,
+          "uncheckable": 1,
+          "yield_all": 0.8854166666666666,
+          "agreement": 0.8947368421052632,
+          "ci95": [
+            0.6875,
+            1.0
+          ],
+          "checked": 95,
+          "support_coverage": 0.7037037037037037,
+          "direction_agreement_all_checked": 0.837037037037037,
+          "logloss": 0.48285433952722295,
+          "brier": 0.28707743155880766,
+          "support_brier": 0.07293354447885296,
+          "correct_on_shared": 74,
+          "correct_on_unique": 11
+        },
+        "tree": {
+          "issued": 96,
+          "correct": 86,
+          "wrong": 9,
+          "uncheckable": 1,
+          "yield_all": 0.8958333333333334,
+          "agreement": 0.9052631578947369,
+          "ci95": [
+            0.75,
+            0.96875
+          ],
+          "checked": 95,
+          "support_coverage": 0.7037037037037037,
+          "direction_agreement_all_checked": 0.8592592592592593,
+          "logloss": 0.5023592665136437,
+          "brier": 0.2864227778806739,
+          "support_brier": 0.08013716792727076,
+          "correct_on_shared": 76,
+          "correct_on_unique": 10
+        }
+      },
+      "contrasts": {
+        "tree": {
+          "delta": -0.010416666666666666,
+          "ci95": [
+            -0.0625,
+            0.03125
+          ],
+          "p": 1.0,
+          "higher": 1,
+          "tied": 1,
+          "lower": 1,
+          "holm_p": 1.0
+        }
+      },
+      "n_people": 3,
+      "n_fields": 12,
+      "candidates": 180,
+      "eligible": 135,
+      "fidelity": {
+        "same_sign": 175,
+        "sign_rate": 0.9722222222222222,
+        "same_state": 167,
+        "state_rate": 0.9277777777777778,
+        "state_mae": [
+          0.04334490955001161,
+          0.07026126989587331,
+          0.0606572747242497
+        ],
+        "mean_total_variation": 0.08713172708506733,
+        "mean_score_mae": 0.07364703451090746,
+        "mean_spearman": 0.8557304974654288,
+        "fields_with_spearman": 12,
+        "same_pairs": 84,
+        "overlap_rate": 0.875,
+        "same_signed_pairs": 82,
+        "signed_overlap_rate": 0.8541666666666666,
+        "exact_shortlists": 4,
+        "exact_signed_shortlists": 2,
+        "boundary_tied_fields": {
+          "v4": 0,
+          "tree": 8
+        },
+        "pair_sign_variation": {
+          "v4": 2,
+          "tree": 0
+        }
+      }
+    }
+  }
+}

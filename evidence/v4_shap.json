@@ -1,0 +1,1355 @@
+{
+  "background": 2220,
+  "groups": [
+    "Pair history",
+    "Visible state counts",
+    "Expected links",
+    "Whole-field effect",
+    "Local effect"
+  ],
+  "outputs": [
+    "direction",
+    "support",
+    "score"
+  ],
+  "coalitions": 32,
+  "device": "cuda",
+  "datasets": {
+    "tietscher": {
+      "n": 720,
+      "max_residual": 5.551115123125783e-16,
+      "baseline": [
+        0.08994617103321535,
+        0.7768356940670509,
+        0.6828697180826335
+      ],
+      "original": {
+        "issued": 384,
+        "correct": 344,
+        "wrong": 20,
+        "uncheckable": 20,
+        "yield_all": 0.8958333333333334,
+        "agreement": 0.945054945054945
+      },
+      "targets": {
+        "direction": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.426489821699405,
+              "mean_signed": 0.00494473841223081,
+              "negative": 254,
+              "positive": 466,
+              "q10_q90": [
+                -0.7695948930665186,
+                0.6025263583941974
+              ],
+              "mean_deletion": 0.3962911700816221
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.13185174588573736,
+              "mean_signed": 0.013069720042910616,
+              "negative": 376,
+              "positive": 344,
+              "q10_q90": [
+                -0.18645218376275277,
+                0.19759862610340362
+              ],
+              "mean_deletion": 0.13125681057670774
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.01910681826464149,
+              "mean_signed": 0.004561676243692444,
+              "negative": 121,
+              "positive": 599,
+              "q10_q90": [
+                -0.040418461395930284,
+                0.027940522563542187
+              ],
+              "mean_deletion": 0.022327118433841164
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.016591052515639984,
+              "mean_signed": 0.00023388131530933395,
+              "negative": 298,
+              "positive": 422,
+              "q10_q90": [
+                -0.024370950696938037,
+                0.01930519049082649
+              ],
+              "mean_deletion": 0.009784017643788194
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.04804418888449799,
+              "mean_signed": -0.0002471857470221351,
+              "negative": 296,
+              "positive": 424,
+              "q10_q90": [
+                -0.07780094141440796,
+                0.057407066937213036
+              ],
+              "mean_deletion": 0.029474649831287152
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.4063638895853018,
+              "sign_changes": 76,
+              "ranked": {
+                "issued": 384,
+                "correct": 320,
+                "wrong": 34,
+                "uncheckable": 30,
+                "yield_all": 0.8333333333333334,
+                "agreement": 0.903954802259887
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.005588515029994253,
+              "sign_changes": 3,
+              "ranked": {
+                "issued": 384,
+                "correct": 344,
+                "wrong": 19,
+                "uncheckable": 21,
+                "yield_all": 0.8958333333333334,
+                "agreement": 0.9476584022038568
+              }
+            },
+            "uniform_active_mean_shift": 0.11782675331344929
+          }
+        },
+        "support": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.09779490295892851,
+              "mean_signed": 0.0008799055625773475,
+              "negative": 288,
+              "positive": 432,
+              "q10_q90": [
+                -0.16778488709402223,
+                0.105463909905495
+              ],
+              "mean_deletion": 0.09266311740417596
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.10034136242615692,
+              "mean_signed": 0.02169974181015366,
+              "negative": 227,
+              "positive": 493,
+              "q10_q90": [
+                -0.18379867225344626,
+                0.08977804800830216
+              ],
+              "mean_deletion": 0.09460418153257165
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.036279786848220655,
+              "mean_signed": 0.007367802582647184,
+              "negative": 140,
+              "positive": 580,
+              "q10_q90": [
+                -0.08250984563660668,
+                0.03567207299948206
+              ],
+              "mean_deletion": 0.02944599926494013
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 7.125376677574736e-17,
+              "mean_signed": 1.7246042557002757e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -8.326672684688674e-17,
+                1.1379786002407918e-16
+              ],
+              "mean_deletion": 2.81429971919304e-16
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 1.2229318638004274e-16,
+              "mean_signed": 8.16621076316082e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -5.689893001203919e-17,
+                2.7755575615628914e-16
+              ],
+              "mean_deletion": 2.81429971919304e-16
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.11462348533736372,
+              "sign_changes": 40,
+              "ranked": {
+                "issued": 384,
+                "correct": 330,
+                "wrong": 20,
+                "uncheckable": 34,
+                "yield_all": 0.859375,
+                "agreement": 0.9428571428571428
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.026389106145486136,
+              "sign_changes": 13,
+              "ranked": {
+                "issued": 384,
+                "correct": 345,
+                "wrong": 19,
+                "uncheckable": 20,
+                "yield_all": 0.8984375,
+                "agreement": 0.9478021978021978
+              }
+            },
+            "uniform_active_mean_shift": 0.07223776606722926
+          }
+        },
+        "score": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.12699494914101891,
+              "mean_signed": 0.005044365721955205,
+              "negative": 392,
+              "positive": 328,
+              "q10_q90": [
+                -0.17469679978254304,
+                0.18511344643564356
+              ],
+              "mean_deletion": 0.15722058405000153
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.08282307028931585,
+              "mean_signed": 0.019087145210652846,
+              "negative": 235,
+              "positive": 485,
+              "q10_q90": [
+                -0.151200673441797,
+                0.0951840285467277
+              ],
+              "mean_deletion": 0.1037560359995099
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.03146211309399587,
+              "mean_signed": 0.006684126465641677,
+              "negative": 140,
+              "positive": 580,
+              "q10_q90": [
+                -0.0735414461475066,
+                0.032015465001269366
+              ],
+              "mean_deletion": 0.025886558849390666
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.002012119399236611,
+              "mean_signed": 0.0002920140284559776,
+              "negative": 245,
+              "positive": 475,
+              "q10_q90": [
+                -0.0029255161782518135,
+                0.003593938763726096
+              ],
+              "mean_deletion": 0.00484035012007241
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.006487024278749498,
+              "mean_signed": 0.0011062476663275499,
+              "negative": 225,
+              "positive": 495,
+              "q10_q90": [
+                -0.010472754566811978,
+                0.012158090268252271
+              ],
+              "mean_deletion": 0.014176652329400272
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.17199436478547708,
+              "sign_changes": 44,
+              "ranked": {
+                "issued": 384,
+                "correct": 315,
+                "wrong": 47,
+                "uncheckable": 22,
+                "yield_all": 0.8203125,
+                "agreement": 0.8701657458563536
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.005850221800866996,
+              "sign_changes": 9,
+              "ranked": {
+                "issued": 384,
+                "correct": 343,
+                "wrong": 20,
+                "uncheckable": 21,
+                "yield_all": 0.8932291666666666,
+                "agreement": 0.9449035812672176
+              }
+            },
+            "uniform_active_mean_shift": 0.06117603626967495
+          }
+        }
+      },
+      "deleted": {
+        "Pair history": {
+          "issued": 384,
+          "correct": 320,
+          "wrong": 40,
+          "uncheckable": 24,
+          "yield_all": 0.8333333333333334,
+          "agreement": 0.8888888888888888
+        },
+        "Visible state counts": {
+          "issued": 384,
+          "correct": 345,
+          "wrong": 16,
+          "uncheckable": 23,
+          "yield_all": 0.8984375,
+          "agreement": 0.9556786703601108
+        },
+        "Expected links": {
+          "issued": 384,
+          "correct": 346,
+          "wrong": 19,
+          "uncheckable": 19,
+          "yield_all": 0.9010416666666666,
+          "agreement": 0.947945205479452
+        },
+        "Whole-field effect": {
+          "issued": 384,
+          "correct": 343,
+          "wrong": 20,
+          "uncheckable": 21,
+          "yield_all": 0.8932291666666666,
+          "agreement": 0.9449035812672176
+        },
+        "Local effect": {
+          "issued": 384,
+          "correct": 343,
+          "wrong": 19,
+          "uncheckable": 22,
+          "yield_all": 0.8932291666666666,
+          "agreement": 0.9475138121546961
+        }
+      }
+    },
+    "extension": {
+      "n": 180,
+      "max_residual": 5.551115123125783e-16,
+      "baseline": [
+        0.08994617103321535,
+        0.7768356940670509,
+        0.6828697180826335
+      ],
+      "original": {
+        "issued": 96,
+        "correct": 85,
+        "wrong": 10,
+        "uncheckable": 1,
+        "yield_all": 0.8854166666666666,
+        "agreement": 0.8947368421052632
+      },
+      "targets": {
+        "direction": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.4198065503991185,
+              "mean_signed": -0.005229971067949178,
+              "negative": 64,
+              "positive": 116,
+              "q10_q90": [
+                -0.7809186765682072,
+                0.6108058822830954
+              ],
+              "mean_deletion": 0.3893430889095263
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.12746588392133085,
+              "mean_signed": -0.00213027149127597,
+              "negative": 99,
+              "positive": 81,
+              "q10_q90": [
+                -0.18766338483420908,
+                0.1992756275795508
+              ],
+              "mean_deletion": 0.14307862557587478
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.02079162179199162,
+              "mean_signed": -0.0030198882576192077,
+              "negative": 46,
+              "positive": 134,
+              "q10_q90": [
+                -0.05329716307162956,
+                0.019407473563495398
+              ],
+              "mean_deletion": 0.02671034474101992
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.014391399878803422,
+              "mean_signed": 5.396793488407492e-06,
+              "negative": 74,
+              "positive": 106,
+              "q10_q90": [
+                -0.02515688574882735,
+                0.016579533065249886
+              ],
+              "mean_deletion": 0.007893868173578062
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.043305177446630844,
+              "mean_signed": 0.0013231789774728853,
+              "negative": 72,
+              "positive": 108,
+              "q10_q90": [
+                -0.06395132106463952,
+                0.05280555579444852
+              ],
+              "mean_deletion": 0.025570602162805007
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.3929394369966758,
+              "sign_changes": 11,
+              "ranked": {
+                "issued": 96,
+                "correct": 80,
+                "wrong": 14,
+                "uncheckable": 2,
+                "yield_all": 0.8333333333333334,
+                "agreement": 0.851063829787234
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.005870013207122177,
+              "sign_changes": 0,
+              "ranked": {
+                "issued": 96,
+                "correct": 85,
+                "wrong": 10,
+                "uncheckable": 1,
+                "yield_all": 0.8854166666666666,
+                "agreement": 0.8947368421052632
+              }
+            },
+            "uniform_active_mean_shift": 0.1185193059125608
+          }
+        },
+        "support": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.09974165362967197,
+              "mean_signed": -0.0007862665957233326,
+              "negative": 72,
+              "positive": 108,
+              "q10_q90": [
+                -0.181085395898197,
+                0.105463909905495
+              ],
+              "mean_deletion": 0.09363518769325635
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.13364856186993077,
+              "mean_signed": -0.012451720248495392,
+              "negative": 58,
+              "positive": 122,
+              "q10_q90": [
+                -0.3136388142869958,
+                0.09066608567654275
+              ],
+              "mean_deletion": 0.1278764915837525
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.04056278656298979,
+              "mean_signed": -0.006668718365748013,
+              "negative": 52,
+              "positive": 128,
+              "q10_q90": [
+                -0.09531384474520063,
+                0.029060170712000725
+              ],
+              "mean_deletion": 0.03505086640249037
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 6.069604695389961e-17,
+              "mean_signed": 2.3997008084345832e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -5.551115123125783e-17,
+                1.1102230246251565e-16
+              ],
+              "mean_deletion": 2.5481160391570433e-16
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 1.0973089720817736e-16,
+              "mean_signed": 7.010210313475164e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -5.551115123125783e-17,
+                2.7755575615628914e-16
+              ],
+              "mean_deletion": 2.5481160391570433e-16
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.13754222519194997,
+              "sign_changes": 5,
+              "ranked": {
+                "issued": 96,
+                "correct": 79,
+                "wrong": 9,
+                "uncheckable": 8,
+                "yield_all": 0.8229166666666666,
+                "agreement": 0.8977272727272727
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.029707256661807083,
+              "sign_changes": 3,
+              "ranked": {
+                "issued": 96,
+                "correct": 84,
+                "wrong": 10,
+                "uncheckable": 2,
+                "yield_all": 0.875,
+                "agreement": 0.8936170212765957
+              }
+            },
+            "uniform_active_mean_shift": 0.08552084855983307
+          }
+        },
+        "score": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.13152735411527386,
+              "mean_signed": -0.002171310156994703,
+              "negative": 98,
+              "positive": 82,
+              "q10_q90": [
+                -0.18552894485011925,
+                0.18512451814673
+              ],
+              "mean_deletion": 0.16161542948173777
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.10977983340311476,
+              "mean_signed": -0.010998153223977921,
+              "negative": 60,
+              "positive": 120,
+              "q10_q90": [
+                -0.253592079254655,
+                0.09772610802866755
+              ],
+              "mean_deletion": 0.129885144550334
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.03515852794526285,
+              "mean_signed": -0.005570472411263194,
+              "negative": 52,
+              "positive": 128,
+              "q10_q90": [
+                -0.08389977732313716,
+                0.024981258167469062
+              ],
+              "mean_deletion": 0.030880605571755166
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.002011232471837321,
+              "mean_signed": -0.00023614403911960925,
+              "negative": 74,
+              "positive": 106,
+              "q10_q90": [
+                -0.004353553778650147,
+                0.0028069354943839344
+              ],
+              "mean_deletion": 0.003947274237049767
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.006822841732602826,
+              "mean_signed": 0.0006864612679200683,
+              "negative": 68,
+              "positive": 112,
+              "q10_q90": [
+                -0.013548167291206968,
+                0.010418106235847793
+              ],
+              "mean_deletion": 0.012366350969862371
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.19317567302609623,
+              "sign_changes": 7,
+              "ranked": {
+                "issued": 96,
+                "correct": 74,
+                "wrong": 21,
+                "uncheckable": 1,
+                "yield_all": 0.7708333333333334,
+                "agreement": 0.7789473684210526
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.00459743444018558,
+              "sign_changes": 0,
+              "ranked": {
+                "issued": 96,
+                "correct": 85,
+                "wrong": 10,
+                "uncheckable": 1,
+                "yield_all": 0.8854166666666666,
+                "agreement": 0.8947368421052632
+              }
+            },
+            "uniform_active_mean_shift": 0.0677389609621478
+          }
+        }
+      },
+      "deleted": {
+        "Pair history": {
+          "issued": 96,
+          "correct": 72,
+          "wrong": 22,
+          "uncheckable": 2,
+          "yield_all": 0.75,
+          "agreement": 0.7659574468085106
+        },
+        "Visible state counts": {
+          "issued": 96,
+          "correct": 85,
+          "wrong": 4,
+          "uncheckable": 7,
+          "yield_all": 0.8854166666666666,
+          "agreement": 0.9550561797752809
+        },
+        "Expected links": {
+          "issued": 96,
+          "correct": 85,
+          "wrong": 9,
+          "uncheckable": 2,
+          "yield_all": 0.8854166666666666,
+          "agreement": 0.9042553191489362
+        },
+        "Whole-field effect": {
+          "issued": 96,
+          "correct": 85,
+          "wrong": 10,
+          "uncheckable": 1,
+          "yield_all": 0.8854166666666666,
+          "agreement": 0.8947368421052632
+        },
+        "Local effect": {
+          "issued": 96,
+          "correct": 85,
+          "wrong": 10,
+          "uncheckable": 1,
+          "yield_all": 0.8854166666666666,
+          "agreement": 0.8947368421052632
+        }
+      }
+    },
+    "puch": {
+      "n": 1080,
+      "max_residual": 5.551115123125783e-16,
+      "baseline": [
+        0.08994617103321535,
+        0.7768356940670509,
+        0.6828697180826335
+      ],
+      "original": {
+        "issued": 576,
+        "correct": 456,
+        "wrong": 78,
+        "uncheckable": 42,
+        "yield_all": 0.7916666666666666,
+        "agreement": 0.8539325842696629
+      },
+      "targets": {
+        "direction": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.42237767126905246,
+              "mean_signed": -0.005273080039749608,
+              "negative": 386,
+              "positive": 694,
+              "q10_q90": [
+                -0.7825958127493567,
+                0.6230441123372498
+              ],
+              "mean_deletion": 0.4023025636696391
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.11929907173310639,
+              "mean_signed": -0.0002021127702209549,
+              "negative": 633,
+              "positive": 447,
+              "q10_q90": [
+                -0.18683011321151083,
+                0.2015636427459122
+              ],
+              "mean_deletion": 0.13773020447919912
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.020837052681804222,
+              "mean_signed": -0.001865201248820735,
+              "negative": 289,
+              "positive": 791,
+              "q10_q90": [
+                -0.053854427949214904,
+                0.02306183549700664
+              ],
+              "mean_deletion": 0.026879758188155373
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.012044874508101669,
+              "mean_signed": 0.001040902069245075,
+              "negative": 462,
+              "positive": 618,
+              "q10_q90": [
+                -0.019846926860240463,
+                0.016509074939280426
+              ],
+              "mean_deletion": 0.008051488943140943
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.0297167891253535,
+              "mean_signed": 0.002325110368448357,
+              "negative": 484,
+              "positive": 596,
+              "q10_q90": [
+                -0.048385364653011353,
+                0.045366291993620425
+              ],
+              "mean_deletion": 0.019548645109379804
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.4114072143723819,
+              "sign_changes": 195,
+              "ranked": {
+                "issued": 576,
+                "correct": 397,
+                "wrong": 132,
+                "uncheckable": 47,
+                "yield_all": 0.6892361111111112,
+                "agreement": 0.7504725897920604
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.005608995614738878,
+              "sign_changes": 2,
+              "ranked": {
+                "issued": 576,
+                "correct": 457,
+                "wrong": 81,
+                "uncheckable": 38,
+                "yield_all": 0.7934027777777778,
+                "agreement": 0.8494423791821561
+              }
+            },
+            "uniform_active_mean_shift": 0.11890253207790288
+          }
+        },
+        "support": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.09950494931651407,
+              "mean_signed": -0.00036802494349602935,
+              "negative": 432,
+              "positive": 648,
+              "q10_q90": [
+                -0.18026415122768624,
+                0.105463909905495
+              ],
+              "mean_deletion": 0.0937669884264358
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.12027397730481937,
+              "mean_signed": -0.011083128755534449,
+              "negative": 419,
+              "positive": 661,
+              "q10_q90": [
+                -0.31357658094114516,
+                0.08977804800830216
+              ],
+              "mean_deletion": 0.11517004004369982
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.0397605036100745,
+              "mean_signed": -0.0026387388841869696,
+              "negative": 304,
+              "positive": 776,
+              "q10_q90": [
+                -0.1003830653223166,
+                0.03312767585711435
+              ],
+              "mean_deletion": 0.03440884043438931
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 6.986759422040662e-17,
+              "mean_signed": 2.246466901389965e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -8.326672684688674e-17,
+                1.1171619185290653e-16
+              ],
+              "mean_deletion": 2.757696334662093e-16
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 1.2255178867599855e-16,
+              "mean_signed": 8.545440589714638e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -5.551115123125783e-17,
+                2.7755575615628914e-16
+              ],
+              "mean_deletion": 2.757696334662093e-16
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.1315951865386746,
+              "sign_changes": 118,
+              "ranked": {
+                "issued": 576,
+                "correct": 425,
+                "wrong": 97,
+                "uncheckable": 54,
+                "yield_all": 0.7378472222222222,
+                "agreement": 0.814176245210728
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.029829170874284563,
+              "sign_changes": 16,
+              "ranked": {
+                "issued": 576,
+                "correct": 457,
+                "wrong": 76,
+                "uncheckable": 43,
+                "yield_all": 0.7934027777777778,
+                "agreement": 0.8574108818011257
+              }
+            },
+            "uniform_active_mean_shift": 0.08111528963484166
+          }
+        },
+        "score": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.12652202755114336,
+              "mean_signed": -0.010972332412023876,
+              "negative": 616,
+              "positive": 464,
+              "q10_q90": [
+                -0.17816361939030423,
+                0.18153879898396472
+              ],
+              "mean_deletion": 0.1492582620217945
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.0972883460558633,
+              "mean_signed": -0.012984428956799328,
+              "negative": 459,
+              "positive": 621,
+              "q10_q90": [
+                -0.25757174695742163,
+                0.09885669358284109
+              ],
+              "mean_deletion": 0.11614361316746026
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.0346056796479284,
+              "mean_signed": -0.0024536264221322835,
+              "negative": 304,
+              "positive": 776,
+              "q10_q90": [
+                -0.0862795358987476,
+                0.02957059114081388
+              ],
+              "mean_deletion": 0.030644299311272334
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.002153094134570546,
+              "mean_signed": -0.0006381111176695903,
+              "negative": 568,
+              "positive": 512,
+              "q10_q90": [
+                -0.004812296397459363,
+                0.002578849442670053
+              ],
+              "mean_deletion": 0.004041609118370342
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.006341693944615216,
+              "mean_signed": -0.002470644383388529,
+              "negative": 633,
+              "positive": 447,
+              "q10_q90": [
+                -0.01662926426398382,
+                0.006450332261248622
+              ],
+              "mean_deletion": 0.010698983223122141
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.17712167744115334,
+              "sign_changes": 131,
+              "ranked": {
+                "issued": 576,
+                "correct": 386,
+                "wrong": 150,
+                "uncheckable": 40,
+                "yield_all": 0.6701388888888888,
+                "agreement": 0.7201492537313433
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.004832580443060569,
+              "sign_changes": 10,
+              "ranked": {
+                "issued": 576,
+                "correct": 457,
+                "wrong": 77,
+                "uncheckable": 42,
+                "yield_all": 0.7934027777777778,
+                "agreement": 0.8558052434456929
+              }
+            },
+            "uniform_active_mean_shift": 0.06215735336840392
+          }
+        }
+      },
+      "deleted": {
+        "Pair history": {
+          "issued": 576,
+          "correct": 392,
+          "wrong": 144,
+          "uncheckable": 40,
+          "yield_all": 0.6805555555555556,
+          "agreement": 0.7313432835820896
+        },
+        "Visible state counts": {
+          "issued": 576,
+          "correct": 455,
+          "wrong": 63,
+          "uncheckable": 58,
+          "yield_all": 0.7899305555555556,
+          "agreement": 0.8783783783783784
+        },
+        "Expected links": {
+          "issued": 576,
+          "correct": 454,
+          "wrong": 75,
+          "uncheckable": 47,
+          "yield_all": 0.7881944444444444,
+          "agreement": 0.8582230623818525
+        },
+        "Whole-field effect": {
+          "issued": 576,
+          "correct": 457,
+          "wrong": 77,
+          "uncheckable": 42,
+          "yield_all": 0.7934027777777778,
+          "agreement": 0.8558052434456929
+        },
+        "Local effect": {
+          "issued": 576,
+          "correct": 453,
+          "wrong": 81,
+          "uncheckable": 42,
+          "yield_all": 0.7864583333333334,
+          "agreement": 0.848314606741573
+        }
+      }
+    },
+    "crc": {
+      "n": 2100,
+      "max_residual": 5.551115123125783e-16,
+      "baseline": [
+        0.08994617103321535,
+        0.7768356940670509,
+        0.6828697180826335
+      ],
+      "original": {
+        "issued": 1120,
+        "correct": 850,
+        "wrong": 143,
+        "uncheckable": 127,
+        "yield_all": 0.7589285714285714,
+        "agreement": 0.8559919436052367
+      },
+      "targets": {
+        "direction": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.4303150594873981,
+              "mean_signed": 0.00599949273062134,
+              "negative": 735,
+              "positive": 1365,
+              "q10_q90": [
+                -0.7781641715421793,
+                0.6133095254243387
+              ],
+              "mean_deletion": 0.417027286380921
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.11137866921183813,
+              "mean_signed": 0.022829037015679815,
+              "negative": 1003,
+              "positive": 1097,
+              "q10_q90": [
+                -0.18132364562949224,
+                0.1944158859382865
+              ],
+              "mean_deletion": 0.11664791167338835
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.016812325579015047,
+              "mean_signed": 0.0054691172576118,
+              "negative": 393,
+              "positive": 1707,
+              "q10_q90": [
+                -0.02613574413145896,
+                0.026778950864178298
+              ],
+              "mean_deletion": 0.019576649852965654
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.012322073348524929,
+              "mean_signed": 0.00048542411574063033,
+              "negative": 854,
+              "positive": 1246,
+              "q10_q90": [
+                -0.02158060641032062,
+                0.01597889632270651
+              ],
+              "mean_deletion": 0.008058196907172159
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.030703614914355876,
+              "mean_signed": 0.0032482595391661088,
+              "negative": 816,
+              "positive": 1284,
+              "q10_q90": [
+                -0.050534931070397845,
+                0.043365460014128165
+              ],
+              "mean_deletion": 0.020541953395737847
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.42338537462565295,
+              "sign_changes": 356,
+              "ranked": {
+                "issued": 1120,
+                "correct": 766,
+                "wrong": 214,
+                "uncheckable": 140,
+                "yield_all": 0.6839285714285714,
+                "agreement": 0.7816326530612245
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.006120378426338053,
+              "sign_changes": 6,
+              "ranked": {
+                "issued": 1120,
+                "correct": 845,
+                "wrong": 148,
+                "uncheckable": 127,
+                "yield_all": 0.7544642857142857,
+                "agreement": 0.850956696878147
+              }
+            },
+            "uniform_active_mean_shift": 0.11637039964203703
+          }
+        },
+        "support": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.09811966729184292,
+              "mean_signed": 0.0017111375840182974,
+              "negative": 840,
+              "positive": 1260,
+              "q10_q90": [
+                -0.1695485591188099,
+                0.10843736243122104
+              ],
+              "mean_deletion": 0.09422214311990622
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.09741217832736693,
+              "mean_signed": 0.014713637877690866,
+              "negative": 786,
+              "positive": 1314,
+              "q10_q90": [
+                -0.18288876011946353,
+                0.09110048012666169
+              ],
+              "mean_deletion": 0.09361576138525152
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.03227087435910558,
+              "mean_signed": 0.008222418344888153,
+              "negative": 455,
+              "positive": 1645,
+              "q10_q90": [
+                -0.05923570648798009,
+                0.035634418799885215
+              ],
+              "mean_deletion": 0.026264108088170788
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 7.267334882025503e-17,
+              "mean_signed": 1.8358330728623126e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -8.326672684688674e-17,
+                1.3877787807814457e-16
+              ],
+              "mean_deletion": 2.8988055342370533e-16
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 1.1589935360640475e-16,
+              "mean_signed": 6.447223707287516e-17,
+              "negative": 0,
+              "positive": 0,
+              "q10_q90": [
+                -1.1102230246251565e-16,
+                2.498001805406602e-16
+              ],
+              "mean_deletion": 2.8988055342370533e-16
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.1171528611259389,
+              "sign_changes": 258,
+              "ranked": {
+                "issued": 1120,
+                "correct": 785,
+                "wrong": 181,
+                "uncheckable": 154,
+                "yield_all": 0.7008928571428571,
+                "agreement": 0.8126293995859213
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.023776928216704088,
+              "sign_changes": 36,
+              "ranked": {
+                "issued": 1120,
+                "correct": 841,
+                "wrong": 150,
+                "uncheckable": 129,
+                "yield_all": 0.7508928571428571,
+                "agreement": 0.8486377396569122
+              }
+            },
+            "uniform_active_mean_shift": 0.0713673375311095
+          }
+        },
+        "score": {
+          "groups": [
+            {
+              "feature": "Pair history",
+              "mean_abs": 0.12241830497575512,
+              "mean_signed": -0.007692599256146843,
+              "negative": 1153,
+              "positive": 947,
+              "q10_q90": [
+                -0.17469945973273637,
+                0.18031567133402857
+              ],
+              "mean_deletion": 0.14613295250603814
+            },
+            {
+              "feature": "Visible state counts",
+              "mean_abs": 0.07571268142807139,
+              "mean_signed": 0.008528911669469483,
+              "negative": 829,
+              "positive": 1271,
+              "q10_q90": [
+                -0.15057223174374337,
+                0.09635117007066399
+              ],
+              "mean_deletion": 0.09291006391134188
+            },
+            {
+              "feature": "Expected links",
+              "mean_abs": 0.02799735166575776,
+              "mean_signed": 0.007428161947980794,
+              "negative": 453,
+              "positive": 1647,
+              "q10_q90": [
+                -0.050609764326618456,
+                0.03113273653341611
+              ],
+              "mean_deletion": 0.02292037897056821
+            },
+            {
+              "feature": "Whole-field effect",
+              "mean_abs": 0.0020611933401198,
+              "mean_signed": -0.00056670882283294,
+              "negative": 1005,
+              "positive": 1095,
+              "q10_q90": [
+                -0.0048960580836636125,
+                0.0026998888532170835
+              ],
+              "mean_deletion": 0.004015189606516656
+            },
+            {
+              "feature": "Local effect",
+              "mean_abs": 0.005974238143931866,
+              "mean_signed": -0.00210199296091746,
+              "negative": 1083,
+              "positive": 1017,
+              "q10_q90": [
+                -0.015234807191014804,
+                0.00641473976064582
+              ],
+              "mean_deletion": 0.011169909853741758
+            }
+          ],
+          "deletion": {
+            "largest": {
+              "mean_absolute_shift": 0.16084064141318188,
+              "sign_changes": 273,
+              "ranked": {
+                "issued": 1120,
+                "correct": 748,
+                "wrong": 251,
+                "uncheckable": 121,
+                "yield_all": 0.6678571428571428,
+                "agreement": 0.7487487487487487
+              }
+            },
+            "smallest_active": {
+              "mean_absolute_shift": 0.004738941160613045,
+              "sign_changes": 25,
+              "ranked": {
+                "issued": 1120,
+                "correct": 846,
+                "wrong": 145,
+                "uncheckable": 129,
+                "yield_all": 0.7553571428571428,
+                "agreement": 0.8536831483350151
+              }
+            },
+            "uniform_active_mean_shift": 0.05542969896964133
+          }
+        }
+      },
+      "deleted": {
+        "Pair history": {
+          "issued": 1120,
+          "correct": 733,
+          "wrong": 256,
+          "uncheckable": 131,
+          "yield_all": 0.6544642857142857,
+          "agreement": 0.7411526794742164
+        },
+        "Visible state counts": {
+          "issued": 1120,
+          "correct": 856,
+          "wrong": 140,
+          "uncheckable": 124,
+          "yield_all": 0.7642857142857142,
+          "agreement": 0.8594377510040161
+        },
+        "Expected links": {
+          "issued": 1120,
+          "correct": 851,
+          "wrong": 142,
+          "uncheckable": 127,
+          "yield_all": 0.7598214285714285,
+          "agreement": 0.8569989929506546
+        },
+        "Whole-field effect": {
+          "issued": 1120,
+          "correct": 848,
+          "wrong": 144,
+          "uncheckable": 128,
+          "yield_all": 0.7571428571428571,
+          "agreement": 0.8548387096774194
+        },
+        "Local effect": {
+          "issued": 1120,
+          "correct": 851,
+          "wrong": 141,
+          "uncheckable": 128,
+          "yield_all": 0.7598214285714285,
+          "agreement": 0.8578629032258065
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "transport": "stdio",
+  "sdk": "mcp 1.30.0",
+  "protocol": "2025-11-25",
+  "server": "fourth-core",
+  "tools": [
+    "case_audit",
+    "cohort_report",
+    "explain_case",
+    "v4_shap"
+  ],
+  "valid_calls": 22,
+  "rejected_calls": 10,
+  "public_crc_cases": 1,
+  "shap_pairs": 15,
+  "shap_outputs_checked": 45,
+  "max_abs_shap_residual": 1.3992840219856362e-10,
+  "replay_identical": true
+}
