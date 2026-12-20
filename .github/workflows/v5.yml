@@ -1,0 +1,36 @@
+name: Fourth Core routing portability
+on:
+  push:
+    branches: [validation-v5]
+    paths: ['tests/v5_cloud_inputs.json', 'scripts/v5_cloud.py', '.github/workflows/v5.yml']
+permissions: {}
+jobs:
+  linux:
+    if: github.repository == 'VahidMonfared/fourth-core-live' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    steps:
+      - name: Retrieve only the two public test files at the current commit
+        run: |
+          set -eu
+          mkdir -p tests scripts
+          for f in tests/v5_cloud_inputs.json scripts/v5_cloud.py; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/VahidMonfared/fourth-core-live/$GITHUB_SHA/$f" -o "$f"
+          done
+          echo '3474add563a8bbe1d50d4ba974e9ad0a147ebb98b34bba5da40f474af518a828  tests/v5_cloud_inputs.json' | sha256sum -c -
+      - name: Pinned CPU runtime, localhost only
+        run: |
+          docker run --name fc-ollama -d -p 127.0.0.1:11434:11434 -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_MAX_LOADED_MODELS=1 ollama/ollama@sha256:4be1eaabf0dd0152bfbb780347e2888b5fe86ec25d0faa3eb4b1a956173736fb
+          curl -fsS --retry 6 --retry-connrefused http://127.0.0.1:11434/api/version
+      - name: Test research routing with Qwen 2.5 3B
+        run: |
+          docker exec fc-ollama ollama pull qwen2.5:3b > /tmp/fcpull3 2>&1 || (tail -c 600 /tmp/fcpull3 && exit 1)
+          python3 -u scripts/v5_cloud.py 3b
+      - name: Test research routing with Qwen 2.5 7B
+        if: "!cancelled()"
+        run: |
+          docker exec fc-ollama ollama pull qwen2.5:7b > /tmp/fcpull7 2>&1 || (tail -c 600 /tmp/fcpull7 && exit 1)
+          python3 -u scripts/v5_cloud.py 7b
+      - name: Shut down the temporary test runtime
+        if: always()
+        run: docker stop fc-ollama || true
