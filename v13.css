@@ -132,3 +132,16 @@ select{width:100%;min-width:13rem}
 .memtable thead th{color:var(--dim);font-size:.83rem}
 .memtable td:first-of-type{color:var(--teal);font-weight:700}
 #memory nav,#memory details{margin:1.2rem 0}
+
+#review13{margin-bottom:4rem}
+#review13 .bar{margin:1.4rem 0;gap:1rem}
+#review13 .bar label{display:grid;gap:.4rem;flex:1 1 17rem;min-width:0;max-width:100%}
+#review13 select,#review13 input,#review13 progress{width:100%;max-width:100%;min-width:0;accent-color:var(--teal)}
+#review13 .queue-detail{padding:clamp(1rem,3vw,2rem);align-self:center;line-height:1.45}
+#review13 .queue-detail label{display:block;font-weight:620}
+#review13 progress{height:1.25rem;margin:.25rem 0 1rem}
+#review13 #ambig13{accent-color:var(--rust)}
+#retained13{font:clamp(2.7rem,5vw,3.7rem) Georgia,serif;color:var(--mint);margin:.7rem 0}
+#review13 #unsafe13{color:var(--coral)}
+#review13 output{color:var(--teal);font-weight:650}
+#review13 .queue-detail{background:#fffefa;color:var(--ink);height:100%}

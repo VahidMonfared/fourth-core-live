@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Compare Fourth Core V9 with ten archived runs on the same 500 PubMedQA questions. Explore accuracy, macro F1, class recall and shared errors.">
+<meta name="description" content="Compare V13 memory and Fourth Core V9 with ten archived runs on the same 500 PubMedQA questions. Explore accuracy, macro F1, class recall and shared errors.">
 <title>Fourth Core · Three possible answers</title>
 <link rel="stylesheet" href="./v12.css?v=3dd2154eeb">
-<link rel="stylesheet" href="./v13.css?v=db17a5b11b">
+<link rel="stylesheet" href="./v13.css?v=6a8c50e966">
 <script defer src="./v13-analyst.js?v=4e13faf32e"></script>
+<script defer src="./v13-followup.js?v=ab09edbaa5"></script>
 <script defer src="./v13.js?v=27d0958d31"></script>
 <script defer src="./v13-memory.js?v=f568a998ff"></script>
+<script defer src="./v13-review.js?v=34564681a9"></script>
 <script defer src="./v13-cost.js?v=507f1eec5f"></script>
 <script defer src="./v13-route.js?v=a37c16dbe4"></script>
 </head>
@@ -18,7 +20,7 @@
   <a class="brand" href="./index.html"><b aria-hidden="true">⁙</b> Fourth Core</a>
   <nav aria-label="Study">
     <a href="./index.html#question">Spatial agent</a><a href="./v12.html">Study 12</a>
-    <a href="#memory">New results</a><a href="#ask-results">Ask</a><a href="#ranking">Reader rankings</a><a href="#shared">Shared errors</a><a href="#mix">Error costs</a><a href="#compute">GPU replay</a><a href="#methods">Methods</a>
+    <a href="#memory">New results</a><a href="#ask-results">Ask</a><a href="#review13">Review budget</a><a href="#ranking">Ranks</a><a href="#shared">Shared errors</a><a href="#mix">Error costs</a><a href="#compute">GPU replay</a><a href="#methods">Methods</a>
   </nav>
 </header>
 <main>
@@ -33,17 +35,21 @@
     <section id="ask-results" aria-labelledby="tool13">
       <div class="eyebrow">Local evidence tool &nbsp; / &nbsp; English or فارسی</div>
       <h2 id="tool13">Ask about the results</h2>
-      <p>Ask about the V9 baseline, the ten archived readers or call counts. Use the separate retrieval comparison below for the new rules. This tool uses fixed rules and published numbers in your browser. Use only public study questions.</p>
+      <p>Include “V13” to ask about retrieval, stability or the published score. Other comparisons use V9 and the ten archived readers. This tool uses fixed rules and published numbers in your browser. Use only public study questions.</p>
       <form id="ask13" autocomplete="off">
-        <input type="text" id="query13" dir="auto" maxlength="260" disabled placeholder="Which reader leads on macro F1?" aria-label="Ask a study question" spellcheck="false" value="Compare V9 and Qwen 3.7 Plus on maybe recall.">
+        <input type="text" id="query13" dir="auto" maxlength="260" disabled placeholder="Which reader leads on macro F1?" aria-label="Ask a study question" spellcheck="false" value="Did V13 beat GPT-4 Medprompt?">
         <button id="run13" class="go" type="submit" disabled>Ask ↗</button>
       </form>
       <div id="samples13" class="switches" aria-label="Example questions">
+        <button type="button" disabled data-q="Did V13 beat GPT-4 Medprompt?">V13 vs Medprompt</button>
+        <button type="button" disabled data-q="Compare V13 with Qwen 3.7 Plus.">V13 vs Qwen</button>
+        <button type="button" disabled data-q="What changed with 8-bit memory?">8-bit memory</button>
+        <button type="button" disabled dir="rtl" data-q="دقت V13 چقدر شد؟">دقت نسخهٔ جدید</button>
         <button type="button" disabled data-q="Compare V9 and Qwen 3.7 Plus on maybe recall.">V9 vs Qwen</button>
         <button type="button" disabled data-q="How often did V9 come first for macro F1?">Rank stability</button>
         <button type="button" disabled data-q="How many questions did all 11 readers miss?">Shared errors</button>
         <button type="button" disabled data-q="How many second reader calls did the BioASQ gate save?">BioASQ calls</button>
-        <button type="button" disabled data-q="What is the gap to GPT-4 Medprompt?">Medprompt gap</button>
+        <button type="button" disabled data-q="What is the gap to GPT-4 Medprompt?">V9 vs Medprompt</button>
         <button type="button" disabled dir="rtl" data-q="کدام مدل بالاترین دقت متوازن را داشت؟">رتبهٔ مدل‌ها</button>
       </div>
       <div id="result13" hidden role="status" aria-live="polite"></div>
@@ -85,6 +91,48 @@
       <nav><a href="./evidence/v13_matched.md">Paired study</a><a href="./evidence/v13_memory.md">Memory design</a><a href="./evidence/v13_matched.json">All tests</a><a href="./evidence/v13_smooth.json">Calibration results</a></nav>
       <a href="./evidence/v13_memory.pdf" aria-label="Download all ten comparisons"><img loading="lazy" style="display:block;width:100%;height:auto" src="./evidence/v13_memory.svg" width="1568" height="1107" alt="Paired gains and losses, 95% intervals and class counts across ten readers. Only four of the thirty displayed contrasts passed the 72-test adjustment."></a>
       <nav><a href="./evidence/v13_memory.pdf">Figure PDF</a><a href="./evidence/v13_memory.png">High-resolution figure</a><a href="./evidence/v13_smooth.md">Why shrink the probabilities?</a></nav>
+    </section>
+    <section id="stability13" class="frame">
+      <div class="eyebrow">Reliability &nbsp; / &nbsp; Remove one memory entry</div>
+      <h2>Seven questions changed at least once</h2>
+      <p>We removed each of 500 development entries in turn, held the model fixed and repeated all 500 decisions. Only 88 of 250,000 decisions changed. The score ranged from 409 to 413. No entry was removed from the released rule.</p>
+      <p>With fixed retrieval, the winning margin protects 493 decisions against any one corrected development label. A stable answer can still be wrong.</p>
+      <div class="memtable" tabindex="0" role="region" aria-label="Storage comparison">
+        <table><thead><tr><th>Correction arrays</th><th>Stored bytes</th><th>Decisions preserved</th><th>Correct of 500</th></tr></thead>
+        <tbody><tr><th>64-bit</th><td>60,000</td><td>Reference</td><td>412</td></tr>
+          <tr><th>32-bit</th><td>30,000</td><td>500</td><td>412</td></tr>
+          <tr><th>8-bit</th><td>7,500</td><td>499</td><td>411</td></tr></tbody></table>
+      </div>
+      <p>Bytes count only the two stored arrays. Neural readers, working memory and software are separate.</p>
+      <nav><a href="./evidence/v13_stability.md">Sensitivity bound</a><a href="./evidence/v13_stability.json">All deletions summarized</a><a href="./evidence/v13_memory_cost.md">32-bit check</a></nav>
+    </section>
+    <section id="review13" aria-labelledby="review13title">
+      <div class="eyebrow">Simulated review &nbsp; / &nbsp; Fixed set of 500 decisions</div>
+      <h2 id="review13title">Which errors reach the reviewer?</h2>
+      <p>Set the number of questions that a reviewer can inspect. Compare routing rules on the same 412 correct and 88 incorrect answers. Reviewers have no simulated answers and referrals earn no credit.</p>
+      <p role="status" id="review13status">Checking the referral counts…</p>
+      <div id="queue13" hidden>
+        <div class="bar">
+          <label>Referral priority<select id="triage13"></select></label>
+          <label for="budget13">Review capacity <output id="percent13" for="budget13"></output><input type="range" id="budget13" min="0" max="13" value="4" step="1"></label>
+        </div>
+        <div class="panel" role="status" aria-live="polite">
+          <div class="plot">
+            <div class="eyebrow">Correct among retained answers</div>
+            <div id="retained13"></div>
+            <p id="risk13"></p><p id="unsafe13"></p>
+          </div>
+          <div class="queue-detail">
+            <label for="catch13" id="reviewsaved13"></label>
+            <progress id="catch13" max="88" value="0"></progress>
+            <label for="ambig13" id="deferred13"></label>
+            <progress id="ambig13" max="46" value="0"></progress>
+            <p id="reviewsame13"></p><p id="weighted13"></p>
+          </div>
+        </div>
+      </div>
+      <p>The gap rule refers cases where the two leading scores are close. The alternatives add weight to the estimated chance of missing “maybe” on a definite answer. The last one also uses V9 probabilities. The extra weights express hypothetical costs.</p>
+      <nav><a href="./evidence/v13_review.md">Original policy</a><a href="./evidence/v13_triage.md">Cost formula</a><a href="./evidence/v13_triage.json">Counts by budget</a></nav>
     </section>
     <section class="frame" id="compare">
       <div class="bar">
@@ -216,7 +264,7 @@
       <div class="eyebrow">07 &nbsp; / &nbsp; Benchmarks and limits</div>
       <h2>What remains unresolved?</h2>
       <p>On 500 PubMedQA questions the primary retrieval rule scored 405 and the secondary rule scored 412. The published <a href="https://pubmedqa.github.io/">GPT-4 Medprompt</a> result is 410. The secondary rule is two answers above that historical count, with 13 more needed for 85%. Protocols differ and matched Medprompt predictions were unavailable.</p>
-      <p>We tested the results tool above separately. On its third set of AI-authored questions it selected the right action and returned the expected values for 69 of 72. We then fixed the three observed failures. Fresh human testing remains open.</p>
+      <p>We tested the V9 question tool separately. Its evaluation excludes the new V13 retrieval shortcuts. On its third set of AI-authored questions it selected the right action and returned the expected values for 69 of 72. We then fixed the three observed failures. Fresh human testing remains open.</p>
       <nav><a href="./evidence/v13_analyst.md">Interface evaluation</a><a href="./evidence/v12_landscape.md">Published benchmarks</a></nav>
       <h3>Can a small layer adapt to later fact checks?</h3>
       <p>We trained a separate probability calibration layer on 472 older HealthFC claims. On 236 later claims from 206 different articles, the raw two-reader pool answered 110 correctly. The calibrated pair reached 208 (88.1%). Calibrating BioDecision alone reached 209. All models used supplied evidence except the empty control. The same questions had been measured in the full study.</p>
