@@ -1,0 +1,44 @@
+{
+  "limit_words": 300,
+  "n": 152,
+  "old_source_sha256": "6df656862ca860efc355c7805d07ddca700d64ecc3785c519a49afccaaeeac98",
+  "other_pre12": 86,
+  "pqa_source_sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d",
+  "previous_all_types": 4719,
+  "previous_binary": 1271,
+  "projection_sha256": "8066338dbe364e10d2b5085519f68e1a6e0119a9e6d465314563770cdb6874fb",
+  "publications": 2751,
+  "rejected": {
+    "earlier_article": 22,
+    "earlier_window12": 1,
+    "within_article": 9
+  },
+  "retained_by_edition": {
+    "12": 86,
+    "13": 66
+  },
+  "screened": 184,
+  "screened_by_edition": {
+    "12": 102,
+    "13": 82
+  },
+  "scripts": {
+    "v11_external.py": "ad2ab3e93a57c2d2c1fc2637fb1dc9f2d33255c9678d5d4d450dd9b8256ec6d5",
+    "v12_external.py": "8a38ae83b4e8f8cf49962aa2c79ec6490977e907d242606a1ad09400a4150efa",
+    "v9_more.py": "77e9e52b174df8caac9c1594ffe7a89e249cbf0fcd5a1db06b0e997d84c73134"
+  },
+  "selection_sha256": "efd881e89d28582342aefbcb6c922323992208d8118d10243403a5ff9665d7b3",
+  "sha256": "daf5dba8775dbb4c93c0f93d19c23a3d063ed6ae40da5bd02cd28906079bed04",
+  "shown_publications": 952,
+  "sources": {
+    "13": {
+      "sha256": "fd67c61480fc7558fd3eb7532e9130793157975b80ebdd820d4e417aa3af3f5d",
+      "url": "https://huggingface.co/datasets/ssswwwxxx/bioasq-13b-golden/resolve/b27b8b791b77d2f044d03beb200d8cfcc08677fc/data/yesno.parquet"
+    },
+    "14": {
+      "sha256": "7571bcef83979df08fdf529d3229ec39077be2ec99569276ebe1f26b00f4212c",
+      "url": "https://huggingface.co/datasets/JJBauer/bioasq-14b/resolve/451e95d26c5baadcb825dde145afb1f88c2d21b8/data/yesno-00000-of-00001.parquet"
+    }
+  },
+  "study": "03d0029006a4b4194874b41af1565913dae22cd197e32361cfdaae7868701584"
+}

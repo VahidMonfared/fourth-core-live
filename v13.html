@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare Fourth Core V9 with ten archived runs on the same 500 PubMedQA questions. Explore accuracy, macro F1, class recall and shared errors.">
+<title>Fourth Core · Three possible answers</title>
+<link rel="stylesheet" href="./v12.css?v=3dd2154eeb">
+<link rel="stylesheet" href="./v13.css?v=7989b0b341">
+<script defer src="./v13.js?v=bae757c28e"></script>
+<script defer src="./v13-cost.js?v=507f1eec5f"></script>
+<script defer src="./v13-route.js?v=a37c16dbe4"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html"><b aria-hidden="true">⁙</b> Fourth Core</a>
+  <nav aria-label="Study">
+    <a href="./index.html#question">Spatial agent</a><a href="./v12.html">Study 12</a>
+    <a href="#ranking">Reader rankings</a><a href="#shared">Shared errors</a><a href="#mix">Error costs</a><a href="#compute">GPU replay</a><a href="#methods">Methods</a>
+  </nav>
+</header>
+<main>
+  <div class="lead">
+    <div class="eyebrow">Research notes &nbsp; / &nbsp; Study 13 &nbsp; / &nbsp; PubMedQA</div>
+    <h1>Which reader keeps all three answers <em>in play?</em></h1>
+    <p class="intro">On 500 questions, Qwen 3.7 Plus got four more answers right than Fourth Core V9. V9 caught ten more “maybe” cases and had the highest macro F1 of the eleven runs. How much does the choice of metric matter?</p>
+  </div>
+  <div id="message" role="status">Loading the comparison…</div>
+  <noscript>Enable JavaScript for the explorer or <a href="./evidence/v13_international.json">read the comparison data</a>.</noscript>
+  <div id="ready" hidden>
+    <section class="frame" id="compare">
+      <div class="bar">
+        <div><div class="eyebrow">01 &nbsp; / &nbsp; Same questions, paired answers</div><h2>Where do the scores diverge?</h2></div>
+        <label>Compare V9 with<select id="peer"></select></label>
+      </div>
+      <div class="panel" id="match">
+        <div class="plot">
+          <div class="eyebrow">Recall &nbsp; / &nbsp; Share correct within each class</div>
+          <div class="legend"><span>Fourth Core V9</span><span id="other"></span></div>
+          <div id="strips"></div>
+          <small>Each bar spans 0–100% of its reference class. Counts show how many questions each reader got right.</small>
+        </div>
+        <div class="detail">
+          <div class="eyebrow">V9 minus the selected run</div>
+          <div class="big" id="net"></div>
+          <p>Net correct answers out of 500</p>
+          <div id="scores"></div>
+          <p id="pairs"></p>
+        </div>
+      </div>
+      <p class="finding" id="difference" role="status" aria-atomic="true"></p>
+      <div id="uncertainty"></div>
+      <details>
+        <summary>How to read the uncertainty</summary>
+        <p>Accuracy gives one vote to each question. Gaps marked “pp” are in percentage points. We applied an exact paired McNemar test to the questions only one reader got right, then adjusted the ten p values using Holm’s method.</p>
+        <p>Each class F1 equals twice the correct count divided by the sum of the reference and predicted counts for that class. Macro F1 averages those three values equally. Balanced accuracy averages the three recalls.</p>
+        <p>For macro F1 and balanced accuracy we resampled the paired answers 100,000 times while preserving the number of questions per class. The 95% intervals describe individual contrasts. We also swapped paired predictions randomly 100,000 times and applied Holm’s correction across 22 tests, including a ten-reader vote. An interval can exclude zero even when the adjusted p value exceeds .05.</p>
+        <p>These exploratory comparisons condition on one run per reader and the same reused questions. They do not capture training variation, repeated tuning or changes in prompts.</p>
+      </details>
+    </section>
+    <section id="ranking">
+      <div class="eyebrow">02 &nbsp; / &nbsp; Full coverage &nbsp; / &nbsp; All 500 questions</div>
+      <h2>Change the measure, change the order</h2>
+      <div class="switches" id="metrics" role="group" aria-label="Order readers by score">
+        <button type="button" data-key="macro_f1" aria-pressed="true">Macro F1</button>
+        <button type="button" data-key="accuracy" aria-pressed="false">Accuracy</button>
+        <button type="button" data-key="balanced_accuracy" aria-pressed="false">Balanced accuracy</button>
+        <button type="button" data-key="yes" aria-pressed="false">Yes recall</button>
+        <button type="button" data-key="no" aria-pressed="false">No recall</button>
+        <button type="button" data-key="maybe" aria-pressed="false">Maybe recall</button>
+      </div>
+      <p id="standing" role="status" aria-atomic="true"></p>
+      <table id="rankTable">
+        <caption id="caption"></caption>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Reader</th><th scope="col" class="axis">0 <span id="maxScore">1</span></th><th scope="col" id="measure"></th></tr></thead>
+        <tbody id="leaders"></tbody>
+      </table>
+      <p class="small">Ranks use unrounded values. Ties share a rank. The ten-reader vote is a separate aggregate and is excluded from the ranking. Point estimates alone cannot establish a reliable lead.</p>
+    </section>
+    <section class="frame" id="shared">
+      <div class="eyebrow">03 &nbsp; / &nbsp; Shared errors</div>
+      <h2>All eleven missed the same 38 questions</h2>
+      <div class="blindspots">
+        <div><p>“Maybe” accounts for 55 of the 500 reference answers, yet it accounts for 26 of these 38 shared errors. On these questions, choosing among the eleven recorded answers cannot recover the reference.</p>
+        <p class="small">V9 identified only 11 of the 55 “maybe” cases. The highest macro F1 in this group still leaves considerable room to improve.</p></div>
+        <div class="review"><strong>One dot per shared error</strong><div id="misses"></div></div>
+      </div>
+    </section>
+    <section id="mix">
+      <div class="eyebrow">04 &nbsp; / &nbsp; A different cost for each mistake</div>
+      <h2>What if a missed “maybe” costs more?</h2>
+      <p>Keep every answer fixed. A miss on a yes or no question costs one point. Choose the cost of a miss on a “maybe” question. Fewer points lost wins. This is a hypothetical preference, with no assigned medical value.</p>
+      <div class="panel">
+        <div class="plot">
+          <label for="weight13">Weight for a missed “maybe” <output id="weightValue13">1.00 ×</output></label>
+          <input type="range" id="weight13" min="0" max="10" step="0.25" value="1" style="width:100%">
+          <div id="rank13" aria-live="polite"></div>
+        </div>
+        <div class="detail">
+          <div class="eyebrow">Leader at this weight</div>
+          <h3 id="winner13">Calculating…</h3>
+          <p id="gap13"></p>
+          <small>We include the plurality vote of ten archived readers as a separate comparison. No model saw another reader’s answers.</small>
+        </div>
+      </div>
+      <p>V9 leads all ten readers and their combined vote when the weight is strictly between 12/7 and 33/4. At equal cost the combined vote leads. The chart uses the same 500 observations throughout.</p>
+      <a href="./evidence/v13_trade.pdf" aria-label="Download the question mix chart as a PDF"><img src="./evidence/v13_trade.svg" width="1550" height="925" style="width:100%;height:auto;display:block" alt="Question mix map and weighted error margins. The observed mix favors the ten-reader vote. Giving all three reference classes equal weight favors Fourth Core V9."></a>
+      <nav aria-label="Sensitivity analysis"><a href="./evidence/v13_trade.pdf">Figure PDF</a><a href="./evidence/v13_trade.md">Exact derivation</a><a href="./evidence/v13_trade.json">Source counts and polygon vertices</a></nav>
+    </section>
+    <section id="compute">
+      <div class="eyebrow">05 &nbsp; / &nbsp; BioASQ &nbsp; / &nbsp; 152 separate yes or no questions</div>
+      <h2>When is a second reader worth the cost?</h2>
+      <p>Two readers answered 142 of 152 questions correctly. Fiorillo alone got 130, and BioDecision alone got 141. Combining the readers fixed 12 of Fiorillo’s mistakes without losing a correct answer. Compared with BioDecision, it fixed two and lost one.</p>
+      <p id="routeMsg" role="status">Loading saved predictions…</p>
+      <div id="routeBody" hidden>
+        <div class="bar">
+          <label>First decision<select id="first13"><option value="calibrated50">Calibrated · 0.50</option><option value="raw50">Raw · 0.50</option></select></label>
+          <label>Stop at confidence<select id="cut13"><option value=".8">80%</option><option value=".9">90%</option><option value=".95" selected>95% · main replay</option><option value=".975">97.5%</option><option value=".99">99%</option><option value="1">Always use both</option></select></label>
+        </div>
+        <div class="panel" aria-live="polite">
+          <div class="plot">
+            <div class="eyebrow">Questions read at each step</div><div id="phases13"></div>
+            <div class="route13"><div><small>Evaluations</small><strong id="calls13"></strong></div><div><small>Time saved</small><strong id="saved13"></strong></div><div><small>Board energy saved</small><strong id="joules13"></strong></div></div>
+            <small id="trace13"></small>
+          </div>
+          <div class="detail">
+            <div class="eyebrow">Correct responses</div>
+            <div class="big" id="outcome13"></div><p id="same13"></p><small id="lost13"></small>
+          </div>
+        </div>
+        <p>These estimates replay recorded timings and GPU counters. They include the first batch and second-reader requests, excluding waits between requests. The 95% setting is a model score. It does not promise 95% accuracy.</p>
+        <details><summary>Which negative results were missed?</summary>
+        <p>The earlier sensitive rule identified 47 of 50 negative answers. The full combination found 41, but reduced false negative calls on affirmative cases from 13 to one. Here a negative call means a predicted “no”. The two settings answer different priorities.</p>
+        <p>The test used 86 BioASQ 12b questions and 66 from 13b. It excluded overlap with the development set under the documented matching checks. Training exposure of third-party readers remains possible. The pooled result has a 95% Wilson interval of 88.31–96.39%. The paired comparison against BioDecision alone was inconclusive.</p></details>
+        <nav><a href="./evidence/v13_external.md">External evaluation</a><a href="./evidence/v13_savings.md">Replay method</a><a href="./evidence/v13_savings.json">Replay table</a></nav>
+        <div class="bar" id="student">
+          <div><div class="eyebrow">06 &nbsp; / &nbsp; PubMedQA &nbsp; / &nbsp; 500 questions</div><h2>Can we stop early and keep the same answer?</h2></div>
+          <label>Route<select id="order13"><option value="guarded">Conservative · extra margin</option><option value="B_0.002">BioGPT second · main</option><option value="Q_0.002">Question only second</option><option value="B_0.01">BioGPT second · faster</option><option value="first">First reader alone</option><option value="teacher">Full teacher</option></select></label>
+        </div>
+        <div class="panel" aria-live="polite">
+          <div class="plot"><div class="eyebrow">Replayed item evaluations</div><div id="steps13"></div></div>
+          <div class="detail"><div class="eyebrow">Matches with the full teacher</div><div class="big" id="agree13"></div><p id="fidelity13"></p><small id="delta13"></small></div>
+        </div>
+        <p>We measured how far the teacher’s choice could trail the early leader on 500 development examples. The conservative variant adds a safety margin of 0.5 log units. Copying all 500 decisions also copies the teacher’s 96 errors.</p>
+        <nav><a href="./evidence/v13_cascade.md">Stopping rule</a><a href="./evidence/v13_cascade.json">Counts by route</a></nav>
+      </div>
+    </section>
+    <!-- followup -->
+    <footer id="methods">
+      <div class="eyebrow">Methods &amp; downloads</div>
+      <p>We matched the frozen local V9 predictions with ten archived multiple-choice runs by question ID. We checked every reference answer against the PubMedQA key. All 500 questions count, including any referred for review. No reviewer corrected the outputs. Model training, prompts and inference budgets differ.</p>
+      <nav aria-label="Data and sources">
+        <a href="./evidence/v13_international.json">Matched counts</a>
+        <a href="./evidence/v13_international_f1.json">Paired uncertainty</a>
+        <a href="https://doi.org/10.5281/zenodo.21736710">Prediction archive</a>
+        <a href="https://pubmedqa.github.io/">PubMedQA</a>
+        <a href="./v12.html#limits">Earlier error audit</a>
+      </nav>
+      <p>This page compares literature readers on a familiar benchmark. It provides no clinical validation, end-to-end spatial agent score or world ranking.</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
