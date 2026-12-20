@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
   <title>Fourth Core · Spatial evidence agent</title>
-  <link rel="stylesheet" href="./style.css?v=1c321334bd">
+  <link rel="stylesheet" href="./style.css?v=3d3d024c70">
   <script defer src="./browser-study.js?v=b6206da9e7"></script>
   <script defer src="./router.js?v=32d620deed"></script>
-  <script defer src="./browser-agent.js?v=6d0eac00a8"></script>
-  <script src="./app.js?v=f705896f1c" defer></script>
+  <script defer src="./browser-agent.js?v=8eeea4d628"></script>
+  <script src="./app.js?v=8e55fa0783" defer></script>
 </head>
 <body>
   <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -155,12 +155,27 @@
         </div>
       </div>
       <dl id="metrics"></dl>
+      <section id="capacity" hidden>
+        <div class="eyebrow">Interactive replay · Colorectal tissue</div>
+        <h2>What would you spend a review slot on?</h2>
+        <label for="slots">Pairs to check per core <output id="slot-number" for="slots">8 of 21</output></label>
+        <input type="range" min="1" max="21" step="1" value="8" id="slots">
+        <p id="slot-summary"></p>
+        <div id="outcome-key"><span>Correct</span><span>Wrong</span><span>Uncheckable</span></div>
+        <div id="trade"></div>
+        <p id="cost-story" aria-live="polite"></p>
+        <div class="links"><a href="evidence/upgrade_curves.csv">Download all review budgets ↓</a></div>
+      </section>
       <section id="validation" hidden>
         <div class="eyebrow">Independent transfer · TONIC</div>
         <h2>How often did the same rule work in breast tissue?</h2>
         <div class="e-totals"><p><strong>1,358</strong> correct</p><p><strong>103</strong> wrong</p><p><strong>69</strong> uncheckable</p></div>
         <div class="ribbon" aria-hidden="true"></div>
         <p>Among 1,530 reports in an independent archive, 88.76% were correct and verifiable. Agreement was 92.95% among scorable reports, covering 58.70% of eligible tasks. This test measures spatial replication in a selected sample of 37 donors.</p>
+        <details><summary>What if each field gets eight review slots?</summary>
+          <p>The ensemble trained on colorectal tissue returned 1,072 correct, 46 wrong and 66 uncheckable calls in 1,184 slots. A simple formula that updated prior rates with three visible fields returned 1,079 correct. The difference in yield was −0.59 percentage points, with a 95% paired interval from −1.69 to +0.42. Neither model has a clear advantage.</p>
+          <div class="links"><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/transfer_upgrade.md" target="_blank" rel="noopener">Read the transfer analysis ↗</a></div>
+        </details>
         <details><summary>How reliable is the question router?</summary>
           <p>The router chose the intended tool family for 81 of 100 separately authored test questions. It misrouted three of 20 unsupported questions to study tools. This internal test measures routing only. The optional language model selects a follow-up check after routing. Its suggestions have no independent accuracy rating.</p>
           <div class="links"><a href="evidence/routing.json" target="_blank" rel="noopener">Review the test results ↗</a><a href="evidence/external.json" target="_blank" rel="noopener">TONIC results ↗</a></div>

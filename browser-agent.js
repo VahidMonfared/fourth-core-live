@@ -12,7 +12,7 @@ const about={
   external:"Verify transfer to breast cancer", stack:"Compare the two ranking policies"
 };
 async function get(file) {
-  const r=await fetch(new URL(file,base));
+  const r=await fetch(new URL(file,base),{cache:"no-cache"});
   if(!r.ok) throw Error("Missing study asset. Please reload.");
   return r.json();
 }
@@ -61,6 +61,10 @@ function stack(){
     "\n\nThe ensemble improves on the original logistic ranking by two correct slots. That difference is inconclusive. Penalizing errors favors same-type pairs and leaves more slots unverifiable.";
 }
 function report(topic,pair) {return topic==="external"?transfer(pair):stack();}
+function transferBudget(){
+  const a=v2.transfer.upgrade,b=v2.transfer.update;
+  return "TONIC · eight slots per field. The colorectal ensemble delivered "+a.correct+" correct of "+a.issued+" ("+percent(a.yield_all)+" yield), with "+a.wrong+" wrong and "+a.uncheckable+" uncheckable. A simple three-field update delivered "+b.correct+" correct ("+percent(b.yield_all)+"). The difference is uncertain. No model was fitted to TONIC.";
+}
 function rank(r,policy) {
   const order=policy==="averse"?4:3;
   return study.pairs.map(p=>{
@@ -82,6 +86,7 @@ async function ask(request,preset,progress,preview) {
   data.trace[0].detail=route.reason+" · "+topic+" · "+request.patient+" · "+request.pair;
   if(extra){
     data.answer=report(topic,request.pair);
+    if(topic==="external" && /eight|slots|budget|rank|ensemble|v2|ظرفیت|بودجه/i.test(request.question)) data.answer=transferBudget()+"\n\n"+data.answer;
     data.trace[1]={tool:about[topic],detail:topic==="stack"?"Archived nested patient-excluded scores.":"Aggregate only · independent TONIC archive · 5,000 donor resamples."};
   }
   if(data.audit) {
@@ -97,7 +102,9 @@ async function ask(request,preset,progress,preview) {
       const {select}=await import("./copilot.mjs?v=2");
       const chosen=await select(request.question,data.answer,options,progress);
       if(!options.some(([k])=>k===chosen.key)) throw Error("Unknown tool");
-      const answer=chosen.key==="external"?transfer(request.pair):await FourthStudy.supplement(data.run,chosen.key);
+      const answer=chosen.key==="external"?transfer(request.pair):
+        topic==="external"&&chosen.key==="budget"?transferBudget():
+        (topic==="external"?"Colorectal source study · ":"")+await FourthStudy.supplement(data.run,chosen.key);
       data.follow={...chosen,answer};
       data.engine="SmolLM2 · 135M + tools";
       data.trace.push({tool:"On-device SmolLM2",detail:chosen.choice+" · "+chosen.label+" · "+chosen.ms+" ms inference · numeric output supplied by tool. Relative token weights A/B/C "+chosen.relativeTokenWeights.map(x=>x.toFixed(3)).join(" / ")+". These are not probabilities of being correct.",ms:Math.round(performance.now()-start)});
@@ -113,5 +120,9 @@ function record(run){
   const current=FourthStudy.record(run);
   return structuredClone({...current,runtime:"browser-v2",topic:evidence.get(run).topic,result:evidence.get(run),replay:v2.hashes,code:repo});
 }
-globalThis.BrowserAgent={catalog,resolve,ask,rank,record,review:FourthStudy.review,repo,about,benchmark:()=>routing};
+function curve(n){
+  return [["upgrade","V2 · yield"],["wrong_averse","V2 · error penalty"],["update","Updated rates"],["joint","Live logistic"],["vote","Majority by margin"]].map(
+    ([method,label])=>[label,...v2.curves[method][n]]);
+}
+globalThis.BrowserAgent={catalog,resolve,ask,rank,curve,record,review:FourthStudy.review,repo,about,benchmark:()=>routing};
 })();

@@ -587,7 +587,24 @@ function showFigure(figure) {
   $("zoom").showModal();
 }
 
+function renderCapacity() {
+  const n=Number($("slots").value);
+  $("slot-number").textContent=n+" of 21";
+  $("slot-summary").textContent=fmt(140*n)+" slots across 140 held-out cores. Read each row as correct / wrong / uncheckable.";
+  const rows=publicLab.curve(n);
+  $("trade").replaceChildren(...rows.map(([method,...counts])=>{
+    const row=element("div");
+    const bar=element("div","bar");
+    counts.forEach(c=>{const segment=element("i");segment.style.width=(c*100/(140*n))+"%";bar.append(segment);});
+    row.append(element("span","",method),bar,element("code","",counts.map(fmt).join(" / ")));
+    return row;
+  }));
+  const change=(a,b)=>a===b?"the same number of":fmt(Math.abs(a-b))+(a>b?" more":" fewer");
+  const first=rows[0], second=rows[1];
+  $("cost-story").textContent="At this budget, increasing the cost of errors in V2 yields "+change(second[2],first[2])+" wrong calls and "+change(second[3],first[3])+" uncheckable calls. The forecasts stay fixed. Only the priority order changes.";
+}
 function renderStudy() {
+  if(publicLab){$("capacity").hidden=false;renderCapacity();}
   const total = catalog.patients.reduce((sum, p) => sum + p.cores.length, 0);
   $("cohort").textContent = [fmt(catalog.patients.length) + " patients", fmt(total) + " tissue cores",
     fmt(catalog.n_cells) + " cells", "Retrospective study"].join("  ·  ");
@@ -679,6 +696,7 @@ async function reviewAudit(action) {
 
 function wireEvents() {
   if(publicLab){
+    $("slots").addEventListener("input",renderCapacity);
     $("validation").hidden=false;
     $("tools-demo").hidden=false;
     $("selector-guide").textContent="Use the selection or type a patient, pair and core. Public study questions only. Never enter personal data.";
@@ -752,7 +770,9 @@ async function init() {
     custom.disabled = true;
     $("example").prepend(custom);
     $("example-menu").hidden = !catalog.examples.length;
-    if (catalog.examples.length) loadCase(catalog.examples[0]);
+    const example=publicLab ? new URLSearchParams(location.search).get("case"):"";
+    const demoIndex=example==="reversal"?4:example==="miss"?2:example==="mixed"?1:0;
+    if (catalog.examples.length) loadCase(catalog.examples[demoIndex]||catalog.examples[0]);
     else updateCores();
     $("model").checked = !publicLab && Boolean(catalog.edge);
     $("model-label").textContent = publicLab?"SmolLM2":catalog.edge ? "Local LLM" : "Rules only";
@@ -761,7 +781,14 @@ async function init() {
       : "The language model is unavailable. The agent uses local rules.";
     renderStudy();
     $("workspace").hidden = false;
-    await ask(questions.audit, true);
+    await ask(example==="reversal"?questions.grid:example==="rank"?questions.rank:questions.audit, true);
+    if (example==="transfer") {
+      showTab("study");
+      $("validation").scrollIntoView({block:"start"});
+    } else if (example==="budget") {
+      showTab("study");
+      $("capacity").scrollIntoView({block:"start"});
+    }
   } catch (error) {
     showError(error, init);
   } finally {

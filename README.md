@@ -6,6 +6,8 @@ Can a cell neighborhood pattern seen in three regions of a tumor be verified in 
 
 ## Try a two-minute audit
 
+Jump to [a sign reversal](https://vahidmonfared.github.io/fourth-core-live/?case=reversal), [a failed forecast](https://vahidmonfared.github.io/fourth-core-live/?case=miss), [the shortlist](https://vahidmonfared.github.io/fourth-core-live/?case=rank), [the budget experiment](https://vahidmonfared.github.io/fourth-core-live/?case=budget) or [external evidence](https://vahidmonfared.github.io/fourth-core-live/?case=transfer).
+
 1. Press **Audit**. Inspect the three maps and the decision. Click any map, then select a cell to see its ten nearest neighbors.
 2. Open **Second read** to compare the fitted models. The ensemble uses archived patient-excluded predictions.
 3. Choose **Reveal core** to check the hidden observation, or **Reject** to leave it hidden in this run. Export **Run JSON** for a record. The archive is public and review is a workflow control.
@@ -23,6 +25,12 @@ Can a cell neighborhood pattern seen in three regions of a tumor be verified in 
 ## What the numbers mean
 
 The [source study](evidence/protocol.md) uses 35 people, not 2,940 independent subjects. Four rotations per person and 21 unordered cell pairs give 2,940 tasks. The [external evaluation](evidence/external.md) uses 37 additional donors. The unchanged gate selected 1,461 of 2,489 scorable questions and got 1,358 right. Its 92.95% agreement is conditional on 58.70% coverage. Including 69 uncheckable reports gives 88.76% correct per issued slot. All five scorable B–macrophage reports were wrong. This is exploratory research. Model and policy comparisons use the same question and budget where indicated.
+
+### How much review capacity is enough?
+
+Open **Study & figures** and move the slider from 1 to 21 pairs per held-out core. The [counts](evidence/upgrade_curves.csv) include every issued choice. At eight slots per core, increasing the cost of an error displaced 153 choices across the study. Every displaced choice involved different cell types. That is a reason to look at what the system stops recommending.
+
+On TONIC the [exploratory transfer of the ensemble](evidence/transfer_upgrade.md) yielded 1,072 correct of 1,184 slots compared with 1,079 for a simple three-field update. Their paired difference was uncertain. These are new analyses on published data. No public leaderboard or clinical endpoint was evaluated.
 
 ## Local copy of this web demo
 

@@ -2,7 +2,7 @@
 
 **In 1,184 available slots, the CRC-trained ensemble made 1,072 correct calls.** It made 46 wrong calls and 66 could not be checked. A simple formula updating population rates from three visible regions made 1,079 correct calls. Their difference is small relative to uncertainty. This result supports keeping a low-cost option in any further evaluation.
 
-This was an **exploratory transfer test**. The [V1 TONIC results](external.md) were known before this transfer plan. All model choices came from the [CRC study](upgrade_plan.md). The software completed fitting and selection on 35 people with colorectal cancer before opening the breast cancer data. No weights, thresholds, training scale factors or hyperparameters were fit to TONIC.
+This was an **exploratory transfer test**. The [V1 TONIC results](external.md) were known before this [transfer plan](transfer_upgrade_plan.md). All model choices came from the [CRC study](upgrade_plan.md). The software completed fitting and selection on 35 people with colorectal cancer before opening the breast cancer data. No weights, thresholds, training scale factors or hyperparameters were fit to TONIC.
 
 ## What changed between studies
 

@@ -42,6 +42,24 @@
 .e-totals p:nth-child(2) strong {color:var(--rust)}
 .e-totals p:last-child strong {color:#65665c}
 .ribbon {height:.7rem; border-radius:1rem; background:linear-gradient(to right,var(--teal) 88.76%,var(--rust) 88.76% 95.49%, #9fa69d 95.49%);margin:.8rem 0}
+#capacity {margin:1.5rem 0;padding:clamp(1rem,3vw,2.3rem); border-radius:1rem; background:var(--midnight); color:var(--white)}
+#capacity h2 {margin:.7rem 0 1.1rem;color:var(--white)}
+#capacity p, #capacity label {font-size:.91rem; line-height:1.6; color:#d9e6e5}
+#capacity a,#capacity .eyebrow,#slot-number {color:#8de0c8}
+#slot-number {float:right;font:1rem var(--mono)}
+#capacity #slots {padding:0; margin:.8rem 0; width:100%; background:none; accent-color:#67d5bd; cursor:pointer}
+#outcome-key {display:flex;flex-wrap:wrap;gap:.7rem;font-size:.8rem;margin:1.05rem 0}
+#outcome-key span::before {content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:#67d5bd;margin-right:.4rem}
+#outcome-key span:nth-child(2)::before {background:#ff986b}
+#outcome-key span:last-child::before {background:#758b96}
+#trade>div {display:grid;grid-template-columns:12rem 1fr 11rem;gap:1rem;font-size:.9rem;align-items:center;margin:.75rem 0}
+#trade .bar {height:.94rem;display:flex;overflow:hidden; border-radius:.18rem}
+#trade .bar i {background:#67d5bd}
+#trade .bar i:nth-child(2) {background:#ff986b}
+#trade .bar i:last-child {background:#758b96}
+#trade code {font:.87rem var(--mono); text-align:right}
+#cost-story {padding-top:.8rem;border-top:1px solid #345255;margin-top:1rem}
+@media(max-width:800px) {#trade>div {grid-template-columns:1fr auto;gap:.45rem;font-size:.79rem} #trade .bar {grid-column:1/-1;grid-row:2} #trade code {font-size:.74rem}}
 footer a {color:var(--teal)}
 [hidden] { display: none !important }
 body, h1, h2, h3, p, dl, dd, figure, ol, fieldset { margin: 0 }
