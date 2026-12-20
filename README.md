@@ -1,5 +1,11 @@
 # Fourth Core
 
+## [Study 12 · Calibrating a biomedical reader](https://vahidmonfared.github.io/fourth-core-live/v12.html)
+
+On 472 previously examined BioASQ questions the calibrated rule made eight corrections with zero losses against the earlier .16 cutoff. Accuracy rose to 415/472 while retaining 98 of 116 “no” cases. On a separate 180-question historical replay the result was 168/180. Try the [compressed decision tree](https://vahidmonfared.github.io/fourth-core-live/student12.html#compression) and inspect the new evidence verifier. The full-coverage PubMedQA result remains 404/500. These tasks are separate from the spatial agent.
+
+[Results](evidence/v12_results.md) · [Methods and reproduction](evidence/v12_run.md) · [راهنمای مصاحبه](evidence/v12_fa.md)
+
 ## [Study 11 · Compare readers on the same 500 questions](https://vahidmonfared.github.io/fourth-core-live/v11.html)
 
 Compare ten archived runs, inspect last-layer interventions and experiment with the cost of a missed “no”. The V11 correction scored 401/500 on PubMedQA. The earlier rule retained 404/500. In a separate test on public BioASQ training material, standalone Fiorillo scored 440/500 and then 409/472 on a screened same-source follow-up. The confidence gate flagged 48 of 63 errors in that follow-up. No human adjudication or clinical use is implied.

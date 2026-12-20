@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Move three illustrative probabilities across a decision map, trace an exported student tree and compare local rules in the browser.">
+<title>Fourth Core · Inside the student tree</title>
+<link rel="stylesheet" href="./student12.css?v=50a23d3ebe">
+<script defer src="./student12.js?v=f06ad2d1ad"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Fourth Core</a>
+<nav><a href="./index.html#question">Spatial agent</a><a href="./v12.html">Decision lab</a><a href="#compression">Compression</a><a href="#method">Training</a><a href="#timing">CPU timing</a></nav>
+</header>
+<main>
+<div class="intro">
+<div class="kicker">Study 12 &nbsp; / &nbsp; Knowledge distillation</div>
+<h1>Inside the student tree</h1>
+<p>What makes a reader switch from <em>yes</em> to <em>no</em> or <em>maybe</em>? Move the dot or change a score to follow the decision through three simple tests.</p>
+</div>
+<div id="loading" role="status">Loading the local tree…</div>
+<noscript>This demonstration requires JavaScript.</noscript>
+<div id="app" hidden>
+<section class="card" aria-label="Decision explorer">
+<div class="bar">
+<div><div class="kicker">Illustrative inputs</div><div class="buttons" id="examples">
+<button type="button" id="split">Split decision</button>
+<button type="button" id="shift">Shift 1 point</button>
+<button type="button" id="uncertain">Uncertain</button>
+<button type="button" id="boundary">On the cutoff</button>
+</div></div>
+<div><div class="kicker">Training target</div><div class="toggle">
+<button id="soft" type="button" aria-pressed="true">Soft scores</button><button id="hard" type="button" aria-pressed="false">Hard labels</button>
+</div></div>
+</div>
+<div class="workspace">
+<div class="input">
+<div class="top"><span class="kicker">01 &nbsp; / &nbsp; Decision map</span><span>Drag or tap</span></div>
+<svg id="simplex" viewBox="0 0 500 302" role="img" aria-label="Three probability axes with regions colored by the active student decision. The sliders below control the same point.">
+<g id="surface"></g><g id="marker"></g>
+</svg>
+<div class="legend"><span><i class="yes"></i>Yes</span><span><i class="no"></i>No</span><span><i class="maybe"></i>Maybe</span><span>Color = student choice</span></div>
+<div id="sliders">
+<label for="y">Yes <b>Y</b></label><input type="range" id="y" min="0" max="1000" step="1"><output for="y" id="y-value"></output>
+<label for="n">No <b>N</b></label><input type="range" id="n" min="0" max="1000" step="1"><output for="n" id="n-value"></output>
+<label for="m">Maybe <b>M</b></label><input type="range" id="m" min="0" max="1000" step="1"><output for="m" id="m-value"></output>
+</div>
+<p class="small">Changing one slider redistributes the other two scores to keep the total at 100%. Values shown are rounded.</p>
+<details id="exact">
+<summary>Enter exact probabilities</summary>
+<form id="manual">
+<div class="fields">
+<label for="ey">Yes<input id="ey" type="number" step="any" min="0" max="1" required></label>
+<label for="en">No<input id="en" type="number" step="any" min="0" max="1" required></label>
+<label for="em">Maybe<input id="em" type="number" step="any" min="0" max="1" required></label>
+</div>
+<div class="apply"><button type="submit">Apply</button><span id="validation" role="status">Enter three numbers from 0 to 1 that sum to 1.</span></div>
+</form>
+</details>
+</div>
+<div class="trace">
+<div class="top"><span class="kicker">02 &nbsp; / &nbsp; Decision path</span><span id="mode"></span></div>
+<div class="answer"><h2 id="answer" aria-live="polite" aria-atomic="true"></h2><p id="leaf"></p></div>
+<svg id="diagram" viewBox="0 0 510 130" aria-label="The highlighted path leads from the root to the selected leaf. Exact comparisons follow below." role="img"></svg>
+<ol id="steps" aria-label="Reached branch decisions"></ol>
+<p class="small" id="explanation"></p>
+</div>
+</div>
+<div class="compare">
+<div class="top"><span class="kicker">03 &nbsp; / &nbsp; Same scores, five rules</span><span id="agreement"></span></div>
+<div id="decisions"></div>
+<p class="small">A direct choice takes the largest score. A weighted rule multiplies the scores before choosing. Equal scores favor yes, then no, then maybe.</p>
+</div>
+</section>
+<p class="note">These are illustrative numbers. The browser applies the <a href="./evidence/v12_student_tree.json">exported tree</a> locally. Your entries stay in this page. No language model runs here. Use this demo for research, without patient information.</p>
+<section class="chapter" id="compression" aria-labelledby="compression-title">
+<div class="kicker">04 &nbsp; / &nbsp; Decision compression</div>
+<h2 id="compression-title">Can fewer bits keep the same answer?</h2>
+<p>The soft tree needs just the no and maybe scores. Divide each scale into equal intervals, then move one boundary on each scale to the tree’s cutoff. Try both versions on the scores above.</p>
+<div class="card codec">
+<div class="bar">
+<div class="toggle" role="group" aria-label="Interval spacing">
+<button type="button" id="uniform" aria-pressed="true">Uniform</button>
+<button type="button" id="aligned" aria-pressed="false">Aligned to cuts</button>
+</div>
+<label for="bits">Bits per score <select id="bits"><option selected>2</option><option>4</option><option>6</option><option>8</option><option>12</option><option>16</option></select></label>
+<label class="check"><input type="checkbox" id="refine" checked> Exact fallback</label>
+</div>
+<div class="codec-grid">
+<div class="cells">
+<div class="top"><span class="kicker">Current scores · Soft tree</span><a href="#sliders">Edit scores ↑</a></div>
+<div id="intervals"></div>
+<div class="keys small"><span>● Input</span><span>◇ Midpoint</span><span>┆ Cut if visible</span></div>
+<div class="buttons"><button type="button" id="flip">See a rounding error</button><button type="button" id="residual">Try a fallback</button></div>
+</div>
+<div class="delivery" aria-live="polite" aria-atomic="true">
+<div class="top"><span class="kicker" id="verdict"></span><span id="packet"></span></div>
+<div id="flow"></div>
+<p id="reason"></p>
+</div>
+</div>
+<div class="compare">
+<div class="top"><span class="kicker">500 test questions · <span id="depth-note"></span></span><a href="./evidence/v12_precision.json">Replay data ↗</a></div>
+<table aria-label="Measured compression across the frozen test set with fallback available">
+<thead><tr><th scope="col">Intervals</th><th scope="col">Changed by rounding</th><th scope="col">Need fallback</th><th scope="col">Packed bytes</th></tr></thead>
+<tbody id="replay"></tbody>
+</table>
+<p class="small">With fallback, both grids preserved all 500 student decisions. The student agreed with its teacher on 442. Factual accuracy requires an independent answer key.</p>
+</div>
+</div>
+<p class="note">Packed bytes include fallback bits and padding. Sending only labels would take 125 bytes, but would lose both score intervals. This compresses the reader’s outputs. Its weights and inference cost stay unchanged.</p>
+</section>
+<section class="chapter" id="method">
+<div class="kicker">05 &nbsp; / &nbsp; Training and interpretation</div>
+<h2>What did the tree learn?</h2>
+<div class="duo">
+<article><h3>Three readings teach one tree</h3>
+<p>The teacher combined Fiorillo’s scores with and without an abstract and BioGPT’s scores with the abstract. It gave “maybe” three times the usual weight. Both trees trained on the same 500 development questions without seeing the human answer key.</p>
+<p>The <strong>soft tree</strong> learned from all three teacher probabilities. The <strong>hard tree</strong> learned from its winning label. Each tree now needs only Fiorillo’s full-context scores.</p></article>
+<article><h3>Two ways to check the result</h3>
+<p><strong>Fidelity</strong> measures how often the student agrees with its teacher. <strong>Accuracy</strong> measures agreement with the reference answers. A student can copy a teacher’s mistake.</p>
+<p>The highlighted path explains how the student used three scores. To understand where those scores came from, a reviewer would still need to inspect the reader’s evidence.</p>
+<a href="./v11.html">Explore the reader comparison →</a></article>
+</div>
+</section>
+<section class="chapter" id="timing">
+<div class="kicker">06 &nbsp; / &nbsp; Development benchmark</div>
+<h2>How long does the decision take?</h2>
+<p>We replayed cached development scores on one laptop and timed only the Python calculations. Move between batch sizes to compare the work per row.</p>
+<div class="benchmark">
+<div class="top"><div><div class="kicker">Median time per row</div><p class="small">Microseconds (µs) · shorter is faster</p></div>
+<label for="batch">Replayed rows <select id="batch"><option value="1">1</option><option value="500" selected>500</option><option value="5000">5,000</option><option value="50000">50,000</option></select></label></div>
+<div id="times" aria-live="polite"></div>
+<p id="timing-note"></p>
+</div>
+<p class="note">One warm-up and nine timed runs per method and batch size, Python 3.10.2. Larger batches cycle through 500 development inputs. The teacher formula includes normalization. The controls compare scores directly. Loading, neural inference, GPU energy and cloud costs are outside this measurement.</p>
+</section>
+</div>
+</main>
+<footer><span>Fourth Core &nbsp; / &nbsp; Research demonstration</span><a href="./index.html#question">Ask the spatial agent →</a></footer>
+</body>
+</html>

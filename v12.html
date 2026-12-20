@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fourth Core, study 12. Inspect the effect of calibration on BioASQ answers, see how a small verifier handles missing evidence and try a compressed decision tree.">
+<title>Fourth Core · When a reader says no</title>
+<link rel="stylesheet" href="./v12.css?v=3dd2154eeb">
+<script defer src="./v12.js?v=08c15c0fe7"></script>
+</head><body>
+<header><a class="brand" href="./index.html"><b aria-hidden="true">⁙</b> Fourth Core</a>
+<nav aria-label="Study"><a href="./index.html#question">Spatial agent</a><a href="#replay">BioASQ</a><a href="#verifier">Evidence check</a><a href="./student12.html">Decision tree ↗</a></nav></header>
+<main>
+<div class="lead"><div class="eyebrow">Research notes &nbsp; / &nbsp; Study 12 &nbsp; / &nbsp; Local inference</div>
+<h1>When a reader says <em>no</em></h1>
+<p class="intro">On 472 literature questions, a reader got 87% right but missed half the negative answers. Can a small change at the decision step recover them?</p></div>
+<div id="message" role="status">Loading aggregate measurements…</div>
+<div id="ready" hidden>
+<section id="replay" class="frame">
+<div class="bar"><div><div class="eyebrow">01 &nbsp; / &nbsp; Replay the evidence</div><h2>How many answers change?</h2></div>
+<label>BioASQ panel <select id="dataset"><option value="main">472 · Replication</option><option value="echo">180 · Earlier sample</option><option value="clean">174 · Stricter screen</option></select></label></div>
+<div class="switches" id="modes" aria-label="Decision policy" role="group">
+<button data-mode="raw50" aria-pressed="false">Original · .50</button>
+<button data-mode="raw16" aria-pressed="false">Earlier · .16</button>
+<button data-mode="selected" aria-pressed="true">Calibrated · .30</button>
+<button data-mode="calibrated50" aria-pressed="false">Calibrated · .50</button>
+</div>
+<div class="panel"><div class="plot"><strong>Correct answers by reference class</strong><div id="bars"></div><small>Each strip spans the entire class. A light segment marks errors.</small></div>
+<div class="detail" aria-live="polite"><div class="eyebrow" id="label"></div><div class="big" id="acc"></div><p id="correct"></p><div id="stats"></div></div></div>
+<p class="finding" id="reading"></p>
+<details><summary>Why compare two baselines?</summary><p>On 472 cases, the primary .30 rule corrected eight .16 mistakes and lost none (paired exact p = .0078, Holm p = .0156). Against the original .50 rule, 40 fixes came with 34 new errors (p = .561). Switching to the secondary .50 calibrated rule found more correct answers overall but missed nine additional negative answers.</p><p>We fitted the four score terms on 500 different BioASQ questions with 1,200 cross-validation fits. The three displayed panels are exploratory replays of public training material. The 174 are a subset of the 180. The reader weights stayed fixed. No result here measures spatial agent accuracy.</p></details>
+</section>
+<section id="experiment" class="pair">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Try the fitted rule</div><h2>Same odds, different uncertainty</h2>
+<p>Keep the ratio of “no” to “yes” fixed. Move the “maybe” score. The old binary decision discards that third score. The new rule uses it as a clue.</p>
+<label class="slide">No share among definite scores <output id="ratioVal"></output><input id="ratio" type="range" min="1" max="99" value="24"></label>
+<label class="slide">Maybe score <output id="uncVal"></output><input id="unc" type="range" min="1" max="85" value="12"></label>
+<button id="flip">Change only “maybe”</button>
+<p class="small"><a href="./evidence/v12_shap.md">Exact SHAP on 472 cases</a> gave the “maybe” score a mean absolute contribution of 6.10 percentage points. At the .30 cutoff, 460 decisions survived shifts of one point in either direction.</p>
+<p class="small">Illustrative inputs only. The browser runs the exported logistic rule locally. No article text is sent or analyzed here.</p></div>
+<div class="calculation"><div class="eyebrow">Model output &nbsp; / &nbsp; Illustrative</div><div id="inputs"></div>
+<div class="row"><span>Earlier rule <small>≥ .16</small></span><b id="before"></b></div>
+<div class="row"><span>Calibrated <small>≥ .30</small></span><b id="after"></b></div>
+<div id="calc" aria-live="polite"></div>
+<details><summary>Trace the four terms</summary><div id="terms"></div><p>Each term adds to the log odds of “no”. The sigmoid maps the total to a probability. Correlated terms are contributions to this calculation, not causal effects.</p></details></div>
+</section>
+<section class="pair minor"><div><div class="eyebrow">03 &nbsp; / &nbsp; Human review</div><h2>One queue, 139 slots</h2>
+<p>Keep all original .50 answers fixed. Rank them by estimated error risk instead of their raw confidence. Reviewers would see 51 of 63 errors, up from 48. The paired change is uncertain (p = .453).</p></div>
+<div class="review"><b>333 of 472 kept · 70.6% coverage</b><div class="row"><span>Original ordering</span><b>318 / 333</b></div><div class="row"><span>Risk ordering</span><b>321 / 333</b></div><p>96.4% correct among kept cases. The other 139 still need a reviewer. No human decisions are counted.</p></div></section>
+<section id="verifier" class="frame">
+<div class="eyebrow">04 &nbsp; / &nbsp; Evidence verification</div><h2>What if the abstract cannot answer?</h2>
+<p>A separate, quantized reader checks the whole abstract, the two best-matching sentences and one sentence alone. Two small regressions ask whether evidence is missing and which way the available evidence points.</p>
+<div id="claims"></div><div class="small" id="checknote"></div>
+<div class="review"><b>Measured on the same 74 pairs · local CPU</b>
+<div class="row"><span>Three views every time</span><b>222 calls · 87.4 s</b></div>
+<div class="row"><span>Stop early at .80</span><b>146 calls · 51.7 s</b></div>
+<p>40.8% less processing time, with all 74 decisions unchanged. Both paths got 38 right. Each ran first on 37 pairs after warm-up. <a href="./evidence/v12_livegate.json">Timing receipt</a></p></div>
+<p class="small">A separate <a href="./evidence/v12_domain.md">domain adaptation test</a> raised HealthVer accuracy to 88/180 and 40/74, but missed more insufficient cases. Neither gain was statistically conclusive.</p>
+<details><summary>How the three scores combine</summary><p>Let u represent missing evidence and v represent support conditional on sufficient evidence. The three scores are (1 − u)v for support, (1 − u)(1 − v) for contradiction and u for insufficient evidence. Only the two regressions were trained locally, on 492 SciFact training pairs grouped by article.</p><p>The additional 74 HealthVer pairs share 34 claims across 22 connected groups. Their estimates have considerable uncertainty. The earlier two panels were studied before. Each task supplies the abstract, so none assesses retrieval.</p></details>
+</section>
+<section class="pair minor">
+<div><div class="eyebrow">05 &nbsp; / &nbsp; Decision compression</div><h2>Four bits, 500 decisions</h2>
+<p>Equal bins changed 39 student decisions. Placing two bin edges at learned thresholds preserved all 500 in this test. The student still disagreed with its teacher 58 times.</p><a class="go" href="./student12.html#compression">Change the encoding ↗</a></div>
+<div><div class="eyebrow">06 &nbsp; / &nbsp; PubMedQA</div><h2>Keep the earlier rule</h2>
+<p>The previous score stands at 404/500. With 220 extra GPU reads and 280 fallback decisions, fusion scored 399. A simulated gate used 67 extra reads with the same labels. This budget experiment leaves the full rotation test incomplete.</p><a class="go" href="./v11.html">Compare archived runs ↗</a></div>
+</section>
+<footer><div class="eyebrow">Methods &amp; downloads</div>
+<nav><a href="./evidence/v12_calibration.pdf">Calibration figure</a><a href="./evidence/v12_verifier.pdf">Verifier figure</a><a href="./evidence/v12_results.md">Results</a><a href="./evidence/v12_balance.json">BioASQ data</a><a href="./evidence/v12_nli.json">Verifier data</a><a href="./evidence/v12_landscape.md">External references</a><a href="./evidence/v12_fa.md" lang="fa">راهنمای مصاحبه</a></nav>
+<p>Research demonstration for public literature. These studies do not validate a clinical decision or establish a world ranking.</p></footer>
+</div>
+</main></body></html>

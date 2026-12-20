@@ -1,0 +1,47 @@
+{
+  "candidate_claims": 50,
+  "candidate_pairs": 186,
+  "claims": 34,
+  "cluster_sha256": "3fda920237d57bb21c17c4243421c791ac6398b38210d2566ab8ef9b813d2089",
+  "cluster_sizes": {
+    "1": 7,
+    "10": 1,
+    "12": 1,
+    "2": 3,
+    "3": 5,
+    "4": 3,
+    "6": 2
+  },
+  "clusters": 22,
+  "documents": 51,
+  "evidence_words": [
+    59,
+    420
+  ],
+  "excluded_first_reason": {
+    "prior_document": 104,
+    "window12": 8
+  },
+  "helpers": {
+    "v9_external.py": "52ed308412a0770e710a66285fecb8a31fd51dd47daa54fb601c57419e31c11e",
+    "v9_more.py": "77e9e52b174df8caac9c1594ffe7a89e249cbf0fcd5a1db06b0e997d84c73134",
+    "v9_suff_fit.py": "389a32335300a3cce774ae5a22789099b222f345fb4523cc41066694daf54150"
+  },
+  "index_sha256": "58b5d6c1b8d8e666f1d0514d6dc97f333fbc491449e216a0c8e2ecef0323e939",
+  "n": 74,
+  "plan": "d28fea1bda727a397feb92750216a3fa0c7dc00b89067e50313670cc66548338",
+  "prior": {
+    "healthver": "f6ea5743576c617796564742f3663362046f672e9bb8a44cea907e222e9a641c",
+    "healthver_index": "853ffdb20ae6cf9d5c830fa1cfa86145c5a5c216d5d40ebfdd8269e9d7b595e6",
+    "scifact": "eff23ca93a9e73113f7fbdd29f44a1f8103850ea7b8d49625a1233ce84ff655a",
+    "scifact_index": "b574ac6f54122a01c10a3ef57d074523af645859b9809dc7877f7c775ff4ec5d",
+    "train_text_with_doc": "6c0b1a69ffb822730ab7602e070a92bc0f5a1d646e54223393f7e45db74c2752",
+    "training_pairs": 492
+  },
+  "prior_documents": 103,
+  "scifact_sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "script": "9e03a916d335717447fb092fe49aa4538b2daf245ed8f1139c3ee5953127fbde",
+  "sha256": "fa145fe55aa215fa97791d0d8cc96aff13c5c8b016204ece5b8eda70569c5ccb",
+  "source": "HealthVer / MultiVerS, claims_test",
+  "source_sha256": "0ce25066f18572af3307438a08d0d318a734d97d1d8c27ca43b51e81ae3d683c"
+}
