@@ -1,0 +1,551 @@
+{
+  "archive": "https://zenodo.org/records/14112853",
+  "member": "TONIC_Cohort/analysis_files/combined_cell_table_normalized_cell_labels_updated.csv",
+  "member_crc32": 2953850866,
+  "member_sha256": "41be4d0cb962333f9ed470cdef1a7a76d8a3abab6aebd6356fa37b3a4b6691f3",
+  "n_all_cells": 1984723,
+  "n_all_fovs": 678,
+  "primary_fovs": 227,
+  "primary_patients": 64,
+  "primary_cells": 654647,
+  "primary_labels": {
+    "Cancer_1": 223759,
+    "CAF": 75751,
+    "Cancer_3": 56413,
+    "Fibroblast": 35733,
+    "CD8T": 35125,
+    "CD4T": 31967,
+    "Cancer_2": 26970,
+    "B": 25695,
+    "CD163_Mac": 24305,
+    "Endothelium": 20292,
+    "Monocyte": 19802,
+    "APC": 19129,
+    "Immune_Other": 14175,
+    "CD68_Mac": 10145,
+    "Smooth_Muscle": 9656,
+    "Other": 7707,
+    "Treg": 5921,
+    "T_Other": 4120,
+    "Mac_Other": 3135,
+    "Neutrophil": 2224,
+    "NK": 1708,
+    "Mast": 915
+  },
+  "fovs_per_patient": {
+    "1": 8,
+    "2": 9,
+    "3": 10,
+    "4": 24,
+    "5": 3,
+    "6": 10
+  },
+  "plan_sha256_lf": "479c3ee376d0651816fcbc826b7f02c4b4a769d781db03f0ac3187f607da2a76",
+  "n_patients": 37,
+  "n_fields_available": 171,
+  "n_fields": 148,
+  "cells_used": 465693,
+  "tasks": 3108,
+  "bootstrap": {
+    "seed": 184287,
+    "resamples": 5000,
+    "unit": "patient"
+  },
+  "results": {
+    "vote": {
+      "requested": 3108,
+      "checked": 2489,
+      "correct": 2070,
+      "eligible": 2489,
+      "accuracy": 0.8316593009240659,
+      "coverage": 1.0,
+      "yield_all": 0.666023166023166,
+      "accuracy_ci": [
+        0.8059198353537766,
+        0.8572613292512948
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.6164736164736164,
+        0.7120334620334621
+      ]
+    },
+    "gate": {
+      "requested": 1530,
+      "checked": 1461,
+      "correct": 1358,
+      "eligible": 2489,
+      "accuracy": 0.9295003422313484,
+      "coverage": 0.5869827239855364,
+      "yield_all": 0.8875816993464052,
+      "accuracy_ci": [
+        0.9148311306901615,
+        0.942951319737357
+      ],
+      "coverage_ci": [
+        0.5436447683638695,
+        0.6283195041571172
+      ],
+      "yield_all_ci": [
+        0.8687011829975169,
+        0.9045862396044916
+      ]
+    },
+    "gate_minus_vote": {
+      "metric": "accuracy",
+      "delta": 0.09784104130728244,
+      "ci": [
+        0.07594224003660785,
+        0.12096523636986584
+      ]
+    },
+    "vote_unlike": {
+      "requested": 2220,
+      "checked": 1834,
+      "correct": 1435,
+      "eligible": 1834,
+      "accuracy": 0.7824427480916031,
+      "coverage": 1.0,
+      "yield_all": 0.6463963963963963,
+      "accuracy_ci": [
+        0.7498646306504118,
+        0.8156480341040828
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.5990990990990991,
+        0.6914414414414415
+      ]
+    },
+    "gate_unlike": {
+      "requested": 1013,
+      "checked": 970,
+      "correct": 870,
+      "eligible": 1834,
+      "accuracy": 0.8969072164948454,
+      "coverage": 0.5288985823336968,
+      "yield_all": 0.8588351431391905,
+      "accuracy_ci": [
+        0.8734027081993689,
+        0.9180000471253534
+      ],
+      "coverage_ci": [
+        0.48331230593181657,
+        0.5734104251988157
+      ],
+      "yield_all_ci": [
+        0.8324766082778196,
+        0.8821892693110245
+      ]
+    },
+    "gate_unlike_minus_vote_unlike": {
+      "metric": "accuracy",
+      "delta": 0.11446446840324231,
+      "ci": [
+        0.08632366710550446,
+        0.14375306554682432
+      ]
+    },
+    "vote_no_stroma": {
+      "requested": 2220,
+      "checked": 1646,
+      "correct": 1407,
+      "eligible": 1646,
+      "accuracy": 0.8547995139732685,
+      "coverage": 1.0,
+      "yield_all": 0.6337837837837837,
+      "accuracy_ci": [
+        0.8282367132285977,
+        0.8800030120481928
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.5738738738738739,
+        0.6905518018018016
+      ]
+    },
+    "gate_no_stroma": {
+      "requested": 1027,
+      "checked": 966,
+      "correct": 912,
+      "eligible": 1646,
+      "accuracy": 0.9440993788819876,
+      "coverage": 0.5868772782503038,
+      "yield_all": 0.8880233690360273,
+      "accuracy_ci": [
+        0.9282600894528812,
+        0.9587426326129665
+      ],
+      "coverage_ci": [
+        0.5369984001893946,
+        0.6357070674793696
+      ],
+      "yield_all_ci": [
+        0.8623466770740411,
+        0.9097683538531691
+      ]
+    },
+    "gate_no_stroma_minus_vote_no_stroma": {
+      "metric": "accuracy",
+      "delta": 0.0892998649087191,
+      "ci": [
+        0.0632981288039315,
+        0.11773625925857624
+      ]
+    },
+    "prior": {
+      "requested": 3108,
+      "checked": 2489,
+      "correct": 2142,
+      "eligible": 2489,
+      "accuracy": 0.8605865809562073,
+      "coverage": 1.0,
+      "yield_all": 0.6891891891891891,
+      "accuracy_ci": [
+        0.8404717658646187,
+        0.881239273808775
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.6447876447876448,
+        0.7307030244530244
+      ],
+      "auc": 0.9232823890908359,
+      "balanced": 0.8410904477871722
+    },
+    "counts": {
+      "requested": 3108,
+      "checked": 2489,
+      "correct": 2121,
+      "eligible": 2489,
+      "accuracy": 0.8521494576134994,
+      "coverage": 1.0,
+      "yield_all": 0.6824324324324325,
+      "accuracy_ci": [
+        0.8312779892521271,
+        0.8733362545408523
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.6367438867438867,
+        0.7252252252252253
+      ],
+      "auc": 0.924461939094518,
+      "balanced": 0.8371307211857089
+    },
+    "fusion": {
+      "requested": 3108,
+      "checked": 2489,
+      "correct": 2141,
+      "eligible": 2489,
+      "accuracy": 0.8601848131779831,
+      "coverage": 1.0,
+      "yield_all": 0.6888674388674388,
+      "accuracy_ci": [
+        0.8389287898540227,
+        0.8815054405087588
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.6428571428571429,
+        0.7319819819819819
+      ],
+      "auc": 0.9278004271015337,
+      "balanced": 0.8446769626252686
+    },
+    "fusion_minus_prior": {
+      "metric": "accuracy",
+      "delta": -0.0004017677782242046,
+      "ci": [
+        -0.011750265360025765,
+        0.011409500235674164
+      ]
+    },
+    "fusion_minus_counts": {
+      "metric": "accuracy",
+      "delta": 0.00803535556448376,
+      "ci": [
+        -0.0028036458386171276,
+        0.019101628469756292
+      ]
+    },
+    "joint_8": {
+      "requested": 1184,
+      "checked": 1111,
+      "correct": 1064,
+      "eligible": 2489,
+      "accuracy": 0.9576957695769577,
+      "coverage": 0.4463640016070711,
+      "yield_all": 0.8986486486486487,
+      "accuracy_ci": [
+        0.9437386569872959,
+        0.9703244075898311
+      ],
+      "coverage_ci": [
+        0.42911602074802363,
+        0.4662495738198191
+      ],
+      "yield_all_ci": [
+        0.8673986486486487,
+        0.9265202702702703
+      ]
+    },
+    "base_8": {
+      "requested": 1184,
+      "checked": 1090,
+      "correct": 1044,
+      "eligible": 2489,
+      "accuracy": 0.9577981651376147,
+      "coverage": 0.4379268782643632,
+      "yield_all": 0.8817567567567568,
+      "accuracy_ci": [
+        0.9420702754036088,
+        0.9716376944190301
+      ],
+      "coverage_ci": [
+        0.4254482723360203,
+        0.45151930485665925
+      ],
+      "yield_all_ci": [
+        0.8412162162162162,
+        0.9163851351351351
+      ]
+    },
+    "fusion_8": {
+      "requested": 1184,
+      "checked": 890,
+      "correct": 861,
+      "eligible": 2489,
+      "accuracy": 0.9674157303370786,
+      "coverage": 0.3575733226195259,
+      "yield_all": 0.7271959459459459,
+      "accuracy_ci": [
+        0.9487484761933206,
+        0.981941309255079
+      ],
+      "coverage_ci": [
+        0.3499189724225216,
+        0.36437800107413093
+      ],
+      "yield_all_ci": [
+        0.6706081081081081,
+        0.7795608108108109
+      ]
+    },
+    "vote_8": {
+      "requested": 1184,
+      "checked": 924,
+      "correct": 874,
+      "eligible": 2489,
+      "accuracy": 0.9458874458874459,
+      "coverage": 0.37123342707914825,
+      "yield_all": 0.7381756756756757,
+      "accuracy_ci": [
+        0.9211073392436315,
+        0.9656257891414141
+      ],
+      "coverage_ci": [
+        0.35699257258884903,
+        0.3856419250671996
+      ],
+      "yield_all_ci": [
+        0.6874788851351351,
+        0.7880067567567568
+      ]
+    },
+    "joint_8_minus_base_8": {
+      "metric": "yield_all",
+      "delta": 0.016891891891891886,
+      "ci": [
+        -0.0008445945945946276,
+        0.0346283783783784
+      ]
+    },
+    "joint_8_minus_fusion_8": {
+      "metric": "yield_all",
+      "delta": 0.17145270270270274,
+      "ci": [
+        0.13682432432432434,
+        0.2086148648648649
+      ]
+    },
+    "joint_8_minus_vote_8": {
+      "metric": "yield_all",
+      "delta": 0.16047297297297303,
+      "ci": [
+        0.12160050675675675,
+        0.20185810810810811
+      ]
+    }
+  },
+  "reverse_field_order": {
+    "vote": {
+      "requested": 3108,
+      "checked": 2500,
+      "correct": 2052,
+      "eligible": 2500,
+      "accuracy": 0.8208,
+      "coverage": 1.0,
+      "yield_all": 0.6602316602316602,
+      "accuracy_ci": [
+        0.7932726517597178,
+        0.8478867798049581
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.6132561132561133,
+        0.7046332046332047
+      ]
+    },
+    "gate": {
+      "requested": 1506,
+      "checked": 1440,
+      "correct": 1336,
+      "eligible": 2500,
+      "accuracy": 0.9277777777777778,
+      "coverage": 0.576,
+      "yield_all": 0.8871181938911022,
+      "accuracy_ci": [
+        0.9090877978968328,
+        0.9444072337575352
+      ],
+      "coverage_ci": [
+        0.5341715810278803,
+        0.6177731634992029
+      ],
+      "yield_all_ci": [
+        0.8651677333032418,
+        0.90730523539566
+      ]
+    },
+    "gate_minus_vote": {
+      "metric": "accuracy",
+      "delta": 0.10697777777777784,
+      "ci": [
+        0.08351355651557303,
+        0.13138510008692736
+      ]
+    },
+    "vote_unlike": {
+      "requested": 2220,
+      "checked": 1842,
+      "correct": 1415,
+      "eligible": 1842,
+      "accuracy": 0.7681867535287731,
+      "coverage": 1.0,
+      "yield_all": 0.6373873873873874,
+      "accuracy_ci": [
+        0.7325887468043912,
+        0.8038115286863723
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.5905405405405405,
+        0.681981981981982
+      ]
+    },
+    "gate_unlike": {
+      "requested": 992,
+      "checked": 953,
+      "correct": 852,
+      "eligible": 1842,
+      "accuracy": 0.8940188877229801,
+      "coverage": 0.5173724212812161,
+      "yield_all": 0.8588709677419355,
+      "accuracy_ci": [
+        0.8637873754152824,
+        0.9204035752555169
+      ],
+      "coverage_ci": [
+        0.4660075912991577,
+        0.5693955109276735
+      ],
+      "yield_all_ci": [
+        0.8247639034627492,
+        0.8897803923856028
+      ]
+    },
+    "gate_unlike_minus_vote_unlike": {
+      "metric": "accuracy",
+      "delta": 0.12583213419420702,
+      "ci": [
+        0.09386395936189279,
+        0.1572447707074653
+      ]
+    },
+    "vote_no_stroma": {
+      "requested": 2220,
+      "checked": 1660,
+      "correct": 1395,
+      "eligible": 1660,
+      "accuracy": 0.8403614457831325,
+      "coverage": 1.0,
+      "yield_all": 0.6283783783783784,
+      "accuracy_ci": [
+        0.8103555738919689,
+        0.8690910721078086
+      ],
+      "coverage_ci": [
+        1.0,
+        1.0
+      ],
+      "yield_all_ci": [
+        0.572972972972973,
+        0.681981981981982
+      ]
+    },
+    "gate_no_stroma": {
+      "requested": 1006,
+      "checked": 947,
+      "correct": 892,
+      "eligible": 1660,
+      "accuracy": 0.941921858500528,
+      "coverage": 0.5704819277108434,
+      "yield_all": 0.8866799204771372,
+      "accuracy_ci": [
+        0.9203132310193813,
+        0.9612068965517241
+      ],
+      "coverage_ci": [
+        0.5180028900625527,
+        0.6237005293810091
+      ],
+      "yield_all_ci": [
+        0.8562751488813778,
+        0.9131206493097889
+      ]
+    },
+    "gate_no_stroma_minus_vote_no_stroma": {
+      "metric": "accuracy",
+      "delta": 0.10156041271739547,
+      "ci": [
+        0.07584919241130919,
+        0.1291437707161123
+      ]
+    }
+  }
+}

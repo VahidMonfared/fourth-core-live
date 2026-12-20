@@ -1,0 +1,116 @@
+/* Static deployment adapter. The only network requests read public assets. */
+(()=>{
+"use strict";
+const base = new URL(".", document.currentScript?.src || document.baseURI);
+const repo="https://github.com/VahidMonfared/fourth-core-live";
+const evidence = new Map();
+let model, study, v2, tonic, routing;
+const about={
+  grid:"Check local background", features:"Explain fusion weights", support:"Count observed and expected links",
+  explain:"Read the decision rule", budget:"Compare fixed review capacity", phenotype:"Check sensitivity to sampling",
+  neuron:"Ablate neural units", runtime:"Inspect the GPU benchmark", compare:"Compare model performance",
+  external:"Verify transfer to breast cancer", stack:"Compare the two ranking policies"
+};
+async function get(file) {
+  const r=await fetch(new URL(file,base));
+  if(!r.ok) throw Error("Missing study asset. Please reload.");
+  return r.json();
+}
+async function catalog(){
+  [study,model,v2,tonic,routing]=await Promise.all([FourthStudy.catalog(),get("intent-model.json"),get("replay.json"),get("evidence/external.json"),get("evidence/routing.json")]);
+  study.edge=true;
+  study.figures.unshift(
+    {title:"Does the rule travel?",url:"evidence/external.png",detail:"Independent TONIC transfer · 37 donors with primary breast tumor imaging. Agreement is conditional on which forecasts can be verified. The 69 uncheckable reports still count against yield."},
+    {title:"What changes when a wrong call costs more?",url:"evidence/upgrade.png",detail:"A nested ensemble on the original 35 patients. At eight slots, prioritizing fewer errors reduced mistakes from 110 to 89 and increased uncheckable requests from 100 to 122. Simple pair models remain competitive."}
+  );
+  study.sources.push({title:"Greenwald, Nederlof et al. · TONIC, archived data v1",url:tonic.archive},
+    {title:"Study methods, reproducibility and code",url:repo},
+    {title:"SmolLM2 · open model card",url:"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct"});
+  return study;
+}
+function resolve(question,current) {
+  const q=question.normalize("NFKC").replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
+  if (FourthRouter.plan(q,model).topic==="refuse") return current;
+  const id=Array.from(q.matchAll(/\b(?:P|patient\s*#?\s*)0*(\d{1,3})\b/ig),m=>"P"+m[1].padStart(2,"0"));
+  const region=Array.from(q.matchAll(/\b(\d+_[A-Za-z])\b/g),m=>m[1].toUpperCase());
+  if(new Set(id).size>1 || new Set(region).size>1) throw Error("Use one study patient and one held-out core per question.");
+  const patient = id[0] || (region.length ? study.patients.find(p=>p.cores.includes(region[0]))?.id : current.patient);
+  const p=study.patients.find(p=>p.id===patient);
+  if(!p || (region.length&&!p.cores.includes(region[0]))) throw Error("Choose a listed patient and a core from that patient.");
+  const hidden=region[0] || (patient===current.patient ? current.hidden : p.cores.at(-1));
+  let pair=current.pair;
+  const tokens=Array.from(q.replace(/\b\d+_[A-Za-z]\b/g,"").replaceAll("_"," ").matchAll(/\b(B|CD[48]|mac(?:rophages?)?|tumou?r|stroma[l]?)\b/ig),m=>{
+    const t=m[1].toLowerCase();
+    return t.startsWith("mac")?"Mac":t.startsWith("tum")?"Tumor":t.startsWith("str")?"Stroma":t.toUpperCase();
+  });
+  if(tokens.length>2) throw Error("Select a single pair or name exactly two supported cell types.");
+  if(tokens.length===2) pair=study.pairs.find(x=>x.a===tokens[0]&&x.b===tokens[1] || x.b===tokens[0]&&x.a===tokens[1]).id;
+  if(tokens.length===1 && !pair.split("_").includes(tokens[0])) throw Error("Name the second cell type too, or select the pair from the menu.");
+  return {patient,pair,hidden};
+}
+function percent(n){return (n*100).toFixed(2)+"%";}
+function transfer(pair){
+  const g=tonic.results.gate, v=tonic.results.vote, b=tonic.results.joint_8, c=tonic.results.fusion_8;
+  const p=v2.pairs[pair];
+  return "TONIC · "+tonic.n_patients+" donors, "+tonic.n_fields+" MIBI fields of primary breast tumors. The frozen rule agreed on "+g.correct.toLocaleString("en-US")+" of "+g.checked.toLocaleString("en-US")+" scorable forecasts ("+percent(g.accuracy)+", 95% donor interval "+g.accuracy_ci.map(percent).join("–")+"). It covered "+percent(g.coverage)+" of scorable cases. Voting on all scored "+percent(v.accuracy)+". "+(g.requested-g.checked)+" reports were uncheckable.\n\nWith eight slots per field, checkability × confidence delivered "+b.correct+" correct of "+b.requested+" vs "+c.correct+" for confidence alone. The advantage over a stronger pair baseline is uncertain.\n\n"+pair.replace("_"," × ")+" alone · "+p[0]+" correct of "+p[1]+" scorable reports, "+p[2]+" issued. Small subgroups are unstable. These results measure spatial agreement only.";
+}
+function stack(){
+  const p=v2.policies;
+  return "Eight slots per hidden core · 1,120 total. Outcomes below are correct / wrong / uncheckable.\n"+
+    [["upgrade","Nested ensemble"],["wrong_averse","Higher error penalty"],["joint","Original logistic"],["simple","Pair prior"]].map(([k,t])=>t+"   "+[p[k].correct,p[k].wrong,p[k].uncheckable].join(" / ")).join("\n")+
+    "\n\nThe ensemble improves on the original logistic ranking by two correct slots. That difference is inconclusive. Penalizing errors favors same-type pairs and leaves more slots unverifiable.";
+}
+function report(topic,pair) {return topic==="external"?transfer(pair):stack();}
+function rank(r,policy) {
+  const order=policy==="averse"?4:3;
+  return study.pairs.map(p=>{
+    const a=v2.folds[r.hidden][p.id];
+    return {pair:p.id,joint:a[2],rank:a[order]};
+  }).sort((a,b)=>a.rank-b.rank).slice(0,8);
+}
+async function ask(request,preset,progress) {
+  const start=performance.now();
+  const route=preset?{topic:preset,reason:"Shortcut"}:FourthRouter.plan(request.question,model);
+  let topic=route.topic;
+  if(!preset && route.reason!=="Scope boundary") {
+    if (/\b(tonic|tnbc|transfer|external validation|external cohort)\b|اعتبارسنجی خارجی/i.test(request.question)) topic="external";
+    else if (/\b(ensemble|v2|wrong.averse|stacking|error penalty)\b/i.test(request.question)) topic="stack";
+  }
+  const extra=["stack","external"].includes(topic);
+  const data=await FourthStudy.ask(request,extra?"compare":topic,preset?"Direct tool":"Local router");
+  data.topic=topic;
+  data.trace[0].detail=route.reason+" · "+topic+" · "+request.patient+" · "+request.pair;
+  if(extra){
+    data.answer=report(topic,request.pair);
+    data.trace[1]={tool:about[topic],detail:topic==="stack"?"Archived nested patient-excluded scores.":"Aggregate only · independent TONIC archive · 5,000 donor resamples."};
+  }
+  if(data.audit) {
+    const [probability,qc,joint,rank8,averse]=v2.folds[request.hidden][request.pair];
+    data.audit.second.v2={probability,qc,joint,rank8,averse};
+    data.trace.splice(-1,0,{tool:"Replay the nested ensemble",detail:"Archived with "+request.patient+" excluded. Review priority "+rank8+"/21, or "+averse+"/21 with a higher error penalty."});
+  }
+  if(request.use_llm && topic!=="refuse"){
+    const menu=({"compare":["external","budget","phenotype","runtime"],"sources":["external","compare","budget"],"audit":["grid","features","support","explain"],"explain":["features","support","grid","neuron"]})[data.intent];
+    const options=menu.filter(k=>k!==topic).slice(0,3).map(k=>[k,about[k]]);
+    try{
+      const {select}=await import("./copilot.mjs");
+      const chosen=await select(request.question,data.answer,options,progress);
+      if(!options.some(([k])=>k===chosen.key)) throw Error("Unknown tool");
+      const answer=chosen.key==="external"?transfer(request.pair):await FourthStudy.supplement(data.run,chosen.key);
+      data.follow={...chosen,answer};
+      data.engine="SmolLM2 · 135M + tools";
+      data.trace.push({tool:"On-device SmolLM2",detail:chosen.choice+" · "+chosen.label+" · "+chosen.ms+" ms inference · numeric output supplied by tool.",ms:Math.round(performance.now()-start)});
+    }catch(err){
+      data.warning="SmolLM2 could not run on this device. The primary analysis used the local tools only. Check your connection and retry.";
+      data.trace.push({tool:"LLM unavailable",detail:String(err.message).slice(0,160)});
+    }
+  }
+  evidence.set(data.run,JSON.parse(JSON.stringify(data,(key,val)=>key==="cells"?undefined:val)));
+  return data;
+}
+function record(run){
+  const current=FourthStudy.record(run);
+  return structuredClone({...current,runtime:"browser-v2",topic:evidence.get(run).topic,result:evidence.get(run),replay:v2.hashes,code:repo});
+}
+globalThis.BrowserAgent={catalog,resolve,ask,rank,record,review:FourthStudy.review,repo,about,benchmark:()=>routing};
+})();

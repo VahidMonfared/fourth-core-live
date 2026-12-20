@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Fourth Core · Spatial evidence agent</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./browser-study.js"></script>
+  <script defer src="./router.js"></script>
+  <script defer src="./browser-agent.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM12 15v2"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 4h5v5M9 4H4v5m0 6v5h5m6 0h5v-5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38">
+          <g fill="currentColor"><circle cx="10" cy="10" r="8"/><circle cx="29" cy="10" r="8"/><circle cx="10" cy="29" r="8"/></g>
+          <circle cx="29" cy="29" r="8" fill="none" stroke="#cd5941" stroke-width="2.5"/><circle cx="29" cy="29" r="2.8" fill="#cd5941"/>
+        </svg>
+        <span>Fourth Core</span>
+      </div>
+      <nav aria-label="Sections">
+        <button type="button" data-tab="workspace" aria-current="page">Workspace</button>
+        <button type="button" data-tab="study">Study &amp; figures</button>
+        <button type="button" data-tab="runs">Run log <span id="pending" hidden></span></button>
+      </nav>
+      <div class="status"><span class="dot"></span> Research only</div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div id="loading" role="status">Loading the study…</div>
+    <div id="error" class="error" role="alert" hidden>
+      <span id="error-text"></span><button type="button" id="retry">Try again</button>
+    </div>
+    <section id="workspace" aria-labelledby="headline" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Spatial evidence agent</div>
+          <h1 id="headline">Will the pattern <em>repeat?</em></h1>
+          <p>Look for the same cell neighborhood pattern in a fourth tissue core from the same patient.</p>
+        </div>
+        <label class="menu" id="example-menu">Explore a case
+          <select id="example"></select>
+        </label>
+        <a class="jump" href="#question">Ask the agent ↓</a>
+      </div>
+      <div class="workspace">
+        <div class="case">
+          <section class="atlas" aria-label="Tissue samples">
+            <fieldset id="case-selector" class="set">
+              <legend class="sr">Select a case to run an audit</legend>
+              <label>Patient<select id="patient"></select></label>
+              <label>Cell pair<select id="pair"></select></label>
+              <label>Held out<select id="hidden-core"></select></label>
+            </fieldset>
+            <div id="atlas-content">
+              <div id="maps" class="maps"></div>
+              <div class="key">
+                <div id="legend" class="legend"></div>
+                <label class="filter"><input type="checkbox" id="isolate"> Pair only</label>
+              </div>
+              <div class="method">
+                <span>CODEX · Open a core to inspect cell neighbors</span>
+                <details>
+                  <summary>How to read the scores</summary>
+                  <p>Each cell links to its ten nearest neighbors. A positive score means more links between the selected cell types than expected if we shuffled the labels within that core. A negative score means fewer links. Zero is the reference.</p>
+                  <p class="formula">score = log₂[(observed + 0.5) / (expected + 0.5)]</p>
+                  <p>Each map fits the full set of cell coordinates in its core. Distances can look different across maps. Proximity alone cannot establish that two cells communicate.</p>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section class="review" aria-labelledby="review-title" id="review-box">
+            <div class="review-heading">
+              <h2 id="review-title">Human review</h2>
+              <span id="review-status" class="label"></span>
+            </div>
+            <p id="decision"></p>
+            <div id="pathway" hidden></div>
+            <details id="second" hidden>
+              <summary>Second read · Exploratory</summary>
+              <p id="second-outcome"></p>
+              <div id="joint" hidden>
+                <dl id="joint-scores"></dl>
+                <p>The joint estimate multiplies the chance of enough evidence by the fusion model’s confidence in its more likely direction.</p>
+              </div>
+              <p>Estimated probability of enrichment</p>
+              <dl id="probabilities"></dl>
+              <p id="ensemble" hidden></p>
+              <p>The fusion model reports depletion at 20% or below and enrichment at 80% or above. In between, it defers.</p>
+            </details>
+            <form id="review-form" hidden>
+              <label for="note" class="sr">Review note, optional</label>
+              <input id="note" type="text" placeholder="Review note (optional)" maxlength="280" autocomplete="off">
+              <button type="submit" value="reject" class="secondary" id="reject">Reject</button>
+              <button type="submit" value="reveal" class="primary" id="reveal">Reveal core <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+            <div id="review-response" aria-live="polite"></div>
+            <div id="review-links" class="links"></div>
+          </section>
+        </div>
+        <aside class="agent" aria-labelledby="agent-title">
+          <div class="agent-heading">
+            <h2 id="agent-title">Ask the agent</h2>
+            <label class="switch"><input type="checkbox" id="model" role="switch"> <span id="model-label">Local LLM</span></label>
+          </div>
+          <form id="ask-form">
+            <label class="sr" for="question">Question about the selected evidence</label>
+            <textarea id="question" rows="2" maxlength="300" required placeholder="Ask about this pair, the models or the data…" aria-describedby="selector-guide" autocomplete="off" dir="auto"></textarea>
+            <button class="primary" type="submit" id="send" aria-label="Send question" title="Send question"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button>
+          </form>
+          <p id="selector-guide">Questions use the current selection. Type for local routing or use a shortcut below. Public research questions only.</p>
+          <div id="tools-demo" hidden>
+            <button class="sample" id="try-query" type="button">Try “P18, B cells and CD8, hold out 35_A. Check the local background.”</button>
+            <p id="llm-info">Optional SmolLM2 selects a second evidence check on your device. First use downloads 92 MB from Hugging Face.</p>
+          </div>
+          <div id="prompts" aria-label="Suggested questions">
+            <button type="button" data-intent="audit">Audit</button>
+            <button type="button" data-intent="compare">Compare</button>
+            <button type="button" data-intent="explain">Explain</button>
+            <button type="button" data-intent="sources">Sources</button>
+            <button type="button" data-intent="rank">Rank 8 pairs</button>
+            <button type="button" data-intent="budget">Fixed-budget yield</button>
+          </div>
+          <div id="activity" role="status"></div>
+          <article id="response" aria-live="polite"></article>
+          <details id="provenance" hidden>
+            <summary>Evidence trace <span id="trace-count"></span></summary>
+            <ol id="trace"></ol>
+          </details>
+          <div id="agent-links" class="links"></div>
+          <a class="jump" href="#case-selector">Back to tissue cores ↑</a>
+        </aside>
+      </div>
+    </section>
+    <section id="study" aria-labelledby="study-title" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Study evidence</div>
+          <h1 id="study-title">Across the <em>cohort</em></h1>
+          <p id="cohort"></p>
+        </div>
+      </div>
+      <dl id="metrics"></dl>
+      <section id="validation" hidden>
+        <div class="eyebrow">Independent transfer · TONIC</div>
+        <h2>How often did the same rule work in breast tissue?</h2>
+        <div class="e-totals"><p><strong>1,358</strong> correct</p><p><strong>103</strong> wrong</p><p><strong>69</strong> uncheckable</p></div>
+        <div class="ribbon" aria-hidden="true"></div>
+        <p>Among 1,530 reports in an independent archive, 88.76% were correct and verifiable. Agreement was 92.95% among scorable reports, covering 58.70% of eligible tasks. This test measures spatial replication in a selected sample of 37 donors.</p>
+        <details><summary>How reliable is the question router?</summary>
+          <p>The router chose the intended tool family for 81 of 100 separately authored test questions. It misrouted three of 20 unsupported questions to study tools. This internal test measures routing only. The optional language model selects a follow-up check after routing. Its suggestions have no independent accuracy rating.</p>
+          <div class="links"><a href="evidence/routing.json" target="_blank" rel="noopener">Review the test results ↗</a><a href="evidence/external.json" target="_blank" rel="noopener">TONIC results ↗</a></div>
+        </details>
+      </section>
+      <div id="figures"></div>
+      <h2>Sources</h2>
+      <ol id="sources" class="sources"></ol>
+    </section>
+    <section id="runs" aria-labelledby="runs-title" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Traceability</div>
+          <h1 id="runs-title">Run <em>log</em></h1>
+          <p>Review pending audits and export evidence from this browser session.</p>
+        </div>
+        <label class="menu">Show runs<select id="queue"><option value="all">All runs</option><option value="pending">Pending review</option></select></label>
+      </div>
+      <div id="history"></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Schürch et al. · Colorectal cancer · CODEX</span>
+    <span>Exploratory analysis of selected cores. For research use only.</span>
+  </footer>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="zoom-head">
+      <h2 id="zoom-title">Core view</h2>
+      <button type="button" aria-label="Close enlarged view" id="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="zoom-body"></div>
+  </dialog>
+</body>
+</html>
