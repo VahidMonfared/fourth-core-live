@@ -1,0 +1,91 @@
+{
+  "checks": 70560,
+  "cases": 2940,
+  "errors": 0,
+  "forecast": {
+    "total": 1113,
+    "correct": 862,
+    "wrong": 163,
+    "uncheckable": 88
+  },
+  "pqa": {
+    "correct": 337,
+    "n": 500,
+    "maybeDetected": 3,
+    "maybeTotal": 55,
+    "macroF1": 0.5030896505583861,
+    "withEvidence": 78,
+    "withoutEvidence": 33,
+    "accepted": 177,
+    "retainedCorrect": 132
+  },
+  "examples": [
+    {
+      "question": "Did older cancer patients have different care needs from younger patients?",
+      "pmid": "21789019",
+      "answer": "maybe",
+      "reference": "no"
+    },
+    {
+      "question": "Did HER2 staining carry prognostic information for patients receiving adjuvant M-VEC for advanced urothelial carcinoma?",
+      "pmid": "17940352",
+      "answer": "yes",
+      "reference": "maybe"
+    },
+    {
+      "question": "Could loss of DKK3 predict lymph node spread before surgery for gastric cancer?",
+      "pmid": "25604390",
+      "answer": "yes",
+      "reference": "yes"
+    },
+    {
+      "question": "Was taking digoxin for cardiovascular disease associated with prostate cancer risk?",
+      "pmid": "24318956",
+      "answer": "no",
+      "reference": "yes"
+    },
+    {
+      "question": "Did bezafibrate help prevent colon cancer in people with coronary artery disease?",
+      "pmid": "18565233",
+      "answer": "maybe",
+      "reference": "yes"
+    },
+    {
+      "question": "Was CA72-4 useful in distinguishing ovarian endometrioma from epithelial ovarian cancer?",
+      "pmid": "24191126",
+      "answer": "yes",
+      "reference": "yes"
+    }
+  ],
+  "stale": {
+    "attempts": 2940,
+    "detected": 2935,
+    "identical": 5,
+    "undetected": 0
+  },
+  "earlier": {
+    "verified": 36,
+    "n": 40,
+    "correctRefusals": 16,
+    "totalRefusals": 16
+  },
+  "release": {
+    "runs": 2940,
+    "precheck": 52920,
+    "confirmed_in_simulation": 2940,
+    "mutations_blocked": 52920,
+    "postcheck_failures_caught": 17640,
+    "no_confirmation_blocked": 2940,
+    "states": {
+      "deferred": 1476,
+      "supported": 862,
+      "uncheckable": 439,
+      "contradicted": 163
+    },
+    "hashes": {
+      "review-v5.js": "ca4754be1e45b97b7d31e4bf30fc01c0ab20615148915d0b0356b6c6324d97cf",
+      "app.js": "ab6f41ccf536423a04df19a03fa22967283135d8fcbfcc03aa001fe962b12e73",
+      "browser-study.js": "625829bc4b3a7ddb8231273ff2800eef7faba0f019e1040562628831dd29dc7e"
+    }
+  }
+}

@@ -21,7 +21,10 @@
   <script defer src="./reliability.js?v=8feb7df726"></script>
   <script defer src="./evidence-lab.js?v=7e90603f06"></script>
   <script defer src="./browser-agent.js?v=d8fe9e8fdb"></script>
-  <script src="./app.js?v=9434b707d7" defer></script>
+  <script defer src="./review-v5.js?v=ca4754be1e"></script>
+  <script defer src="./v5-agent.js?v=57bbd6a150"></script>
+  <link rel="stylesheet" href="./review-v5.css?v=25c80c4a79">
+  <script src="./app.js?v=ab6f41ccf5" defer></script>
 </head>
 <body>
   <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -113,6 +116,12 @@
               <p id="ensemble" hidden></p>
               <p>The fusion model reports depletion at 20% or below and enrichment at 80% or above. In between, it defers.</p>
             </details>
+            <div class="approval" id="approval" hidden>
+              <strong>Check the draft before opening the fourth region</strong>
+              <p id="approval-state" role="status"></p>
+              <label><input type="checkbox" id="approval-check" disabled> I reviewed the visible evidence and authorize the held-out check.</label>
+              <small>No clinical decision or external submission. This review applies to the original rule. SHAP is a separate model check.</small>
+            </div>
             <form id="review-form" hidden>
               <label for="note" class="sr">Review note, optional</label>
               <input id="note" type="text" placeholder="Review note (optional)" maxlength="280" autocomplete="off">

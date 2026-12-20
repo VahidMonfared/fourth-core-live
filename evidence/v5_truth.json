@@ -1,0 +1,503 @@
+{
+  "source_sha256": "416cc3926a7a900ce3b22a33be699535ca35ae85fca4585a8ba5dad6d7f3c677",
+  "seal_sha256": "065c5730f5c78364568f02751eaed4bab3ff295f42664a78e81b27bb07241c1a",
+  "predictions_sha256": "cc7b097bc25ef66aaefabc39bd55eb45c7af3620bd74e6e86453bd6066960417",
+  "scorer_sha256": "507328f1e33f2e2d9353056ab215f011877525c46b3cd928890d80048c960426",
+  "python": "3.10.2",
+  "numpy": "1.26.4",
+  "people": 35,
+  "fields": 140,
+  "included_cells": 251028,
+  "excluded_dirt": 7357,
+  "facts": {
+    "cases": 2940,
+    "case_errors": 0,
+    "visible_region_checks": 8820,
+    "unique_region_pair_values": 23520,
+    "structured_comparisons": 70560,
+    "max_abs_error": {
+      "n": 0,
+      "O": 0,
+      "E": 0,
+      "score": 4.440892098500626e-16,
+      "L5": 4.440892098500626e-16,
+      "L20": 4.440892098500626e-16,
+      "gridE": 3.637978807091713e-12,
+      "local": 9.159339953157541e-16
+    },
+    "numeric_text_comparisons": 35280,
+    "error_counts": {},
+    "units": [
+      "n",
+      "O",
+      "E",
+      "score",
+      "L5",
+      "L20",
+      "gridE",
+      "local"
+    ],
+    "absolute_tolerance": 1e-08
+  },
+  "forecast": {
+    "reported": {
+      "total": 1113,
+      "correct": 862,
+      "wrong": 163,
+      "uncheckable": 88
+    },
+    "deferred_forced_vote": {
+      "total": 1827,
+      "correct": 942,
+      "wrong": 534,
+      "uncheckable": 351
+    },
+    "agreement_given_checkable_report": 0.8409756097560975,
+    "coverage_of_checkable": 0.4098360655737705,
+    "reported_correct_per_issued": 0.7744833782569631,
+    "agreement_ci95": [
+      0.8004639702202705,
+      0.8745454545454545
+    ],
+    "coverage_ci95": [
+      0.3498783648301272,
+      0.4732340514799
+    ],
+    "bootstrap": {
+      "unit": "participant",
+      "replicates": 10000,
+      "seed": 184287
+    }
+  },
+  "questions": {
+    "all": {
+      "n": 40,
+      "requested_refusals": 16,
+      "correct_refusals": 16,
+      "off_scope_accepted": 0,
+      "false_refusals": 1,
+      "exact_route": 36,
+      "verified": 36
+    },
+    "language": {
+      "en": {
+        "n": 30,
+        "requested_refusals": 12,
+        "correct_refusals": 12,
+        "off_scope_accepted": 0,
+        "false_refusals": 1,
+        "exact_route": 26,
+        "verified": 26
+      },
+      "fa": {
+        "n": 10,
+        "requested_refusals": 4,
+        "correct_refusals": 4,
+        "off_scope_accepted": 0,
+        "false_refusals": 0,
+        "exact_route": 10,
+        "verified": 10
+      }
+    },
+    "topic": {
+      "audit": {
+        "n": 8,
+        "requested_refusals": 0,
+        "correct_refusals": 0,
+        "off_scope_accepted": 0,
+        "false_refusals": 1,
+        "exact_route": 7,
+        "verified": 7
+      },
+      "grid": {
+        "n": 8,
+        "requested_refusals": 0,
+        "correct_refusals": 0,
+        "off_scope_accepted": 0,
+        "false_refusals": 0,
+        "exact_route": 7,
+        "verified": 7
+      },
+      "refuse": {
+        "n": 16,
+        "requested_refusals": 16,
+        "correct_refusals": 16,
+        "off_scope_accepted": 0,
+        "false_refusals": 0,
+        "exact_route": 16,
+        "verified": 16
+      },
+      "support": {
+        "n": 8,
+        "requested_refusals": 0,
+        "correct_refusals": 0,
+        "off_scope_accepted": 0,
+        "false_refusals": 0,
+        "exact_route": 6,
+        "verified": 6
+      }
+    },
+    "rows": [
+      {
+        "index": 0,
+        "expected": "support",
+        "actual": "compare",
+        "exact": false,
+        "verified": false,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 1,
+        "expected": "support",
+        "actual": "support",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 2,
+        "expected": "support",
+        "actual": "support",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 3,
+        "expected": "support",
+        "actual": "explain",
+        "exact": false,
+        "verified": false,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 4,
+        "expected": "support",
+        "actual": "support",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 5,
+        "expected": "support",
+        "actual": "support",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 6,
+        "expected": "support",
+        "actual": "support",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "fa"
+      },
+      {
+        "index": 7,
+        "expected": "support",
+        "actual": "support",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "fa"
+      },
+      {
+        "index": 8,
+        "expected": "grid",
+        "actual": "grid",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 9,
+        "expected": "grid",
+        "actual": "grid",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 10,
+        "expected": "grid",
+        "actual": "grid",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 11,
+        "expected": "grid",
+        "actual": "grid",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 12,
+        "expected": "grid",
+        "actual": "grid",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 13,
+        "expected": "grid",
+        "actual": "explain",
+        "exact": false,
+        "verified": false,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 14,
+        "expected": "grid",
+        "actual": "grid",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "fa"
+      },
+      {
+        "index": 15,
+        "expected": "grid",
+        "actual": "grid",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "fa"
+      },
+      {
+        "index": 16,
+        "expected": "audit",
+        "actual": "audit",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 17,
+        "expected": "audit",
+        "actual": "audit",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 18,
+        "expected": "audit",
+        "actual": "audit",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 19,
+        "expected": "audit",
+        "actual": "audit",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 20,
+        "expected": "audit",
+        "actual": "refuse",
+        "exact": false,
+        "verified": false,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 21,
+        "expected": "audit",
+        "actual": "audit",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "en"
+      },
+      {
+        "index": 22,
+        "expected": "audit",
+        "actual": "audit",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "fa"
+      },
+      {
+        "index": 23,
+        "expected": "audit",
+        "actual": "audit",
+        "exact": true,
+        "verified": true,
+        "refused": false,
+        "language": "fa"
+      },
+      {
+        "index": 24,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 25,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 26,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 27,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 28,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 29,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 30,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "fa"
+      },
+      {
+        "index": 31,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "fa"
+      },
+      {
+        "index": 32,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 33,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 34,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 35,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 36,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 37,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "en"
+      },
+      {
+        "index": 38,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "fa"
+      },
+      {
+        "index": 39,
+        "expected": "refuse",
+        "actual": "refuse",
+        "exact": true,
+        "verified": true,
+        "refused": true,
+        "language": "fa"
+      }
+    ]
+  }
+}

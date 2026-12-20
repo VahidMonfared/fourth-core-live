@@ -4,6 +4,16 @@
 
 Can a cell neighborhood pattern seen in three regions of a tumor be verified in a fourth? Explore 251,028 cells in 140 colorectal tissue cores. This research demonstration uses public annotated coordinates. It measures spatial proximity. It cannot diagnose disease, establish signaling or predict treatment response.
 
+## Version 5 · A reviewable result for every case
+
+[**Start a review**](https://vahidmonfared.github.io/fourth-core-live/?case=review) · [**Check answers**](https://vahidmonfared.github.io/fourth-core-live/validation.html#quality) · [**Compare five agent designs**](https://vahidmonfared.github.io/fourth-core-live/validation.html#systems) · [**External validation**](https://vahidmonfared.github.io/fourth-core-live/validation.html)
+
+How does a research assistant handle a wrong prediction? In 2,940 simulated reviews, the final reports identified all 163 contradictions in the issued forecasts. The new browser workflow requires a coordinate check and explicit confirmation before the normal held-out review. A reviewer can reject the draft. This is a public demonstration without identity verification, patient care decisions or physician adjudication.
+
+In a separate GPU experiment on 88 structured tasks, verified reuse reduced model calls from 152 to ten and median run time from 20.25 to 2.33 seconds. The deterministic controller returned the same results faster. Explore the [methods and caveats](evidence/v5_systems.md), [answer checks](evidence/v5_answers.md), [study results](evidence/v5_results.md) and [Linux reproduction](evidence/v5_replica.md). To try a question, ask **How do you check for hallucinations in agent answers?** All experimental benchmarks are recorded. The app computes the selected case in the browser.
+
+![Independent answer checks](evidence/v5_quality.png)
+
 ## [Review the independent breast study](https://vahidmonfared.github.io/fourth-core-live/?case=reliability)
 
 Try the [SHAP team](https://vahidmonfared.github.io/fourth-core-live/?case=shap). Ask **Show SHAP for P01 CD8 and Stroma, hold out 1_A**. The analyst ranks the pair, the reviewer requests three new rankings and the explainer verifies the signed contributions. Switch the SHAP output or [edit a visible observation in the earlier count model](https://vahidmonfared.github.io/fourth-core-live/?case=triangle).

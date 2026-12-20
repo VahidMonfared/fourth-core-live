@@ -1,0 +1,19 @@
+{
+  "runs": 2940,
+  "precheck": 52920,
+  "confirmed_in_simulation": 2940,
+  "mutations_blocked": 52920,
+  "postcheck_failures_caught": 17640,
+  "no_confirmation_blocked": 2940,
+  "states": {
+    "deferred": 1476,
+    "supported": 862,
+    "uncheckable": 439,
+    "contradicted": 163
+  },
+  "hashes": {
+    "review-v5.js": "ca4754be1e45b97b7d31e4bf30fc01c0ab20615148915d0b0356b6c6324d97cf",
+    "app.js": "ab6f41ccf536423a04df19a03fa22967283135d8fcbfcc03aa001fe962b12e73",
+    "browser-study.js": "625829bc4b3a7ddb8231273ff2800eef7faba0f019e1040562628831dd29dc7e"
+  }
+}

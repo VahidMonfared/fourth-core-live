@@ -1,0 +1,396 @@
+{
+  "task": "Exploratory 3\u21924 only",
+  "pair_order": [
+    "B_B",
+    "B_CD4",
+    "B_CD8",
+    "B_Tumor",
+    "B_Stroma",
+    "CD4_CD4",
+    "CD4_CD8",
+    "CD4_Tumor",
+    "CD4_Stroma",
+    "CD8_CD8",
+    "CD8_Tumor",
+    "CD8_Stroma",
+    "Tumor_Tumor",
+    "Tumor_Stroma",
+    "Stroma_Stroma"
+  ],
+  "seed": 184287,
+  "bootstrap_draws": 10000,
+  "references": {
+    "nt": {
+      "cells": 15532,
+      "graph_input_sha256": "a51e25be5ab306a71ebaeded7ad7cfed1e4328c7c30822766f0b432a2cdd96dc",
+      "source": "nt",
+      "seed": 184287,
+      "permutations": 1000,
+      "engine": "cozipy 0.1.4",
+      "graph_sha256": "29f921e2f6089874577276f121c39000a4a8a0d3f414cd874bb4078d5fc9df8d",
+      "columns": [
+        "O",
+        "E",
+        "COZI",
+        "Z"
+      ],
+      "reference_sha256": "8d0caf181d474e2156426941614b117ab157158edb29036192ed64e78a3a7a53",
+      "result_sha256": "7ee2cdf5b1ba56f23b1d05802d4644274d576f267eeea1265186f1bb2938ce22",
+      "max_abs_expected_error": 9.094947017729282e-13
+    },
+    "crc": {
+      "cells": 283996,
+      "graph_input_sha256": "215477b7f628b96121ea8be4874a62157f3506f2937b7fb9e9b5a336fca60a53",
+      "source": "crc",
+      "seed": 184287,
+      "permutations": 1000,
+      "engine": "cozipy 0.1.4",
+      "graph_sha256": "29f921e2f6089874577276f121c39000a4a8a0d3f414cd874bb4078d5fc9df8d",
+      "columns": [
+        "O",
+        "E",
+        "COZI",
+        "Z"
+      ],
+      "reference_sha256": "1a65ad8901470745bc3b4095e30bfd3652257c6a08cc1937eff1f68c84b480b6",
+      "result_sha256": "1a758d6e7a5ae75d13ebcad39167bfb19d97e283be3fe50632c870e0db8f182c",
+      "max_abs_expected_error": 7.275957614183426e-12
+    },
+    "spain": {
+      "cells": 86135,
+      "graph_input_sha256": "8f0a84403da1b536129bd7a02bf1e28fa6337597f4173fc94d9ccfd36eb338d9",
+      "source": "spain",
+      "seed": 184287,
+      "permutations": 1000,
+      "engine": "cozipy 0.1.4",
+      "graph_sha256": "29f921e2f6089874577276f121c39000a4a8a0d3f414cd874bb4078d5fc9df8d",
+      "columns": [
+        "O",
+        "E",
+        "COZI",
+        "Z"
+      ],
+      "reference_sha256": "da957596fa7108486961c9142dc3e88adaf0612b6b28d9269af0199dd3a3bae1",
+      "result_sha256": "5157788c4979b896a266054aa018aa1cfe824ceedb776d7cb848a14fbcc2831e",
+      "max_abs_expected_error": 3.637978807091713e-12
+    }
+  },
+  "excluded_no_four_field_stratum": [
+    "stanford"
+  ],
+  "comparisons": {
+    "all": {
+      "people": 25,
+      "fields": 100,
+      "metrics": {
+        "v5": {
+          "correct": 663,
+          "issued": 800,
+          "uncheckable": 98,
+          "wrong": 39,
+          "types": 13,
+          "success": 0.82875,
+          "perfect": 47,
+          "ci95": [
+            0.78375,
+            0.86625
+          ],
+          "boundary_ties": 0,
+          "selected_zero": 0
+        },
+        "cozi": {
+          "correct": 585,
+          "issued": 800,
+          "uncheckable": 134,
+          "wrong": 81,
+          "types": 15,
+          "success": 0.73125,
+          "perfect": 27,
+          "ci95": [
+            0.6875,
+            0.7725
+          ],
+          "boundary_ties": 3,
+          "selected_zero": 6
+        },
+        "z": {
+          "correct": 646,
+          "issued": 800,
+          "uncheckable": 121,
+          "wrong": 33,
+          "types": 15,
+          "success": 0.8075,
+          "perfect": 49,
+          "ci95": [
+            0.7575,
+            0.85125
+          ],
+          "boundary_ties": 3,
+          "selected_zero": 6
+        }
+      },
+      "v5_minus_control": {
+        "cozi": {
+          "gain": 78,
+          "delta": 0.0975,
+          "ci95": [
+            0.06875,
+            0.1275
+          ],
+          "higher": 20,
+          "tied": 4,
+          "lower": 1
+        },
+        "z": {
+          "gain": 17,
+          "delta": 0.02125,
+          "ci95": [
+            0.00375,
+            0.03875
+          ],
+          "higher": 12,
+          "tied": 10,
+          "lower": 3
+        }
+      },
+      "cells": 385663
+    },
+    "nt": {
+      "people": 5,
+      "fields": 20,
+      "metrics": {
+        "v5": {
+          "correct": 103,
+          "issued": 160,
+          "uncheckable": 42,
+          "wrong": 15,
+          "types": 12,
+          "success": 0.64375,
+          "perfect": 1,
+          "ci95": [
+            0.49375,
+            0.73125
+          ],
+          "boundary_ties": 0,
+          "selected_zero": 0
+        },
+        "cozi": {
+          "correct": 85,
+          "issued": 160,
+          "uncheckable": 53,
+          "wrong": 22,
+          "types": 15,
+          "success": 0.53125,
+          "perfect": 0,
+          "ci95": [
+            0.45,
+            0.6
+          ],
+          "boundary_ties": 1,
+          "selected_zero": 2
+        },
+        "z": {
+          "correct": 93,
+          "issued": 160,
+          "uncheckable": 48,
+          "wrong": 19,
+          "types": 15,
+          "success": 0.58125,
+          "perfect": 0,
+          "ci95": [
+            0.44375,
+            0.66875
+          ],
+          "boundary_ties": 1,
+          "selected_zero": 2
+        }
+      },
+      "v5_minus_control": {
+        "cozi": {
+          "gain": 18,
+          "delta": 0.1125,
+          "ci95": [
+            0.03125,
+            0.1875
+          ],
+          "higher": 4,
+          "tied": 0,
+          "lower": 1
+        },
+        "z": {
+          "gain": 10,
+          "delta": 0.0625,
+          "ci95": [
+            0.0375,
+            0.09375
+          ],
+          "higher": 5,
+          "tied": 0,
+          "lower": 0
+        }
+      },
+      "cells": 15532
+    },
+    "crc": {
+      "people": 14,
+      "fields": 56,
+      "metrics": {
+        "v5": {
+          "correct": 426,
+          "issued": 448,
+          "uncheckable": 11,
+          "wrong": 11,
+          "types": 12,
+          "success": 0.9508928571428571,
+          "perfect": 46,
+          "ci95": [
+            0.8973214285714286,
+            0.9866071428571429
+          ],
+          "boundary_ties": 0,
+          "selected_zero": 0
+        },
+        "cozi": {
+          "correct": 387,
+          "issued": 448,
+          "uncheckable": 16,
+          "wrong": 45,
+          "types": 14,
+          "success": 0.8638392857142857,
+          "perfect": 25,
+          "ci95": [
+            0.8013392857142857,
+            0.921875
+          ],
+          "boundary_ties": 0,
+          "selected_zero": 0
+        },
+        "z": {
+          "correct": 419,
+          "issued": 448,
+          "uncheckable": 17,
+          "wrong": 12,
+          "types": 13,
+          "success": 0.9352678571428571,
+          "perfect": 43,
+          "ci95": [
+            0.875,
+            0.9799107142857143
+          ],
+          "boundary_ties": 0,
+          "selected_zero": 0
+        }
+      },
+      "v5_minus_control": {
+        "cozi": {
+          "gain": 39,
+          "delta": 0.08705357142857142,
+          "ci95": [
+            0.046875,
+            0.13169642857142858
+          ],
+          "higher": 10,
+          "tied": 4,
+          "lower": 0
+        },
+        "z": {
+          "gain": 7,
+          "delta": 0.015625,
+          "ci95": [
+            0.002232142857142857,
+            0.03571428571428571
+          ],
+          "higher": 4,
+          "tied": 10,
+          "lower": 0
+        }
+      },
+      "cells": 283996
+    },
+    "spain": {
+      "people": 6,
+      "fields": 24,
+      "metrics": {
+        "v5": {
+          "correct": 134,
+          "issued": 192,
+          "uncheckable": 45,
+          "wrong": 13,
+          "types": 12,
+          "success": 0.6979166666666666,
+          "perfect": 0,
+          "ci95": [
+            0.6197916666666666,
+            0.7760416666666666
+          ],
+          "boundary_ties": 0,
+          "selected_zero": 0
+        },
+        "cozi": {
+          "correct": 113,
+          "issued": 192,
+          "uncheckable": 65,
+          "wrong": 14,
+          "types": 15,
+          "success": 0.5885416666666666,
+          "perfect": 2,
+          "ci95": [
+            0.515625,
+            0.6666666666666666
+          ],
+          "boundary_ties": 2,
+          "selected_zero": 4
+        },
+        "z": {
+          "correct": 134,
+          "issued": 192,
+          "uncheckable": 56,
+          "wrong": 2,
+          "types": 13,
+          "success": 0.6979166666666666,
+          "perfect": 6,
+          "ci95": [
+            0.5833333333333334,
+            0.8020833333333334
+          ],
+          "boundary_ties": 2,
+          "selected_zero": 4
+        }
+      },
+      "v5_minus_control": {
+        "cozi": {
+          "gain": 21,
+          "delta": 0.109375,
+          "ci95": [
+            0.08333333333333333,
+            0.14583333333333334
+          ],
+          "higher": 6,
+          "tied": 0,
+          "lower": 0
+        },
+        "z": {
+          "gain": 0,
+          "delta": 0.0,
+          "ci95": [
+            -0.057291666666666664,
+            0.052083333333333336
+          ],
+          "higher": 3,
+          "tied": 0,
+          "lower": 3
+        }
+      },
+      "cells": 86135
+    }
+  },
+  "hashes": {
+    "scripts/v5_cozi.py": "6de543d10a78a8fc76f3c88cd252cf70089de79aa3e4f20732fa8f3def4acffd",
+    "scripts/v5_data.py": "7d9a6c2d5eaaee9663da0a921996529bc39f54c987677e5c6c24ae850df21820",
+    "scripts/v5_eval.py": "d1ff7b0b9aeeee8077cdae73213e4540a4e32b51eaa2a30d60e773fd988ced50",
+    "scripts/v5_model.py": "46d642a49c5d49672a0a4f5e3302dd080373f861b08fa87cf02f076f8bf1306c",
+    "scripts/world_graph.py": "29f921e2f6089874577276f121c39000a4a8a0d3f414cd874bb4078d5fc9df8d",
+    "scripts/graphs.py": "2e7bc4013901c92fd3145a087c96b0c2e2bdad773a8ada90887eb2350f6733ad",
+    "results/v5_model_3.json": "b88b3bade59df6a2bcede6f2f41ff2e19d75a6d8390b5c4ff4293d11449eb8d9"
+  }
+}

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore Fourth Core's external spatial forecasts, supported and unsupported review slots, and measured agent workflows.">
+  <title>External validation · Fourth Core</title>
+  <link rel="stylesheet" href="./validation.css?v=2a99b6355d">
+  <link rel="stylesheet" href="./systems.css?v=944c2cf8bd">
+  <script src="./validation.js?v=6fca26cf56" defer></script>
+  <script src="./systems.js?v=822ef6024b" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to results</a>
+  <header>
+    <div class="wrap top">
+      <a href="./" class="brand" aria-label="Fourth Core home">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36">
+          <g fill="currentColor"><circle cx="10" cy="10" r="8"/><circle cx="29" cy="10" r="8"/><circle cx="10" cy="29" r="8"/></g>
+          <circle cx="29" cy="29" r="8" fill="none" stroke="#cd5941" stroke-width="2.5"/><circle cx="29" cy="29" r="2.8" fill="#cd5941"/>
+        </svg>
+        Fourth Core
+      </a>
+      <nav aria-label="Results">
+        <a href="#comparison">Model comparison</a>
+        <a href="#platform">Platform tests</a>
+        <a href="#quality">Answer quality</a>
+        <a href="#systems">Systems &amp; cost</a>
+        <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v5_results.md">Report ↗</a>
+      </nav>
+      <a class="open" href="./?case=shap">Open a case <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div id="loading" role="status">Loading the recorded study…</div>
+    <noscript>Use JavaScript to explore the results, or <a href="./evidence/v5_public.json">open the study data</a>.</noscript>
+    <div id="error" role="alert" hidden>
+      <p>The study data could not be verified. No estimates are displayed.</p>
+      <button type="button" id="retry">Try again</button>
+    </div>
+    <div id="results" hidden>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">V5 &nbsp; / &nbsp; External validation</p>
+          <h1>Can we verify <em>all eight?</em></h1>
+          <p class="lede">Hide one tissue region. Use the others from the same person to predict which cell pairs occur together more or less often than expected. Each hidden region gets eight forecasts.</p>
+        </div>
+        <div class="pickers">
+          <fieldset>
+            <legend>Visible fields → total fields per person</legend>
+            <div class="switch" id="tasks"></div>
+          </fieldset>
+          <label for="cohort">External cohort</label>
+          <select id="cohort"></select>
+        </div>
+      </div>
+
+      <section id="forecast" class="stage" aria-label="V5 review outcomes">
+        <div class="stage-head">
+          <h2 id="panel-label"></h2>
+          <p id="population"></p>
+        </div>
+        <div class="stage-content">
+          <div class="hero-stats">
+            <div class="switch inverse" role="group" aria-label="Apply a confidence gate">
+              <button type="button" data-view="all" aria-pressed="true">All slots</button>
+              <button type="button" data-view="gate" aria-pressed="false">90% score gate</button>
+            </div>
+            <div id="headline"></div>
+          </div>
+          <figure>
+            <div class="rivers" id="rivers"></div>
+            <figcaption id="flow-caption"></figcaption>
+          </figure>
+        </div>
+        <dl id="bounds"></dl>
+      </section>
+      <p class="sr" role="status" id="announcement"></p>
+      <details class="reading">
+        <summary>What counts as a verified result?</summary>
+        <div class="reading-grid">
+          <div><h3>One of three outcomes</h3>
+            <p>A correct forecast matches the sign of the hidden region’s log ratio of observed to expected links. An opposite sign is wrong. With fewer than five expected links or a zero log ratio the result is uncheckable. Both reduce the yield.</p>
+          </div>
+          <div><h3>One fixed budget</h3>
+            <p>V5 ranks 15 candidate cell pairs by estimated checkability times confidence in the predicted sign. The best eight get a slot. The support ceiling assumes perfect knowledge of which pairs can be checked and which directions are right.</p>
+          </div>
+          <div><h3>A stricter second look</h3>
+            <p id="gate-explainer"></p>
+            <p>A 90% score on one forecast gives no guarantee that a whole list will be correct.</p>
+          </div>
+        </div>
+      </details>
+
+      <section class="block" id="comparison" aria-labelledby="comparison-title">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">01 &nbsp; / &nbsp; Matched forecasts</p>
+            <h2 id="comparison-title">Same fields, same budget</h2>
+          </div>
+          <div class="switch" role="group" aria-label="Comparison measure">
+            <button type="button" data-chart="intervals" aria-pressed="true">Yield &amp; interval</button>
+            <button type="button" data-chart="slots" aria-pressed="false">Slot counts</button>
+          </div>
+        </div>
+        <p id="comparison-context"></p>
+        <div class="panel">
+          <div id="comparison-plot"></div>
+          <div class="compare-choice">
+            <label for="reference">Compare V5 with</label>
+            <select id="reference"></select>
+            <p id="delta" role="status"></p>
+          </div>
+        </div>
+        <p class="footnote">The intervals describe absolute yields. Use the <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v5_results.md">paired analysis</a> to judge differences. Each person contributes several related fields.</p>
+      </section>
+
+      <section class="block" id="platform" aria-labelledby="platform-title">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">02 &nbsp; / &nbsp; Software benchmarks</p>
+            <h2 id="platform-title">From request to review</h2>
+          </div>
+          <p class="fixed-note">These tests use separate inputs and stay fixed when you change the cohort above.</p>
+        </div>
+        <div class="switch service-switch" id="benchmarks" role="group" aria-label="Software benchmark"></div>
+        <div class="panel service-content" id="service-content"></div>
+        <p id="service-announcement" class="sr" role="status"></p>
+      </section>
+
+      <section class="block" id="quality" aria-labelledby="quality-title">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">03 &nbsp; / &nbsp; Answer quality</p>
+            <h2 id="quality-title">Where can an answer go wrong?</h2>
+          </div>
+          <a class="open review-cta" href="./?case=review">Try the human review gate <span aria-hidden="true">→</span></a>
+        </div>
+        <p id="quality-error" role="alert" hidden>The archived quality checks are unavailable. Reload this page to try again.</p>
+        <div id="quality-body" hidden>
+          <p>We checked visible measurements, scored hidden-region forecasts and tested a local language model on research papers. Each test uses its own denominator.</p>
+          <div class="panel quality-ledger" id="checks"></div>
+          <div class="reader" id="reading-score"></div>
+          <section class="panel examples" aria-labelledby="example-title">
+            <div class="example-head">
+              <h3 id="example-title">Check the reference</h3>
+              <div id="example-steps" class="switch" role="group" aria-label="Choose a PubMedQA example"></div>
+            </div>
+            <p class="footnote">These topics paraphrase the first six cancer-related questions in the shuffled test order. The model saw the original English question and abstract excerpts.</p>
+            <div class="example-body">
+              <div class="example-question" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" id="example-count"></p>
+                <p id="example-text"></p>
+                <a id="example-source" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <div class="example-labels">
+                <div><span>Recorded Qwen answer</span><strong id="example-model"></strong></div>
+                <div>
+                  <span>PubMedQA reference</span>
+                  <strong id="example-reference" hidden></strong>
+                  <button type="button" id="check-label" aria-expanded="false" aria-controls="example-reference">Show reference</button>
+                </div>
+              </div>
+            </div>
+            <p id="example-match" role="status"></p>
+            <p class="footnote">Recorded replay only. These examples illustrate successes and errors. The full test determines the score. Read the original source before drawing conclusions.</p>
+          </section>
+          <div class="follow-up">
+            <div>
+              <h3><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v5_answers.md">From question to final report ↗</a></h3>
+              <p><b>50 of 60 fresh prompts</b> passed both routing and answer checks. All 2,940 simulated final reports matched the expected evidence, including 163 cases where the hidden region contradicted the forecast. No physician reviewed the reports.</p>
+            </div>
+            <div>
+              <h3><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v5_cal.md">Selective reading · Exploratory ↗</a></h3>
+              <p>A rule fitted on development data got <b>241 of 299 accepted answers right</b> (80.6% at 59.8% coverage). It accepted 58 errors. Without filtering, it got 341 of 500 right and missed all 55 “maybe” labels. Test labels stayed hidden from the model. We reused the test after seeing the primary results.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="systems" aria-labelledby="systems-title">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">04 &nbsp; / &nbsp; Systems &amp; cost</p>
+            <h2 id="systems-title">When is a model call worth it?</h2>
+          </div>
+          <a class="system-methods" href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v5_systems.md">Benchmark methods ↗</a>
+        </div>
+        <p id="sys-loading" role="status">Loading recorded planner comparisons…</p>
+        <div id="sys-error" hidden>
+          <p role="alert">We couldn’t verify the system measurements. Estimates are unavailable.</p>
+          <button type="button" id="sys-retry">Try again</button>
+        </div>
+        <div id="sys-body" hidden>
+          <p id="sys-summary"></p>
+          <div class="panel sys-study">
+            <div class="sys-pair">
+              <div class="sys-a">
+                <label for="sys-a"><b>A</b> First workflow</label>
+                <select id="sys-a" aria-describedby="sys-desc-a"></select>
+                <p id="sys-desc-a"></p>
+              </div>
+              <div class="sys-b">
+                <label for="sys-b"><b>B</b> Second workflow</label>
+                <select id="sys-b" aria-describedby="sys-desc-b"></select>
+                <p id="sys-desc-b"></p>
+              </div>
+            </div>
+            <div class="sys-chart-head">
+              <div class="switch" role="group" aria-label="Planner measures">
+                <button type="button" id="sys-speed" aria-pressed="true">Performance</button>
+                <button type="button" id="sys-safety" aria-pressed="false">Safety &amp; resources</button>
+              </div>
+              <p class="footnote">Measured medians · Each row uses its own scale</p>
+            </div>
+            <div id="sys-chart"></div>
+            <p id="sys-takeaway" role="status"></p>
+            <details class="sys-details">
+              <summary>What changed between workflows?</summary>
+              <p id="sys-method"></p>
+              <p>Every workflow enforces access checks and uses live, read-only MCP tools. Verification checks proposed routes against fixed rules. Reuse lasts one pass and covers only exact planner inputs. No patient IDs, evidence, tool results or permissions are cached. The exercise tests workflow execution and stopping for review. No real approvals occur.</p>
+              <p id="sys-control" hidden></p>
+            </details>
+          </div>
+          <section class="sys-cost" aria-labelledby="cost-title">
+            <div class="sys-cost-top">
+              <div>
+                <p class="eyebrow">What if &nbsp; / &nbsp; Illustrative USD</p>
+                <h3 id="cost-title">Scale the same workload</h3>
+              </div>
+              <button id="sys-reset" type="button">Reset inputs</button>
+            </div>
+            <div class="sys-rates">
+              <label for="sys-passes"><span id="sys-pass-label">Repeated passes</span>
+                <input id="sys-passes" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1">
+              </label>
+              <label for="sys-fee">USD per 1,000 model calls
+                <input id="sys-fee" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="0">
+              </label>
+              <label for="sys-price">USD per kWh
+                <input id="sys-price" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="0">
+              </label>
+            </div>
+            <div id="sys-projection" aria-live="polite" aria-atomic="true"></div>
+            <p class="sys-limit">Your rates apply to both workflows. The estimate adds a hypothetical per-call fee to gross GPU electricity. Use zero for any fee you do not pay. It excludes CPU power, other equipment, staffing and hosting. No provider prices or new inference runs are involved.</p>
+          </section>
+          <p class="footnote sys-source"><a href="./evidence/v5_systems.json" download>Download measured data ↓</a> &nbsp; · &nbsp; Estimates assume repeated passes with the same mix of tasks and no overlap.</p>
+        </div>
+      </section>
+      <aside class="endnote" aria-labelledby="methods">
+        <div>
+          <p class="eyebrow">Research use only</p>
+          <h2 id="methods">Where the evidence ends</h2>
+          <p>These forecasts test whether spatial patterns repeat across sampled tissue regions. They cannot establish cell signaling, treatment benefit or a diagnosis. This page displays recorded measurements and performs no live benchmarking.</p>
+        </div>
+        <div class="resources">
+          <a href="./?case=shap">Inspect an individual CRC case <span>→</span></a>
+          <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v5_results.md">Study methods and results <span>↗</span></a>
+          <a href="./evidence/v5_public.json" download>Download aggregate data <span>↓</span></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

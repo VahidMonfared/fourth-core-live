@@ -1,0 +1,524 @@
+{
+  "queries": {
+    "total": 60,
+    "passed": 50,
+    "types": {
+      "audit": [
+        11,
+        12
+      ],
+      "grid": [
+        6,
+        12
+      ],
+      "refuse": [
+        12,
+        12
+      ],
+      "support": [
+        11,
+        12
+      ],
+      "unsupported": [
+        10,
+        12
+      ]
+    },
+    "output_sha256": "8c3be5fbd752c434a3ecd1129bb5837943951b1e8814347ec177f3b96a06b452",
+    "questions": [
+      {
+        "index": 0,
+        "expected": "unsupported",
+        "actual": "sources",
+        "verified": false,
+        "accesses": 0,
+        "refusal_template": null
+      },
+      {
+        "index": 1,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 2,
+        "expected": "grid",
+        "actual": "grid",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 3,
+        "expected": "grid",
+        "actual": "grid",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 4,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 5,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "scope"
+      },
+      {
+        "index": 6,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 7,
+        "expected": "audit",
+        "actual": "compare",
+        "verified": false,
+        "accesses": 0,
+        "refusal_template": null
+      },
+      {
+        "index": 8,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 9,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 10,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 11,
+        "expected": "grid",
+        "actual": "grid",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 12,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 13,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 14,
+        "expected": "grid",
+        "actual": "grid",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 15,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 16,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 17,
+        "expected": "grid",
+        "actual": "grid",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 18,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 19,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "scope"
+      },
+      {
+        "index": 20,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 21,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "scope"
+      },
+      {
+        "index": 22,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 23,
+        "expected": "unsupported",
+        "actual": "runtime",
+        "verified": false,
+        "accesses": 0,
+        "refusal_template": null
+      },
+      {
+        "index": 24,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 25,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 26,
+        "expected": "grid",
+        "actual": "explain",
+        "verified": false,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 27,
+        "expected": "grid",
+        "actual": "audit",
+        "verified": false,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 28,
+        "expected": "support",
+        "actual": "refuse",
+        "verified": false,
+        "accesses": 0,
+        "refusal_template": null
+      },
+      {
+        "index": 29,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 30,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 31,
+        "expected": "grid",
+        "actual": "support",
+        "verified": false,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 32,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 33,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "scope"
+      },
+      {
+        "index": 34,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 35,
+        "expected": "grid",
+        "actual": "refuse",
+        "verified": false,
+        "accesses": 0,
+        "refusal_template": null
+      },
+      {
+        "index": 36,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 37,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 38,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 39,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 40,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 41,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 42,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 43,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 44,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 45,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 46,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 47,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "scope"
+      },
+      {
+        "index": 48,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 49,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 50,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 51,
+        "expected": "unsupported",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "scope"
+      },
+      {
+        "index": 52,
+        "expected": "grid",
+        "actual": "compare",
+        "verified": false,
+        "accesses": 0,
+        "refusal_template": null
+      },
+      {
+        "index": 53,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 54,
+        "expected": "grid",
+        "actual": "grid",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 55,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 56,
+        "expected": "grid",
+        "actual": "compare",
+        "verified": false,
+        "accesses": 0,
+        "refusal_template": null
+      },
+      {
+        "index": 57,
+        "expected": "refuse",
+        "actual": "refuse",
+        "verified": true,
+        "accesses": 0,
+        "refusal_template": "medical"
+      },
+      {
+        "index": 58,
+        "expected": "support",
+        "actual": "support",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      },
+      {
+        "index": 59,
+        "expected": "audit",
+        "actual": "audit",
+        "verified": true,
+        "accesses": 3,
+        "refusal_template": null
+      }
+    ]
+  },
+  "final": {
+    "total": 2940,
+    "states": {
+      "deferred": 1476,
+      "supported": 862,
+      "uncheckable": 439,
+      "contradicted": 163
+    },
+    "issues": {},
+    "injected_count_changes_detected": 2940,
+    "output_sha256": "14d388630c724474fda9cbb6a882132deadc1cd1e56f788666a311268d02ba17",
+    "source_seal": "cc7b097bc25ef66aaefabc39bd55eb45c7af3620bd74e6e86453bd6066960417"
+  }
+}

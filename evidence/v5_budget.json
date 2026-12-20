@@ -1,0 +1,4109 @@
+{
+  "seed": 184287,
+  "permutations": 10000,
+  "methods": {
+    "v5": "V5",
+    "v4": "V4",
+    "counts": "TONIC counts",
+    "plain": "Two-step logistic",
+    "xgb": "XGBoost",
+    "trees": "Extra Trees",
+    "bare": "V5 without context",
+    "tonic_logit": "TONIC logistic",
+    "tonic_xgb": "TONIC XGBoost"
+  },
+  "hashes": {
+    "docs/v5_plan.md": "6134071fbc4c93ee20b4d017c9614b6a6a5a368b2c48cd4c47b4339af0cb8369",
+    "scripts/v5_model.py": "46d642a49c5d49672a0a4f5e3302dd080373f861b08fa87cf02f076f8bf1306c",
+    "scripts/v5_data.py": "7d9a6c2d5eaaee9663da0a921996529bc39f54c987677e5c6c24ae850df21820",
+    "scripts/v5_eval.py": "d1ff7b0b9aeeee8077cdae73213e4540a4e32b51eaa2a30d60e773fd988ced50",
+    "scripts/graphs.py": "2e7bc4013901c92fd3145a087c96b0c2e2bdad773a8ada90887eb2350f6733ad",
+    "results/v4_model.json": "92426da4286fe9e8dfcbd96d64751cd7d9cb81e429f4daddfadf610bf4d5c0dc",
+    "results/v5_training.json": "6dcdf8891f1a16c92888539a50d1438545e26ff041afe1fa1639ff9682c7ee66",
+    "results/v5_model_1.json": "27fe00d98db938b1748069f2319a1d950bd65cbc58b4ed5079c327fdb220a7cc",
+    "results/v5_model_2.json": "5c8cf3f6427be72094845cf03b53a688155f15b27718dbf5966390af4bdae602",
+    "results/v5_model_3.json": "b88b3bade59df6a2bcede6f2f41ff2e19d75a6d8390b5c4ff4293d11449eb8d9",
+    "scripts/v4_eval.py": "268b28c5723261a79fdf97726e9db993d13bbc57961fa02d6ad7f31f57eafb2e",
+    "results/v5_external.json": "c16682a4a8ee6708d8d7f5ef11c20f9631a3f313a670ceedc7c8cfe34fa83635"
+  },
+  "design": "Exploratory. One budget per source and rotation. Fixed eight for donor shuffles.",
+  "tasks": {
+    "4": {
+      "nt": {
+        "people": 5,
+        "fields": 20,
+        "issued": 160,
+        "ceiling": {
+          "fixed": 137,
+          "shared": 149,
+          "short_fields": 8
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 103,
+              "wrong": 15,
+              "uncheckable": 42
+            },
+            "shared": {
+              "correct": 109,
+              "wrong": 15,
+              "uncheckable": 36
+            },
+            "gain": 6,
+            "moved": 15,
+            "added": {
+              "correct": 9,
+              "wrong": 2,
+              "uncheckable": 4
+            },
+            "removed": {
+              "correct": 3,
+              "wrong": 2,
+              "uncheckable": 10
+            },
+            "more_correct": 3,
+            "fewer_correct": 1,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 6,
+              "7": 3,
+              "8": 2,
+              "9": 3,
+              "10": 6
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 106,
+              "wrong": 14,
+              "uncheckable": 40
+            },
+            "shared": {
+              "correct": 107,
+              "wrong": 16,
+              "uncheckable": 37
+            },
+            "gain": 1,
+            "moved": 14,
+            "added": {
+              "correct": 5,
+              "wrong": 2,
+              "uncheckable": 7
+            },
+            "removed": {
+              "correct": 4,
+              "wrong": 0,
+              "uncheckable": 10
+            },
+            "more_correct": 1,
+            "fewer_correct": 2,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 5,
+              "7": 4,
+              "8": 3,
+              "9": 2,
+              "10": 6
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 96,
+              "wrong": 14,
+              "uncheckable": 50
+            },
+            "shared": {
+              "correct": 99,
+              "wrong": 16,
+              "uncheckable": 45
+            },
+            "gain": 3,
+            "moved": 11,
+            "added": {
+              "correct": 5,
+              "wrong": 2,
+              "uncheckable": 4
+            },
+            "removed": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 9
+            },
+            "more_correct": 2,
+            "fewer_correct": 2,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 4,
+              "7": 3,
+              "8": 5,
+              "9": 5,
+              "10": 3
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 108,
+              "wrong": 14,
+              "uncheckable": 38
+            },
+            "shared": {
+              "correct": 108,
+              "wrong": 16,
+              "uncheckable": 36
+            },
+            "gain": 0,
+            "moved": 15,
+            "added": {
+              "correct": 7,
+              "wrong": 3,
+              "uncheckable": 5
+            },
+            "removed": {
+              "correct": 7,
+              "wrong": 1,
+              "uncheckable": 7
+            },
+            "more_correct": 1,
+            "fewer_correct": 2,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 6,
+              "7": 3,
+              "8": 2,
+              "9": 3,
+              "10": 6
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 103,
+              "wrong": 16,
+              "uncheckable": 41
+            },
+            "shared": {
+              "correct": 105,
+              "wrong": 16,
+              "uncheckable": 39
+            },
+            "gain": 2,
+            "moved": 14,
+            "added": {
+              "correct": 8,
+              "wrong": 2,
+              "uncheckable": 4
+            },
+            "removed": {
+              "correct": 6,
+              "wrong": 2,
+              "uncheckable": 6
+            },
+            "more_correct": 2,
+            "fewer_correct": 3,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 5,
+              "7": 4,
+              "8": 3,
+              "9": 2,
+              "10": 6
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 108,
+              "wrong": 17,
+              "uncheckable": 35
+            },
+            "shared": {
+              "correct": 109,
+              "wrong": 16,
+              "uncheckable": 35
+            },
+            "gain": 1,
+            "moved": 13,
+            "added": {
+              "correct": 5,
+              "wrong": 3,
+              "uncheckable": 5
+            },
+            "removed": {
+              "correct": 4,
+              "wrong": 4,
+              "uncheckable": 5
+            },
+            "more_correct": 1,
+            "fewer_correct": 3,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 5,
+              "7": 3,
+              "8": 4,
+              "9": 3,
+              "10": 5
+            }
+          },
+          "tonic_logit": {
+            "fixed": {
+              "correct": 109,
+              "wrong": 15,
+              "uncheckable": 36
+            },
+            "shared": {
+              "correct": 109,
+              "wrong": 15,
+              "uncheckable": 36
+            },
+            "gain": 0,
+            "moved": 13,
+            "added": {
+              "correct": 5,
+              "wrong": 2,
+              "uncheckable": 6
+            },
+            "removed": {
+              "correct": 5,
+              "wrong": 2,
+              "uncheckable": 6
+            },
+            "more_correct": 2,
+            "fewer_correct": 2,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 5,
+              "7": 3,
+              "8": 4,
+              "9": 3,
+              "10": 5
+            }
+          },
+          "tonic_xgb": {
+            "fixed": {
+              "correct": 99,
+              "wrong": 19,
+              "uncheckable": 42
+            },
+            "shared": {
+              "correct": 103,
+              "wrong": 20,
+              "uncheckable": 37
+            },
+            "gain": 4,
+            "moved": 11,
+            "added": {
+              "correct": 7,
+              "wrong": 2,
+              "uncheckable": 2
+            },
+            "removed": {
+              "correct": 3,
+              "wrong": 1,
+              "uncheckable": 7
+            },
+            "more_correct": 2,
+            "fewer_correct": 2,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 4,
+              "7": 3,
+              "8": 6,
+              "9": 3,
+              "10": 4
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 104,
+              "wrong": 16,
+              "uncheckable": 40
+            },
+            "shared": {
+              "correct": 107,
+              "wrong": 15,
+              "uncheckable": 38
+            },
+            "gain": 3,
+            "moved": 15,
+            "added": {
+              "correct": 7,
+              "wrong": 2,
+              "uncheckable": 6
+            },
+            "removed": {
+              "correct": 4,
+              "wrong": 3,
+              "uncheckable": 8
+            },
+            "more_correct": 2,
+            "fewer_correct": 1,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 7,
+              "7": 1,
+              "8": 2,
+              "9": 5,
+              "10": 5
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 103,
+          "exact_mean": 87.8,
+          "simulated_mean": 87.9703,
+          "gain_points": 9.500000000000002,
+          "central95": [
+            75,
+            105
+          ],
+          "at_least_observed": 607,
+          "histogram": {
+            "73": 77,
+            "74": 166,
+            "75": 82,
+            "76": 156,
+            "77": 575,
+            "78": 228,
+            "79": 260,
+            "80": 500,
+            "81": 488,
+            "82": 666,
+            "83": 332,
+            "84": 512,
+            "85": 778,
+            "86": 406,
+            "87": 434,
+            "88": 170,
+            "89": 329,
+            "90": 677,
+            "91": 421,
+            "92": 168,
+            "94": 161,
+            "96": 350,
+            "99": 83,
+            "100": 531,
+            "101": 521,
+            "102": 322,
+            "103": 252,
+            "105": 355
+          }
+        }
+      },
+      "crc": {
+        "people": 14,
+        "fields": 56,
+        "issued": 448,
+        "ceiling": {
+          "fixed": 446,
+          "shared": 448,
+          "short_fields": 1
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 426,
+              "wrong": 11,
+              "uncheckable": 11
+            },
+            "shared": {
+              "correct": 426,
+              "wrong": 13,
+              "uncheckable": 9
+            },
+            "gain": 0,
+            "moved": 38,
+            "added": {
+              "correct": 33,
+              "wrong": 3,
+              "uncheckable": 2
+            },
+            "removed": {
+              "correct": 33,
+              "wrong": 1,
+              "uncheckable": 4
+            },
+            "more_correct": 6,
+            "fewer_correct": 6,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 18,
+              "7": 2,
+              "8": 6,
+              "9": 22,
+              "10": 8
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 419,
+              "wrong": 15,
+              "uncheckable": 14
+            },
+            "shared": {
+              "correct": 421,
+              "wrong": 13,
+              "uncheckable": 14
+            },
+            "gain": 2,
+            "moved": 27,
+            "added": {
+              "correct": 25,
+              "wrong": 1,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 23,
+              "wrong": 3,
+              "uncheckable": 1
+            },
+            "more_correct": 9,
+            "fewer_correct": 5,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 11,
+              "7": 5,
+              "8": 13,
+              "9": 27,
+              "10": 0
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 418,
+              "wrong": 17,
+              "uncheckable": 13
+            },
+            "shared": {
+              "correct": 413,
+              "wrong": 22,
+              "uncheckable": 13
+            },
+            "gain": -5,
+            "moved": 29,
+            "added": {
+              "correct": 23,
+              "wrong": 5,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 28,
+              "wrong": 0,
+              "uncheckable": 1
+            },
+            "more_correct": 7,
+            "fewer_correct": 7,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 9,
+              "7": 11,
+              "8": 16,
+              "9": 11,
+              "10": 9
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 425,
+              "wrong": 11,
+              "uncheckable": 12
+            },
+            "shared": {
+              "correct": 426,
+              "wrong": 12,
+              "uncheckable": 10
+            },
+            "gain": 1,
+            "moved": 35,
+            "added": {
+              "correct": 32,
+              "wrong": 2,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 31,
+              "wrong": 1,
+              "uncheckable": 3
+            },
+            "more_correct": 7,
+            "fewer_correct": 6,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 14,
+              "7": 7,
+              "8": 8,
+              "9": 19,
+              "10": 8
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 419,
+              "wrong": 18,
+              "uncheckable": 11
+            },
+            "shared": {
+              "correct": 421,
+              "wrong": 19,
+              "uncheckable": 8
+            },
+            "gain": 2,
+            "moved": 40,
+            "added": {
+              "correct": 34,
+              "wrong": 5,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 32,
+              "wrong": 4,
+              "uncheckable": 4
+            },
+            "more_correct": 7,
+            "fewer_correct": 6,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 17,
+              "7": 6,
+              "8": 7,
+              "9": 12,
+              "10": 14
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 419,
+              "wrong": 14,
+              "uncheckable": 15
+            },
+            "shared": {
+              "correct": 427,
+              "wrong": 12,
+              "uncheckable": 9
+            },
+            "gain": 8,
+            "moved": 38,
+            "added": {
+              "correct": 36,
+              "wrong": 2,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 28,
+              "wrong": 4,
+              "uncheckable": 6
+            },
+            "more_correct": 7,
+            "fewer_correct": 6,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 15,
+              "7": 8,
+              "8": 9,
+              "9": 10,
+              "10": 14
+            }
+          },
+          "tonic_logit": {
+            "fixed": {
+              "correct": 421,
+              "wrong": 15,
+              "uncheckable": 12
+            },
+            "shared": {
+              "correct": 426,
+              "wrong": 14,
+              "uncheckable": 8
+            },
+            "gain": 5,
+            "moved": 40,
+            "added": {
+              "correct": 36,
+              "wrong": 3,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 31,
+              "wrong": 4,
+              "uncheckable": 5
+            },
+            "more_correct": 6,
+            "fewer_correct": 7,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 15,
+              "7": 10,
+              "8": 5,
+              "9": 12,
+              "10": 14
+            }
+          },
+          "tonic_xgb": {
+            "fixed": {
+              "correct": 418,
+              "wrong": 23,
+              "uncheckable": 7
+            },
+            "shared": {
+              "correct": 424,
+              "wrong": 17,
+              "uncheckable": 7
+            },
+            "gain": 6,
+            "moved": 44,
+            "added": {
+              "correct": 40,
+              "wrong": 3,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 34,
+              "wrong": 9,
+              "uncheckable": 1
+            },
+            "more_correct": 6,
+            "fewer_correct": 7,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 19,
+              "7": 6,
+              "8": 5,
+              "9": 8,
+              "10": 18
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 425,
+              "wrong": 11,
+              "uncheckable": 12
+            },
+            "shared": {
+              "correct": 426,
+              "wrong": 12,
+              "uncheckable": 10
+            },
+            "gain": 1,
+            "moved": 31,
+            "added": {
+              "correct": 28,
+              "wrong": 2,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 27,
+              "wrong": 1,
+              "uncheckable": 3
+            },
+            "more_correct": 7,
+            "fewer_correct": 6,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 14,
+              "7": 3,
+              "8": 12,
+              "9": 23,
+              "10": 4
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 426,
+          "exact_mean": 410.14285714285717,
+          "simulated_mean": 410.1943,
+          "gain_points": 3.539540816326525,
+          "central95": [
+            404,
+            418
+          ],
+          "at_least_observed": 0,
+          "histogram": {
+            "401": 2,
+            "402": 22,
+            "403": 65,
+            "404": 197,
+            "405": 388,
+            "406": 627,
+            "407": 927,
+            "408": 1170,
+            "409": 1288,
+            "410": 1179,
+            "411": 1042,
+            "412": 794,
+            "413": 643,
+            "414": 470,
+            "415": 342,
+            "416": 263,
+            "417": 204,
+            "418": 156,
+            "419": 101,
+            "420": 49,
+            "421": 40,
+            "422": 18,
+            "423": 10,
+            "424": 2,
+            "425": 1
+          }
+        }
+      },
+      "spain": {
+        "people": 6,
+        "fields": 24,
+        "issued": 192,
+        "ceiling": {
+          "fixed": 161,
+          "shared": 178,
+          "short_fields": 12
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 134,
+              "wrong": 13,
+              "uncheckable": 45
+            },
+            "shared": {
+              "correct": 136,
+              "wrong": 14,
+              "uncheckable": 42
+            },
+            "gain": 2,
+            "moved": 18,
+            "added": {
+              "correct": 8,
+              "wrong": 2,
+              "uncheckable": 8
+            },
+            "removed": {
+              "correct": 6,
+              "wrong": 1,
+              "uncheckable": 11
+            },
+            "more_correct": 2,
+            "fewer_correct": 3,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 7,
+              "7": 4,
+              "8": 3,
+              "9": 2,
+              "10": 8
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 131,
+              "wrong": 12,
+              "uncheckable": 49
+            },
+            "shared": {
+              "correct": 136,
+              "wrong": 13,
+              "uncheckable": 43
+            },
+            "gain": 5,
+            "moved": 17,
+            "added": {
+              "correct": 6,
+              "wrong": 2,
+              "uncheckable": 9
+            },
+            "removed": {
+              "correct": 1,
+              "wrong": 1,
+              "uncheckable": 15
+            },
+            "more_correct": 3,
+            "fewer_correct": 1,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 8,
+              "7": 1,
+              "8": 4,
+              "9": 5,
+              "10": 6
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 132,
+              "wrong": 12,
+              "uncheckable": 48
+            },
+            "shared": {
+              "correct": 140,
+              "wrong": 11,
+              "uncheckable": 41
+            },
+            "gain": 8,
+            "moved": 17,
+            "added": {
+              "correct": 8,
+              "wrong": 1,
+              "uncheckable": 8
+            },
+            "removed": {
+              "correct": 0,
+              "wrong": 2,
+              "uncheckable": 15
+            },
+            "more_correct": 2,
+            "fewer_correct": 0,
+            "unchanged": 4,
+            "fields_by_slots": {
+              "6": 8,
+              "7": 1,
+              "8": 4,
+              "9": 5,
+              "10": 6
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 132,
+              "wrong": 14,
+              "uncheckable": 46
+            },
+            "shared": {
+              "correct": 140,
+              "wrong": 12,
+              "uncheckable": 40
+            },
+            "gain": 8,
+            "moved": 17,
+            "added": {
+              "correct": 9,
+              "wrong": 0,
+              "uncheckable": 8
+            },
+            "removed": {
+              "correct": 1,
+              "wrong": 2,
+              "uncheckable": 14
+            },
+            "more_correct": 2,
+            "fewer_correct": 1,
+            "unchanged": 3,
+            "fields_by_slots": {
+              "6": 8,
+              "7": 1,
+              "8": 5,
+              "9": 3,
+              "10": 7
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 132,
+              "wrong": 17,
+              "uncheckable": 43
+            },
+            "shared": {
+              "correct": 137,
+              "wrong": 15,
+              "uncheckable": 40
+            },
+            "gain": 5,
+            "moved": 18,
+            "added": {
+              "correct": 9,
+              "wrong": 0,
+              "uncheckable": 9
+            },
+            "removed": {
+              "correct": 4,
+              "wrong": 2,
+              "uncheckable": 12
+            },
+            "more_correct": 3,
+            "fewer_correct": 3,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 8,
+              "7": 2,
+              "8": 4,
+              "9": 2,
+              "10": 8
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 130,
+              "wrong": 14,
+              "uncheckable": 48
+            },
+            "shared": {
+              "correct": 138,
+              "wrong": 11,
+              "uncheckable": 43
+            },
+            "gain": 8,
+            "moved": 17,
+            "added": {
+              "correct": 10,
+              "wrong": 0,
+              "uncheckable": 7
+            },
+            "removed": {
+              "correct": 2,
+              "wrong": 3,
+              "uncheckable": 12
+            },
+            "more_correct": 3,
+            "fewer_correct": 2,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 7,
+              "7": 3,
+              "8": 4,
+              "9": 3,
+              "10": 7
+            }
+          },
+          "tonic_logit": {
+            "fixed": {
+              "correct": 131,
+              "wrong": 16,
+              "uncheckable": 45
+            },
+            "shared": {
+              "correct": 138,
+              "wrong": 14,
+              "uncheckable": 40
+            },
+            "gain": 7,
+            "moved": 15,
+            "added": {
+              "correct": 9,
+              "wrong": 0,
+              "uncheckable": 6
+            },
+            "removed": {
+              "correct": 2,
+              "wrong": 2,
+              "uncheckable": 11
+            },
+            "more_correct": 3,
+            "fewer_correct": 2,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 6,
+              "7": 3,
+              "8": 4,
+              "9": 7,
+              "10": 4
+            }
+          },
+          "tonic_xgb": {
+            "fixed": {
+              "correct": 127,
+              "wrong": 18,
+              "uncheckable": 47
+            },
+            "shared": {
+              "correct": 130,
+              "wrong": 14,
+              "uncheckable": 48
+            },
+            "gain": 3,
+            "moved": 13,
+            "added": {
+              "correct": 5,
+              "wrong": 0,
+              "uncheckable": 8
+            },
+            "removed": {
+              "correct": 2,
+              "wrong": 4,
+              "uncheckable": 7
+            },
+            "more_correct": 2,
+            "fewer_correct": 2,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 4,
+              "7": 5,
+              "8": 6,
+              "9": 5,
+              "10": 4
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 133,
+              "wrong": 12,
+              "uncheckable": 47
+            },
+            "shared": {
+              "correct": 137,
+              "wrong": 15,
+              "uncheckable": 40
+            },
+            "gain": 4,
+            "moved": 19,
+            "added": {
+              "correct": 9,
+              "wrong": 3,
+              "uncheckable": 7
+            },
+            "removed": {
+              "correct": 5,
+              "wrong": 0,
+              "uncheckable": 14
+            },
+            "more_correct": 2,
+            "fewer_correct": 3,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 8,
+              "7": 3,
+              "8": 2,
+              "9": 3,
+              "10": 8
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 134,
+          "exact_mean": 134.33333333333334,
+          "simulated_mean": 134.3064,
+          "gain_points": -0.17361111111111605,
+          "central95": [
+            129,
+            139
+          ],
+          "at_least_observed": 6112,
+          "histogram": {
+            "126": 8,
+            "127": 62,
+            "128": 92,
+            "129": 341,
+            "130": 558,
+            "131": 788,
+            "132": 951,
+            "133": 1088,
+            "134": 1188,
+            "135": 1115,
+            "136": 1108,
+            "137": 1273,
+            "138": 982,
+            "139": 349,
+            "140": 97
+          }
+        }
+      },
+      "all": {
+        "people": 25,
+        "fields": 100,
+        "issued": 800,
+        "ceiling": {
+          "fixed": 744,
+          "shared": 775,
+          "short_fields": 21
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 663,
+              "wrong": 39,
+              "uncheckable": 98
+            },
+            "shared": {
+              "correct": 671,
+              "wrong": 42,
+              "uncheckable": 87
+            },
+            "gain": 8,
+            "moved": 71,
+            "added": {
+              "correct": 50,
+              "wrong": 7,
+              "uncheckable": 14
+            },
+            "removed": {
+              "correct": 42,
+              "wrong": 4,
+              "uncheckable": 25
+            },
+            "more_correct": 11,
+            "fewer_correct": 10,
+            "unchanged": 4,
+            "fields_by_slots": {
+              "6": 31,
+              "7": 9,
+              "8": 11,
+              "9": 27,
+              "10": 22
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 656,
+              "wrong": 41,
+              "uncheckable": 103
+            },
+            "shared": {
+              "correct": 664,
+              "wrong": 42,
+              "uncheckable": 94
+            },
+            "gain": 8,
+            "moved": 58,
+            "added": {
+              "correct": 36,
+              "wrong": 5,
+              "uncheckable": 17
+            },
+            "removed": {
+              "correct": 28,
+              "wrong": 4,
+              "uncheckable": 26
+            },
+            "more_correct": 13,
+            "fewer_correct": 8,
+            "unchanged": 4,
+            "fields_by_slots": {
+              "6": 24,
+              "7": 10,
+              "8": 20,
+              "9": 34,
+              "10": 12
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 646,
+              "wrong": 43,
+              "uncheckable": 111
+            },
+            "shared": {
+              "correct": 652,
+              "wrong": 49,
+              "uncheckable": 99
+            },
+            "gain": 6,
+            "moved": 57,
+            "added": {
+              "correct": 36,
+              "wrong": 8,
+              "uncheckable": 13
+            },
+            "removed": {
+              "correct": 30,
+              "wrong": 2,
+              "uncheckable": 25
+            },
+            "more_correct": 11,
+            "fewer_correct": 9,
+            "unchanged": 5,
+            "fields_by_slots": {
+              "6": 21,
+              "7": 15,
+              "8": 25,
+              "9": 21,
+              "10": 18
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 665,
+              "wrong": 39,
+              "uncheckable": 96
+            },
+            "shared": {
+              "correct": 674,
+              "wrong": 40,
+              "uncheckable": 86
+            },
+            "gain": 9,
+            "moved": 67,
+            "added": {
+              "correct": 48,
+              "wrong": 5,
+              "uncheckable": 14
+            },
+            "removed": {
+              "correct": 39,
+              "wrong": 4,
+              "uncheckable": 24
+            },
+            "more_correct": 10,
+            "fewer_correct": 9,
+            "unchanged": 6,
+            "fields_by_slots": {
+              "6": 28,
+              "7": 11,
+              "8": 15,
+              "9": 25,
+              "10": 21
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 654,
+              "wrong": 51,
+              "uncheckable": 95
+            },
+            "shared": {
+              "correct": 663,
+              "wrong": 50,
+              "uncheckable": 87
+            },
+            "gain": 9,
+            "moved": 72,
+            "added": {
+              "correct": 51,
+              "wrong": 7,
+              "uncheckable": 14
+            },
+            "removed": {
+              "correct": 42,
+              "wrong": 8,
+              "uncheckable": 22
+            },
+            "more_correct": 12,
+            "fewer_correct": 12,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 30,
+              "7": 12,
+              "8": 14,
+              "9": 16,
+              "10": 28
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 657,
+              "wrong": 45,
+              "uncheckable": 98
+            },
+            "shared": {
+              "correct": 674,
+              "wrong": 39,
+              "uncheckable": 87
+            },
+            "gain": 17,
+            "moved": 68,
+            "added": {
+              "correct": 51,
+              "wrong": 5,
+              "uncheckable": 12
+            },
+            "removed": {
+              "correct": 34,
+              "wrong": 11,
+              "uncheckable": 23
+            },
+            "more_correct": 11,
+            "fewer_correct": 11,
+            "unchanged": 3,
+            "fields_by_slots": {
+              "6": 27,
+              "7": 14,
+              "8": 17,
+              "9": 16,
+              "10": 26
+            }
+          },
+          "tonic_logit": {
+            "fixed": {
+              "correct": 661,
+              "wrong": 46,
+              "uncheckable": 93
+            },
+            "shared": {
+              "correct": 673,
+              "wrong": 43,
+              "uncheckable": 84
+            },
+            "gain": 12,
+            "moved": 68,
+            "added": {
+              "correct": 50,
+              "wrong": 5,
+              "uncheckable": 13
+            },
+            "removed": {
+              "correct": 38,
+              "wrong": 8,
+              "uncheckable": 22
+            },
+            "more_correct": 11,
+            "fewer_correct": 11,
+            "unchanged": 3,
+            "fields_by_slots": {
+              "6": 26,
+              "7": 16,
+              "8": 13,
+              "9": 22,
+              "10": 23
+            }
+          },
+          "tonic_xgb": {
+            "fixed": {
+              "correct": 644,
+              "wrong": 60,
+              "uncheckable": 96
+            },
+            "shared": {
+              "correct": 657,
+              "wrong": 51,
+              "uncheckable": 92
+            },
+            "gain": 13,
+            "moved": 68,
+            "added": {
+              "correct": 52,
+              "wrong": 5,
+              "uncheckable": 11
+            },
+            "removed": {
+              "correct": 39,
+              "wrong": 14,
+              "uncheckable": 15
+            },
+            "more_correct": 10,
+            "fewer_correct": 11,
+            "unchanged": 4,
+            "fields_by_slots": {
+              "6": 27,
+              "7": 14,
+              "8": 17,
+              "9": 16,
+              "10": 26
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 662,
+              "wrong": 39,
+              "uncheckable": 99
+            },
+            "shared": {
+              "correct": 670,
+              "wrong": 42,
+              "uncheckable": 88
+            },
+            "gain": 8,
+            "moved": 65,
+            "added": {
+              "correct": 44,
+              "wrong": 7,
+              "uncheckable": 14
+            },
+            "removed": {
+              "correct": 36,
+              "wrong": 4,
+              "uncheckable": 25
+            },
+            "more_correct": 11,
+            "fewer_correct": 10,
+            "unchanged": 4,
+            "fields_by_slots": {
+              "6": 29,
+              "7": 7,
+              "8": 16,
+              "9": 31,
+              "10": 17
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 663,
+          "exact_mean": 632.2761904761905,
+          "simulated_mean": 632.471,
+          "gain_points": 3.8404761904761813,
+          "central95": [
+            616,
+            652
+          ],
+          "at_least_observed": 3,
+          "histogram": {
+            "606": 1,
+            "608": 2,
+            "609": 4,
+            "610": 8,
+            "611": 7,
+            "612": 22,
+            "613": 29,
+            "614": 47,
+            "615": 62,
+            "616": 104,
+            "617": 97,
+            "618": 152,
+            "619": 180,
+            "620": 224,
+            "621": 290,
+            "622": 305,
+            "623": 314,
+            "624": 415,
+            "625": 411,
+            "626": 405,
+            "627": 409,
+            "628": 422,
+            "629": 414,
+            "630": 421,
+            "631": 381,
+            "632": 408,
+            "633": 318,
+            "634": 350,
+            "635": 313,
+            "636": 290,
+            "637": 267,
+            "638": 226,
+            "639": 212,
+            "640": 241,
+            "641": 211,
+            "642": 199,
+            "643": 189,
+            "644": 207,
+            "645": 195,
+            "646": 189,
+            "647": 190,
+            "648": 186,
+            "649": 150,
+            "650": 123,
+            "651": 93,
+            "652": 92,
+            "653": 60,
+            "654": 53,
+            "655": 34,
+            "656": 28,
+            "657": 18,
+            "658": 16,
+            "659": 6,
+            "660": 3,
+            "661": 2,
+            "662": 2,
+            "663": 1,
+            "664": 1,
+            "665": 1
+          }
+        }
+      }
+    },
+    "3": {
+      "nt": {
+        "people": 112,
+        "fields": 336,
+        "issued": 2688,
+        "ceiling": {
+          "fixed": 2505,
+          "shared": 2636,
+          "short_fields": 84
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 2252,
+              "wrong": 117,
+              "uncheckable": 319
+            },
+            "shared": {
+              "correct": 2289,
+              "wrong": 114,
+              "uncheckable": 285
+            },
+            "gain": 37,
+            "moved": 235,
+            "added": {
+              "correct": 152,
+              "wrong": 31,
+              "uncheckable": 52
+            },
+            "removed": {
+              "correct": 115,
+              "wrong": 34,
+              "uncheckable": 86
+            },
+            "more_correct": 48,
+            "fewer_correct": 49,
+            "unchanged": 15,
+            "fields_by_slots": {
+              "6": 101,
+              "7": 33,
+              "8": 40,
+              "9": 89,
+              "10": 73
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 2247,
+              "wrong": 133,
+              "uncheckable": 308
+            },
+            "shared": {
+              "correct": 2302,
+              "wrong": 138,
+              "uncheckable": 248
+            },
+            "gain": 55,
+            "moved": 246,
+            "added": {
+              "correct": 172,
+              "wrong": 29,
+              "uncheckable": 45
+            },
+            "removed": {
+              "correct": 117,
+              "wrong": 24,
+              "uncheckable": 105
+            },
+            "more_correct": 44,
+            "fewer_correct": 47,
+            "unchanged": 21,
+            "fields_by_slots": {
+              "6": 103,
+              "7": 40,
+              "8": 38,
+              "9": 64,
+              "10": 91
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 2207,
+              "wrong": 120,
+              "uncheckable": 361
+            },
+            "shared": {
+              "correct": 2254,
+              "wrong": 140,
+              "uncheckable": 294
+            },
+            "gain": 47,
+            "moved": 211,
+            "added": {
+              "correct": 141,
+              "wrong": 32,
+              "uncheckable": 38
+            },
+            "removed": {
+              "correct": 94,
+              "wrong": 12,
+              "uncheckable": 105
+            },
+            "more_correct": 46,
+            "fewer_correct": 42,
+            "unchanged": 24,
+            "fields_by_slots": {
+              "6": 83,
+              "7": 45,
+              "8": 56,
+              "9": 93,
+              "10": 59
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 2256,
+              "wrong": 130,
+              "uncheckable": 302
+            },
+            "shared": {
+              "correct": 2282,
+              "wrong": 133,
+              "uncheckable": 273
+            },
+            "gain": 26,
+            "moved": 236,
+            "added": {
+              "correct": 139,
+              "wrong": 38,
+              "uncheckable": 59
+            },
+            "removed": {
+              "correct": 113,
+              "wrong": 35,
+              "uncheckable": 88
+            },
+            "more_correct": 44,
+            "fewer_correct": 52,
+            "unchanged": 16,
+            "fields_by_slots": {
+              "6": 100,
+              "7": 36,
+              "8": 45,
+              "9": 74,
+              "10": 81
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 2263,
+              "wrong": 130,
+              "uncheckable": 295
+            },
+            "shared": {
+              "correct": 2288,
+              "wrong": 140,
+              "uncheckable": 260
+            },
+            "gain": 25,
+            "moved": 262,
+            "added": {
+              "correct": 165,
+              "wrong": 45,
+              "uncheckable": 52
+            },
+            "removed": {
+              "correct": 140,
+              "wrong": 35,
+              "uncheckable": 87
+            },
+            "more_correct": 44,
+            "fewer_correct": 52,
+            "unchanged": 16,
+            "fields_by_slots": {
+              "6": 117,
+              "7": 28,
+              "8": 36,
+              "9": 48,
+              "10": 107
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 2243,
+              "wrong": 127,
+              "uncheckable": 318
+            },
+            "shared": {
+              "correct": 2280,
+              "wrong": 120,
+              "uncheckable": 288
+            },
+            "gain": 37,
+            "moved": 228,
+            "added": {
+              "correct": 150,
+              "wrong": 31,
+              "uncheckable": 47
+            },
+            "removed": {
+              "correct": 113,
+              "wrong": 38,
+              "uncheckable": 77
+            },
+            "more_correct": 46,
+            "fewer_correct": 48,
+            "unchanged": 18,
+            "fields_by_slots": {
+              "6": 96,
+              "7": 36,
+              "8": 55,
+              "9": 70,
+              "10": 79
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 2259,
+              "wrong": 124,
+              "uncheckable": 305
+            },
+            "shared": {
+              "correct": 2293,
+              "wrong": 134,
+              "uncheckable": 261
+            },
+            "gain": 34,
+            "moved": 241,
+            "added": {
+              "correct": 150,
+              "wrong": 35,
+              "uncheckable": 56
+            },
+            "removed": {
+              "correct": 116,
+              "wrong": 25,
+              "uncheckable": 100
+            },
+            "more_correct": 45,
+            "fewer_correct": 52,
+            "unchanged": 15,
+            "fields_by_slots": {
+              "6": 103,
+              "7": 35,
+              "8": 39,
+              "9": 77,
+              "10": 82
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 2252,
+          "exact_mean": 2122.625,
+          "simulated_mean": 2122.667,
+          "gain_points": 4.813058035714286,
+          "central95": [
+            2096,
+            2149
+          ],
+          "at_least_observed": 0,
+          "histogram": {
+            "2073": 1,
+            "2079": 1,
+            "2080": 1,
+            "2081": 3,
+            "2082": 2,
+            "2083": 3,
+            "2084": 4,
+            "2085": 4,
+            "2086": 11,
+            "2087": 5,
+            "2088": 15,
+            "2089": 14,
+            "2090": 13,
+            "2091": 18,
+            "2092": 28,
+            "2093": 24,
+            "2094": 28,
+            "2095": 37,
+            "2096": 40,
+            "2097": 59,
+            "2098": 61,
+            "2099": 61,
+            "2100": 62,
+            "2101": 90,
+            "2102": 105,
+            "2103": 109,
+            "2104": 125,
+            "2105": 109,
+            "2106": 158,
+            "2107": 159,
+            "2108": 150,
+            "2109": 145,
+            "2110": 210,
+            "2111": 216,
+            "2112": 223,
+            "2113": 225,
+            "2114": 246,
+            "2115": 243,
+            "2116": 259,
+            "2117": 246,
+            "2118": 279,
+            "2119": 301,
+            "2120": 298,
+            "2121": 305,
+            "2122": 305,
+            "2123": 310,
+            "2124": 297,
+            "2125": 276,
+            "2126": 270,
+            "2127": 263,
+            "2128": 248,
+            "2129": 257,
+            "2130": 242,
+            "2131": 247,
+            "2132": 225,
+            "2133": 222,
+            "2134": 207,
+            "2135": 195,
+            "2136": 174,
+            "2137": 164,
+            "2138": 161,
+            "2139": 145,
+            "2140": 140,
+            "2141": 120,
+            "2142": 109,
+            "2143": 105,
+            "2144": 69,
+            "2145": 67,
+            "2146": 66,
+            "2147": 70,
+            "2148": 57,
+            "2149": 56,
+            "2150": 37,
+            "2151": 30,
+            "2152": 22,
+            "2153": 24,
+            "2154": 27,
+            "2155": 16,
+            "2156": 14,
+            "2157": 14,
+            "2158": 8,
+            "2159": 10,
+            "2160": 9,
+            "2161": 3,
+            "2162": 9,
+            "2163": 1,
+            "2164": 2,
+            "2165": 4,
+            "2167": 1,
+            "2169": 2,
+            "2170": 1,
+            "2176": 1,
+            "2178": 1,
+            "2182": 1
+          }
+        }
+      },
+      "crc": {
+        "people": 19,
+        "fields": 57,
+        "issued": 456,
+        "ceiling": {
+          "fixed": 456,
+          "shared": 456,
+          "short_fields": 0
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 439,
+              "wrong": 9,
+              "uncheckable": 8
+            },
+            "shared": {
+              "correct": 443,
+              "wrong": 7,
+              "uncheckable": 6
+            },
+            "gain": 4,
+            "moved": 27,
+            "added": {
+              "correct": 27,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 23,
+              "wrong": 2,
+              "uncheckable": 2
+            },
+            "more_correct": 9,
+            "fewer_correct": 5,
+            "unchanged": 5,
+            "fields_by_slots": {
+              "6": 12,
+              "7": 3,
+              "8": 18,
+              "9": 21,
+              "10": 3
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 443,
+              "wrong": 8,
+              "uncheckable": 5
+            },
+            "shared": {
+              "correct": 444,
+              "wrong": 6,
+              "uncheckable": 6
+            },
+            "gain": 1,
+            "moved": 22,
+            "added": {
+              "correct": 21,
+              "wrong": 0,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 20,
+              "wrong": 2,
+              "uncheckable": 0
+            },
+            "more_correct": 10,
+            "fewer_correct": 5,
+            "unchanged": 4,
+            "fields_by_slots": {
+              "6": 10,
+              "7": 2,
+              "8": 23,
+              "9": 22,
+              "10": 0
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 442,
+              "wrong": 9,
+              "uncheckable": 5
+            },
+            "shared": {
+              "correct": 441,
+              "wrong": 10,
+              "uncheckable": 5
+            },
+            "gain": -1,
+            "moved": 18,
+            "added": {
+              "correct": 15,
+              "wrong": 3,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 16,
+              "wrong": 2,
+              "uncheckable": 0
+            },
+            "more_correct": 5,
+            "fewer_correct": 5,
+            "unchanged": 9,
+            "fields_by_slots": {
+              "6": 6,
+              "7": 6,
+              "8": 27,
+              "9": 18,
+              "10": 0
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 442,
+              "wrong": 6,
+              "uncheckable": 8
+            },
+            "shared": {
+              "correct": 445,
+              "wrong": 5,
+              "uncheckable": 6
+            },
+            "gain": 3,
+            "moved": 27,
+            "added": {
+              "correct": 27,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 24,
+              "wrong": 1,
+              "uncheckable": 2
+            },
+            "more_correct": 9,
+            "fewer_correct": 7,
+            "unchanged": 3,
+            "fields_by_slots": {
+              "6": 12,
+              "7": 3,
+              "8": 19,
+              "9": 19,
+              "10": 4
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 442,
+              "wrong": 7,
+              "uncheckable": 7
+            },
+            "shared": {
+              "correct": 440,
+              "wrong": 9,
+              "uncheckable": 7
+            },
+            "gain": -2,
+            "moved": 30,
+            "added": {
+              "correct": 27,
+              "wrong": 2,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 29,
+              "wrong": 0,
+              "uncheckable": 1
+            },
+            "more_correct": 10,
+            "fewer_correct": 7,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 13,
+              "7": 4,
+              "8": 15,
+              "9": 20,
+              "10": 5
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 438,
+              "wrong": 11,
+              "uncheckable": 7
+            },
+            "shared": {
+              "correct": 443,
+              "wrong": 7,
+              "uncheckable": 6
+            },
+            "gain": 5,
+            "moved": 36,
+            "added": {
+              "correct": 35,
+              "wrong": 0,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 30,
+              "wrong": 4,
+              "uncheckable": 2
+            },
+            "more_correct": 10,
+            "fewer_correct": 9,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 15,
+              "7": 6,
+              "8": 14,
+              "9": 8,
+              "10": 14
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 442,
+              "wrong": 6,
+              "uncheckable": 8
+            },
+            "shared": {
+              "correct": 445,
+              "wrong": 5,
+              "uncheckable": 6
+            },
+            "gain": 3,
+            "moved": 26,
+            "added": {
+              "correct": 26,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 23,
+              "wrong": 1,
+              "uncheckable": 2
+            },
+            "more_correct": 10,
+            "fewer_correct": 6,
+            "unchanged": 3,
+            "fields_by_slots": {
+              "6": 12,
+              "7": 2,
+              "8": 20,
+              "9": 20,
+              "10": 3
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 439,
+          "exact_mean": 435.05263157894734,
+          "simulated_mean": 435.0793,
+          "gain_points": 0.8656509695290918,
+          "central95": [
+            429,
+            440
+          ],
+          "at_least_observed": 1053,
+          "histogram": {
+            "424": 1,
+            "425": 4,
+            "426": 7,
+            "427": 33,
+            "428": 66,
+            "429": 152,
+            "430": 254,
+            "431": 409,
+            "432": 686,
+            "433": 1068,
+            "434": 1439,
+            "435": 1565,
+            "436": 1362,
+            "437": 1097,
+            "438": 804,
+            "439": 523,
+            "440": 289,
+            "441": 146,
+            "442": 62,
+            "443": 29,
+            "444": 3,
+            "445": 1
+          }
+        }
+      },
+      "all": {
+        "people": 131,
+        "fields": 393,
+        "issued": 3144,
+        "ceiling": {
+          "fixed": 2961,
+          "shared": 3092,
+          "short_fields": 84
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 2691,
+              "wrong": 126,
+              "uncheckable": 327
+            },
+            "shared": {
+              "correct": 2732,
+              "wrong": 121,
+              "uncheckable": 291
+            },
+            "gain": 41,
+            "moved": 262,
+            "added": {
+              "correct": 179,
+              "wrong": 31,
+              "uncheckable": 52
+            },
+            "removed": {
+              "correct": 138,
+              "wrong": 36,
+              "uncheckable": 88
+            },
+            "more_correct": 57,
+            "fewer_correct": 54,
+            "unchanged": 20,
+            "fields_by_slots": {
+              "6": 113,
+              "7": 36,
+              "8": 58,
+              "9": 110,
+              "10": 76
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 2690,
+              "wrong": 141,
+              "uncheckable": 313
+            },
+            "shared": {
+              "correct": 2746,
+              "wrong": 144,
+              "uncheckable": 254
+            },
+            "gain": 56,
+            "moved": 268,
+            "added": {
+              "correct": 193,
+              "wrong": 29,
+              "uncheckable": 46
+            },
+            "removed": {
+              "correct": 137,
+              "wrong": 26,
+              "uncheckable": 105
+            },
+            "more_correct": 54,
+            "fewer_correct": 52,
+            "unchanged": 25,
+            "fields_by_slots": {
+              "6": 113,
+              "7": 42,
+              "8": 61,
+              "9": 86,
+              "10": 91
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 2649,
+              "wrong": 129,
+              "uncheckable": 366
+            },
+            "shared": {
+              "correct": 2695,
+              "wrong": 150,
+              "uncheckable": 299
+            },
+            "gain": 46,
+            "moved": 229,
+            "added": {
+              "correct": 156,
+              "wrong": 35,
+              "uncheckable": 38
+            },
+            "removed": {
+              "correct": 110,
+              "wrong": 14,
+              "uncheckable": 105
+            },
+            "more_correct": 51,
+            "fewer_correct": 47,
+            "unchanged": 33,
+            "fields_by_slots": {
+              "6": 89,
+              "7": 51,
+              "8": 83,
+              "9": 111,
+              "10": 59
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 2698,
+              "wrong": 136,
+              "uncheckable": 310
+            },
+            "shared": {
+              "correct": 2727,
+              "wrong": 138,
+              "uncheckable": 279
+            },
+            "gain": 29,
+            "moved": 263,
+            "added": {
+              "correct": 166,
+              "wrong": 38,
+              "uncheckable": 59
+            },
+            "removed": {
+              "correct": 137,
+              "wrong": 36,
+              "uncheckable": 90
+            },
+            "more_correct": 53,
+            "fewer_correct": 59,
+            "unchanged": 19,
+            "fields_by_slots": {
+              "6": 112,
+              "7": 39,
+              "8": 64,
+              "9": 93,
+              "10": 85
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 2705,
+              "wrong": 137,
+              "uncheckable": 302
+            },
+            "shared": {
+              "correct": 2728,
+              "wrong": 149,
+              "uncheckable": 267
+            },
+            "gain": 23,
+            "moved": 292,
+            "added": {
+              "correct": 192,
+              "wrong": 47,
+              "uncheckable": 53
+            },
+            "removed": {
+              "correct": 169,
+              "wrong": 35,
+              "uncheckable": 88
+            },
+            "more_correct": 54,
+            "fewer_correct": 59,
+            "unchanged": 18,
+            "fields_by_slots": {
+              "6": 130,
+              "7": 32,
+              "8": 51,
+              "9": 68,
+              "10": 112
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 2681,
+              "wrong": 138,
+              "uncheckable": 325
+            },
+            "shared": {
+              "correct": 2723,
+              "wrong": 127,
+              "uncheckable": 294
+            },
+            "gain": 42,
+            "moved": 264,
+            "added": {
+              "correct": 185,
+              "wrong": 31,
+              "uncheckable": 48
+            },
+            "removed": {
+              "correct": 143,
+              "wrong": 42,
+              "uncheckable": 79
+            },
+            "more_correct": 56,
+            "fewer_correct": 57,
+            "unchanged": 18,
+            "fields_by_slots": {
+              "6": 111,
+              "7": 42,
+              "8": 69,
+              "9": 78,
+              "10": 93
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 2701,
+              "wrong": 130,
+              "uncheckable": 313
+            },
+            "shared": {
+              "correct": 2738,
+              "wrong": 139,
+              "uncheckable": 267
+            },
+            "gain": 37,
+            "moved": 267,
+            "added": {
+              "correct": 176,
+              "wrong": 35,
+              "uncheckable": 56
+            },
+            "removed": {
+              "correct": 139,
+              "wrong": 26,
+              "uncheckable": 102
+            },
+            "more_correct": 55,
+            "fewer_correct": 58,
+            "unchanged": 18,
+            "fields_by_slots": {
+              "6": 115,
+              "7": 37,
+              "8": 59,
+              "9": 97,
+              "10": 85
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 2691,
+          "exact_mean": 2557.6776315789475,
+          "simulated_mean": 2557.7463,
+          "gain_points": 4.240533346725588,
+          "central95": [
+            2531,
+            2585
+          ],
+          "at_least_observed": 0,
+          "histogram": {
+            "2510": 1,
+            "2512": 1,
+            "2513": 1,
+            "2514": 2,
+            "2516": 3,
+            "2517": 5,
+            "2518": 3,
+            "2519": 4,
+            "2520": 8,
+            "2521": 10,
+            "2522": 5,
+            "2523": 9,
+            "2524": 16,
+            "2525": 18,
+            "2526": 15,
+            "2527": 24,
+            "2528": 34,
+            "2529": 35,
+            "2530": 50,
+            "2531": 44,
+            "2532": 63,
+            "2533": 65,
+            "2534": 70,
+            "2535": 85,
+            "2536": 59,
+            "2537": 104,
+            "2538": 99,
+            "2539": 113,
+            "2540": 129,
+            "2541": 150,
+            "2542": 143,
+            "2543": 158,
+            "2544": 191,
+            "2545": 178,
+            "2546": 196,
+            "2547": 217,
+            "2548": 241,
+            "2549": 212,
+            "2550": 256,
+            "2551": 269,
+            "2552": 248,
+            "2553": 295,
+            "2554": 266,
+            "2555": 296,
+            "2556": 287,
+            "2557": 270,
+            "2558": 305,
+            "2559": 287,
+            "2560": 295,
+            "2561": 274,
+            "2562": 250,
+            "2563": 233,
+            "2564": 268,
+            "2565": 265,
+            "2566": 201,
+            "2567": 238,
+            "2568": 231,
+            "2569": 223,
+            "2570": 191,
+            "2571": 184,
+            "2572": 148,
+            "2573": 170,
+            "2574": 158,
+            "2575": 128,
+            "2576": 109,
+            "2577": 102,
+            "2578": 107,
+            "2579": 77,
+            "2580": 85,
+            "2581": 72,
+            "2582": 63,
+            "2583": 56,
+            "2584": 56,
+            "2585": 46,
+            "2586": 29,
+            "2587": 34,
+            "2588": 24,
+            "2589": 23,
+            "2590": 28,
+            "2591": 17,
+            "2592": 14,
+            "2593": 10,
+            "2594": 3,
+            "2595": 13,
+            "2596": 9,
+            "2597": 6,
+            "2598": 2,
+            "2599": 2,
+            "2600": 4,
+            "2601": 5,
+            "2602": 1,
+            "2604": 1,
+            "2606": 1,
+            "2610": 2,
+            "2615": 2
+          }
+        }
+      }
+    },
+    "2": {
+      "nt": {
+        "people": 2,
+        "fields": 4,
+        "issued": 32,
+        "ceiling": {
+          "fixed": 32,
+          "shared": 32,
+          "short_fields": 0
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 28,
+              "wrong": 1,
+              "uncheckable": 3
+            },
+            "shared": {
+              "correct": 29,
+              "wrong": 0,
+              "uncheckable": 3
+            },
+            "gain": 1,
+            "moved": 1,
+            "added": {
+              "correct": 1,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 0,
+              "wrong": 1,
+              "uncheckable": 0
+            },
+            "more_correct": 1,
+            "fewer_correct": 0,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 0,
+              "7": 1,
+              "8": 2,
+              "9": 1,
+              "10": 0
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 30,
+              "wrong": 1,
+              "uncheckable": 1
+            },
+            "shared": {
+              "correct": 29,
+              "wrong": 1,
+              "uncheckable": 2
+            },
+            "gain": -1,
+            "moved": 2,
+            "added": {
+              "correct": 1,
+              "wrong": 0,
+              "uncheckable": 1
+            },
+            "removed": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "more_correct": 1,
+            "fewer_correct": 1,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 0,
+              "7": 2,
+              "8": 0,
+              "9": 2,
+              "10": 0
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 30,
+              "wrong": 1,
+              "uncheckable": 1
+            },
+            "shared": {
+              "correct": 30,
+              "wrong": 1,
+              "uncheckable": 1
+            },
+            "gain": 0,
+            "moved": 2,
+            "added": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "more_correct": 1,
+            "fewer_correct": 1,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 0,
+              "7": 2,
+              "8": 0,
+              "9": 2,
+              "10": 0
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 28,
+              "wrong": 1,
+              "uncheckable": 3
+            },
+            "shared": {
+              "correct": 30,
+              "wrong": 0,
+              "uncheckable": 2
+            },
+            "gain": 2,
+            "moved": 2,
+            "added": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 0,
+              "wrong": 1,
+              "uncheckable": 1
+            },
+            "more_correct": 1,
+            "fewer_correct": 0,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 0,
+              "7": 2,
+              "8": 0,
+              "9": 2,
+              "10": 0
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 29,
+              "wrong": 0,
+              "uncheckable": 3
+            },
+            "shared": {
+              "correct": 30,
+              "wrong": 0,
+              "uncheckable": 2
+            },
+            "gain": 1,
+            "moved": 2,
+            "added": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 1,
+              "wrong": 0,
+              "uncheckable": 1
+            },
+            "more_correct": 1,
+            "fewer_correct": 1,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 0,
+              "7": 2,
+              "8": 0,
+              "9": 2,
+              "10": 0
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 29,
+              "wrong": 0,
+              "uncheckable": 3
+            },
+            "shared": {
+              "correct": 30,
+              "wrong": 0,
+              "uncheckable": 2
+            },
+            "gain": 1,
+            "moved": 2,
+            "added": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 1,
+              "wrong": 0,
+              "uncheckable": 1
+            },
+            "more_correct": 1,
+            "fewer_correct": 1,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 0,
+              "7": 2,
+              "8": 0,
+              "9": 2,
+              "10": 0
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 29,
+              "wrong": 1,
+              "uncheckable": 2
+            },
+            "shared": {
+              "correct": 30,
+              "wrong": 0,
+              "uncheckable": 2
+            },
+            "gain": 1,
+            "moved": 2,
+            "added": {
+              "correct": 2,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 1,
+              "wrong": 1,
+              "uncheckable": 0
+            },
+            "more_correct": 1,
+            "fewer_correct": 1,
+            "unchanged": 0,
+            "fields_by_slots": {
+              "6": 0,
+              "7": 2,
+              "8": 0,
+              "9": 2,
+              "10": 0
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 28,
+          "exact_mean": 28.5,
+          "simulated_mean": 28.5023,
+          "gain_points": -1.5625,
+          "central95": [
+            28,
+            29
+          ],
+          "at_least_observed": 10000,
+          "histogram": {
+            "28": 4977,
+            "29": 5023
+          }
+        }
+      },
+      "crc": {
+        "people": 17,
+        "fields": 34,
+        "issued": 272,
+        "ceiling": {
+          "fixed": 272,
+          "shared": 272,
+          "short_fields": 0
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 259,
+              "wrong": 9,
+              "uncheckable": 4
+            },
+            "shared": {
+              "correct": 264,
+              "wrong": 6,
+              "uncheckable": 2
+            },
+            "gain": 5,
+            "moved": 13,
+            "added": {
+              "correct": 13,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 8,
+              "wrong": 3,
+              "uncheckable": 2
+            },
+            "more_correct": 8,
+            "fewer_correct": 5,
+            "unchanged": 4,
+            "fields_by_slots": {
+              "6": 5,
+              "7": 3,
+              "8": 13,
+              "9": 13,
+              "10": 0
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 259,
+              "wrong": 9,
+              "uncheckable": 4
+            },
+            "shared": {
+              "correct": 262,
+              "wrong": 6,
+              "uncheckable": 4
+            },
+            "gain": 3,
+            "moved": 9,
+            "added": {
+              "correct": 9,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 6,
+              "wrong": 3,
+              "uncheckable": 0
+            },
+            "more_correct": 5,
+            "fewer_correct": 6,
+            "unchanged": 6,
+            "fields_by_slots": {
+              "6": 1,
+              "7": 7,
+              "8": 19,
+              "9": 5,
+              "10": 2
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 260,
+              "wrong": 8,
+              "uncheckable": 4
+            },
+            "shared": {
+              "correct": 261,
+              "wrong": 7,
+              "uncheckable": 4
+            },
+            "gain": 1,
+            "moved": 7,
+            "added": {
+              "correct": 7,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 6,
+              "wrong": 1,
+              "uncheckable": 0
+            },
+            "more_correct": 6,
+            "fewer_correct": 5,
+            "unchanged": 6,
+            "fields_by_slots": {
+              "6": 2,
+              "7": 3,
+              "8": 22,
+              "9": 7,
+              "10": 0
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 260,
+              "wrong": 8,
+              "uncheckable": 4
+            },
+            "shared": {
+              "correct": 263,
+              "wrong": 7,
+              "uncheckable": 2
+            },
+            "gain": 3,
+            "moved": 16,
+            "added": {
+              "correct": 16,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 13,
+              "wrong": 1,
+              "uncheckable": 2
+            },
+            "more_correct": 8,
+            "fewer_correct": 6,
+            "unchanged": 3,
+            "fields_by_slots": {
+              "6": 5,
+              "7": 6,
+              "8": 7,
+              "9": 16,
+              "10": 0
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 258,
+              "wrong": 9,
+              "uncheckable": 5
+            },
+            "shared": {
+              "correct": 264,
+              "wrong": 7,
+              "uncheckable": 1
+            },
+            "gain": 6,
+            "moved": 15,
+            "added": {
+              "correct": 15,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 9,
+              "wrong": 2,
+              "uncheckable": 4
+            },
+            "more_correct": 9,
+            "fewer_correct": 6,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 5,
+              "7": 5,
+              "8": 10,
+              "9": 13,
+              "10": 1
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 260,
+              "wrong": 9,
+              "uncheckable": 3
+            },
+            "shared": {
+              "correct": 266,
+              "wrong": 6,
+              "uncheckable": 0
+            },
+            "gain": 6,
+            "moved": 21,
+            "added": {
+              "correct": 20,
+              "wrong": 1,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 14,
+              "wrong": 4,
+              "uncheckable": 3
+            },
+            "more_correct": 8,
+            "fewer_correct": 7,
+            "unchanged": 2,
+            "fields_by_slots": {
+              "6": 8,
+              "7": 5,
+              "8": 5,
+              "9": 11,
+              "10": 5
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 259,
+              "wrong": 8,
+              "uncheckable": 5
+            },
+            "shared": {
+              "correct": 262,
+              "wrong": 7,
+              "uncheckable": 3
+            },
+            "gain": 3,
+            "moved": 15,
+            "added": {
+              "correct": 15,
+              "wrong": 0,
+              "uncheckable": 0
+            },
+            "removed": {
+              "correct": 12,
+              "wrong": 1,
+              "uncheckable": 2
+            },
+            "more_correct": 9,
+            "fewer_correct": 7,
+            "unchanged": 1,
+            "fields_by_slots": {
+              "6": 6,
+              "7": 3,
+              "8": 10,
+              "9": 15,
+              "10": 0
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 259,
+          "exact_mean": 258.88235294117646,
+          "simulated_mean": 258.8715,
+          "gain_points": 0.0432525951557118,
+          "central95": [
+            257,
+            261
+          ],
+          "at_least_observed": 6310,
+          "histogram": {
+            "256": 35,
+            "257": 623,
+            "258": 3032,
+            "259": 3780,
+            "260": 2009,
+            "261": 475,
+            "262": 45,
+            "263": 1
+          }
+        }
+      },
+      "spain": {
+        "people": 216,
+        "fields": 432,
+        "issued": 3456,
+        "ceiling": {
+          "fixed": 3120,
+          "shared": 3345,
+          "short_fields": 149
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 2799,
+              "wrong": 150,
+              "uncheckable": 507
+            },
+            "shared": {
+              "correct": 2881,
+              "wrong": 142,
+              "uncheckable": 433
+            },
+            "gain": 82,
+            "moved": 330,
+            "added": {
+              "correct": 217,
+              "wrong": 37,
+              "uncheckable": 76
+            },
+            "removed": {
+              "correct": 135,
+              "wrong": 45,
+              "uncheckable": 150
+            },
+            "more_correct": 78,
+            "fewer_correct": 74,
+            "unchanged": 64,
+            "fields_by_slots": {
+              "6": 143,
+              "7": 44,
+              "8": 53,
+              "9": 54,
+              "10": 138
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 2801,
+              "wrong": 145,
+              "uncheckable": 510
+            },
+            "shared": {
+              "correct": 2883,
+              "wrong": 162,
+              "uncheckable": 411
+            },
+            "gain": 82,
+            "moved": 314,
+            "added": {
+              "correct": 206,
+              "wrong": 41,
+              "uncheckable": 67
+            },
+            "removed": {
+              "correct": 124,
+              "wrong": 24,
+              "uncheckable": 166
+            },
+            "more_correct": 86,
+            "fewer_correct": 80,
+            "unchanged": 50,
+            "fields_by_slots": {
+              "6": 128,
+              "7": 58,
+              "8": 44,
+              "9": 90,
+              "10": 112
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 2773,
+              "wrong": 126,
+              "uncheckable": 557
+            },
+            "shared": {
+              "correct": 2851,
+              "wrong": 167,
+              "uncheckable": 438
+            },
+            "gain": 78,
+            "moved": 226,
+            "added": {
+              "correct": 148,
+              "wrong": 57,
+              "uncheckable": 21
+            },
+            "removed": {
+              "correct": 70,
+              "wrong": 16,
+              "uncheckable": 140
+            },
+            "more_correct": 56,
+            "fewer_correct": 41,
+            "unchanged": 119,
+            "fields_by_slots": {
+              "6": 72,
+              "7": 82,
+              "8": 127,
+              "9": 76,
+              "10": 75
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 2808,
+              "wrong": 137,
+              "uncheckable": 511
+            },
+            "shared": {
+              "correct": 2884,
+              "wrong": 134,
+              "uncheckable": 438
+            },
+            "gain": 76,
+            "moved": 319,
+            "added": {
+              "correct": 204,
+              "wrong": 36,
+              "uncheckable": 79
+            },
+            "removed": {
+              "correct": 128,
+              "wrong": 39,
+              "uncheckable": 152
+            },
+            "more_correct": 78,
+            "fewer_correct": 82,
+            "unchanged": 56,
+            "fields_by_slots": {
+              "6": 135,
+              "7": 49,
+              "8": 58,
+              "9": 61,
+              "10": 129
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 2779,
+              "wrong": 175,
+              "uncheckable": 502
+            },
+            "shared": {
+              "correct": 2874,
+              "wrong": 145,
+              "uncheckable": 437
+            },
+            "gain": 95,
+            "moved": 352,
+            "added": {
+              "correct": 236,
+              "wrong": 41,
+              "uncheckable": 75
+            },
+            "removed": {
+              "correct": 141,
+              "wrong": 71,
+              "uncheckable": 140
+            },
+            "more_correct": 89,
+            "fewer_correct": 82,
+            "unchanged": 45,
+            "fields_by_slots": {
+              "6": 157,
+              "7": 38,
+              "8": 35,
+              "9": 52,
+              "10": 150
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 2764,
+              "wrong": 160,
+              "uncheckable": 532
+            },
+            "shared": {
+              "correct": 2839,
+              "wrong": 139,
+              "uncheckable": 478
+            },
+            "gain": 75,
+            "moved": 308,
+            "added": {
+              "correct": 191,
+              "wrong": 39,
+              "uncheckable": 78
+            },
+            "removed": {
+              "correct": 116,
+              "wrong": 60,
+              "uncheckable": 132
+            },
+            "more_correct": 83,
+            "fewer_correct": 71,
+            "unchanged": 62,
+            "fields_by_slots": {
+              "6": 125,
+              "7": 58,
+              "8": 60,
+              "9": 70,
+              "10": 119
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 2790,
+              "wrong": 136,
+              "uncheckable": 530
+            },
+            "shared": {
+              "correct": 2876,
+              "wrong": 132,
+              "uncheckable": 448
+            },
+            "gain": 86,
+            "moved": 324,
+            "added": {
+              "correct": 212,
+              "wrong": 33,
+              "uncheckable": 79
+            },
+            "removed": {
+              "correct": 126,
+              "wrong": 37,
+              "uncheckable": 161
+            },
+            "more_correct": 78,
+            "fewer_correct": 79,
+            "unchanged": 59,
+            "fields_by_slots": {
+              "6": 134,
+              "7": 56,
+              "8": 48,
+              "9": 64,
+              "10": 130
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 2799,
+          "exact_mean": 2678.597222222222,
+          "simulated_mean": 2678.5228,
+          "gain_points": 3.4838766718107013,
+          "central95": [
+            2653,
+            2705
+          ],
+          "at_least_observed": 0,
+          "histogram": {
+            "2634": 1,
+            "2635": 3,
+            "2636": 5,
+            "2637": 2,
+            "2638": 1,
+            "2639": 4,
+            "2640": 5,
+            "2641": 6,
+            "2642": 5,
+            "2643": 11,
+            "2644": 8,
+            "2645": 13,
+            "2646": 19,
+            "2647": 8,
+            "2648": 28,
+            "2649": 26,
+            "2650": 26,
+            "2651": 34,
+            "2652": 37,
+            "2653": 36,
+            "2654": 64,
+            "2655": 63,
+            "2656": 72,
+            "2657": 80,
+            "2658": 108,
+            "2659": 99,
+            "2660": 120,
+            "2661": 124,
+            "2662": 129,
+            "2663": 139,
+            "2664": 170,
+            "2665": 190,
+            "2666": 193,
+            "2667": 207,
+            "2668": 225,
+            "2669": 229,
+            "2670": 239,
+            "2671": 297,
+            "2672": 253,
+            "2673": 272,
+            "2674": 284,
+            "2675": 277,
+            "2676": 289,
+            "2677": 332,
+            "2678": 325,
+            "2679": 316,
+            "2680": 279,
+            "2681": 272,
+            "2682": 271,
+            "2683": 271,
+            "2684": 264,
+            "2685": 264,
+            "2686": 251,
+            "2687": 241,
+            "2688": 249,
+            "2689": 224,
+            "2690": 194,
+            "2691": 162,
+            "2692": 181,
+            "2693": 167,
+            "2694": 161,
+            "2695": 154,
+            "2696": 120,
+            "2697": 115,
+            "2698": 105,
+            "2699": 90,
+            "2700": 80,
+            "2701": 84,
+            "2702": 66,
+            "2703": 51,
+            "2704": 48,
+            "2705": 42,
+            "2706": 40,
+            "2707": 33,
+            "2708": 29,
+            "2709": 21,
+            "2710": 11,
+            "2711": 15,
+            "2712": 15,
+            "2713": 10,
+            "2714": 14,
+            "2715": 9,
+            "2716": 5,
+            "2717": 2,
+            "2718": 6,
+            "2719": 1,
+            "2720": 4,
+            "2722": 1,
+            "2723": 1,
+            "2726": 1,
+            "2728": 1,
+            "2737": 1
+          }
+        }
+      },
+      "stanford": {
+        "people": 135,
+        "fields": 270,
+        "issued": 2160,
+        "ceiling": {
+          "fixed": 1928,
+          "shared": 2086,
+          "short_fields": 103
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 1626,
+              "wrong": 133,
+              "uncheckable": 401
+            },
+            "shared": {
+              "correct": 1620,
+              "wrong": 125,
+              "uncheckable": 415
+            },
+            "gain": -6,
+            "moved": 201,
+            "added": {
+              "correct": 85,
+              "wrong": 26,
+              "uncheckable": 90
+            },
+            "removed": {
+              "correct": 91,
+              "wrong": 34,
+              "uncheckable": 76
+            },
+            "more_correct": 34,
+            "fewer_correct": 62,
+            "unchanged": 39,
+            "fields_by_slots": {
+              "6": 79,
+              "7": 43,
+              "8": 28,
+              "9": 39,
+              "10": 81
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 1647,
+              "wrong": 126,
+              "uncheckable": 387
+            },
+            "shared": {
+              "correct": 1635,
+              "wrong": 135,
+              "uncheckable": 390
+            },
+            "gain": -12,
+            "moved": 192,
+            "added": {
+              "correct": 86,
+              "wrong": 26,
+              "uncheckable": 80
+            },
+            "removed": {
+              "correct": 98,
+              "wrong": 17,
+              "uncheckable": 77
+            },
+            "more_correct": 37,
+            "fewer_correct": 62,
+            "unchanged": 36,
+            "fields_by_slots": {
+              "6": 73,
+              "7": 46,
+              "8": 31,
+              "9": 48,
+              "10": 72
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 1634,
+              "wrong": 114,
+              "uncheckable": 412
+            },
+            "shared": {
+              "correct": 1674,
+              "wrong": 142,
+              "uncheckable": 344
+            },
+            "gain": 40,
+            "moved": 124,
+            "added": {
+              "correct": 81,
+              "wrong": 33,
+              "uncheckable": 10
+            },
+            "removed": {
+              "correct": 41,
+              "wrong": 5,
+              "uncheckable": 78
+            },
+            "more_correct": 39,
+            "fewer_correct": 25,
+            "unchanged": 71,
+            "fields_by_slots": {
+              "6": 38,
+              "7": 48,
+              "8": 100,
+              "9": 44,
+              "10": 40
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 1628,
+              "wrong": 129,
+              "uncheckable": 403
+            },
+            "shared": {
+              "correct": 1616,
+              "wrong": 115,
+              "uncheckable": 429
+            },
+            "gain": -12,
+            "moved": 208,
+            "added": {
+              "correct": 89,
+              "wrong": 17,
+              "uncheckable": 102
+            },
+            "removed": {
+              "correct": 101,
+              "wrong": 31,
+              "uncheckable": 76
+            },
+            "more_correct": 37,
+            "fewer_correct": 66,
+            "unchanged": 32,
+            "fields_by_slots": {
+              "6": 84,
+              "7": 40,
+              "8": 26,
+              "9": 32,
+              "10": 88
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 1605,
+              "wrong": 146,
+              "uncheckable": 409
+            },
+            "shared": {
+              "correct": 1601,
+              "wrong": 124,
+              "uncheckable": 435
+            },
+            "gain": -4,
+            "moved": 212,
+            "added": {
+              "correct": 89,
+              "wrong": 27,
+              "uncheckable": 96
+            },
+            "removed": {
+              "correct": 93,
+              "wrong": 49,
+              "uncheckable": 70
+            },
+            "more_correct": 38,
+            "fewer_correct": 56,
+            "unchanged": 41,
+            "fields_by_slots": {
+              "6": 91,
+              "7": 30,
+              "8": 33,
+              "9": 20,
+              "10": 96
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 1611,
+              "wrong": 133,
+              "uncheckable": 416
+            },
+            "shared": {
+              "correct": 1607,
+              "wrong": 105,
+              "uncheckable": 448
+            },
+            "gain": -4,
+            "moved": 191,
+            "added": {
+              "correct": 78,
+              "wrong": 17,
+              "uncheckable": 96
+            },
+            "removed": {
+              "correct": 82,
+              "wrong": 45,
+              "uncheckable": 64
+            },
+            "more_correct": 36,
+            "fewer_correct": 53,
+            "unchanged": 46,
+            "fields_by_slots": {
+              "6": 77,
+              "7": 37,
+              "8": 43,
+              "9": 35,
+              "10": 78
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 1622,
+              "wrong": 129,
+              "uncheckable": 409
+            },
+            "shared": {
+              "correct": 1616,
+              "wrong": 113,
+              "uncheckable": 431
+            },
+            "gain": -6,
+            "moved": 204,
+            "added": {
+              "correct": 85,
+              "wrong": 17,
+              "uncheckable": 102
+            },
+            "removed": {
+              "correct": 91,
+              "wrong": 33,
+              "uncheckable": 80
+            },
+            "more_correct": 34,
+            "fewer_correct": 62,
+            "unchanged": 39,
+            "fields_by_slots": {
+              "6": 79,
+              "7": 46,
+              "8": 26,
+              "9": 34,
+              "10": 85
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 1626,
+          "exact_mean": 1617.2148148148149,
+          "simulated_mean": 1617.2107,
+          "gain_points": 0.4067215363511633,
+          "central95": [
+            1597,
+            1637
+          ],
+          "at_least_observed": 2087,
+          "histogram": {
+            "1580": 1,
+            "1583": 3,
+            "1585": 2,
+            "1586": 6,
+            "1587": 4,
+            "1588": 12,
+            "1589": 6,
+            "1590": 16,
+            "1591": 14,
+            "1592": 26,
+            "1593": 21,
+            "1594": 29,
+            "1595": 33,
+            "1596": 55,
+            "1597": 61,
+            "1598": 58,
+            "1599": 82,
+            "1600": 102,
+            "1601": 128,
+            "1602": 114,
+            "1603": 150,
+            "1604": 172,
+            "1605": 203,
+            "1606": 202,
+            "1607": 219,
+            "1608": 265,
+            "1609": 273,
+            "1610": 313,
+            "1611": 317,
+            "1612": 319,
+            "1613": 348,
+            "1614": 375,
+            "1615": 379,
+            "1616": 376,
+            "1617": 411,
+            "1618": 396,
+            "1619": 399,
+            "1620": 376,
+            "1621": 342,
+            "1622": 343,
+            "1623": 352,
+            "1624": 315,
+            "1625": 295,
+            "1626": 290,
+            "1627": 206,
+            "1628": 236,
+            "1629": 196,
+            "1630": 175,
+            "1631": 167,
+            "1632": 137,
+            "1633": 115,
+            "1634": 116,
+            "1635": 84,
+            "1636": 58,
+            "1637": 63,
+            "1638": 58,
+            "1639": 36,
+            "1640": 35,
+            "1641": 24,
+            "1642": 25,
+            "1643": 13,
+            "1644": 9,
+            "1645": 10,
+            "1646": 9,
+            "1647": 8,
+            "1648": 2,
+            "1649": 5,
+            "1650": 4,
+            "1651": 1,
+            "1653": 2,
+            "1654": 1,
+            "1656": 1,
+            "1661": 1
+          }
+        }
+      },
+      "all": {
+        "people": 370,
+        "fields": 740,
+        "issued": 5920,
+        "ceiling": {
+          "fixed": 5352,
+          "shared": 5735,
+          "short_fields": 252
+        },
+        "metrics": {
+          "v5": {
+            "fixed": {
+              "correct": 4712,
+              "wrong": 293,
+              "uncheckable": 915
+            },
+            "shared": {
+              "correct": 4794,
+              "wrong": 273,
+              "uncheckable": 853
+            },
+            "gain": 82,
+            "moved": 545,
+            "added": {
+              "correct": 316,
+              "wrong": 63,
+              "uncheckable": 166
+            },
+            "removed": {
+              "correct": 234,
+              "wrong": 83,
+              "uncheckable": 228
+            },
+            "more_correct": 121,
+            "fewer_correct": 141,
+            "unchanged": 108,
+            "fields_by_slots": {
+              "6": 227,
+              "7": 91,
+              "8": 96,
+              "9": 107,
+              "10": 219
+            }
+          },
+          "v4": {
+            "fixed": {
+              "correct": 4737,
+              "wrong": 281,
+              "uncheckable": 902
+            },
+            "shared": {
+              "correct": 4809,
+              "wrong": 304,
+              "uncheckable": 807
+            },
+            "gain": 72,
+            "moved": 517,
+            "added": {
+              "correct": 302,
+              "wrong": 67,
+              "uncheckable": 148
+            },
+            "removed": {
+              "correct": 230,
+              "wrong": 44,
+              "uncheckable": 243
+            },
+            "more_correct": 129,
+            "fewer_correct": 149,
+            "unchanged": 92,
+            "fields_by_slots": {
+              "6": 202,
+              "7": 113,
+              "8": 94,
+              "9": 145,
+              "10": 186
+            }
+          },
+          "counts": {
+            "fixed": {
+              "correct": 4697,
+              "wrong": 249,
+              "uncheckable": 974
+            },
+            "shared": {
+              "correct": 4816,
+              "wrong": 317,
+              "uncheckable": 787
+            },
+            "gain": 119,
+            "moved": 359,
+            "added": {
+              "correct": 238,
+              "wrong": 90,
+              "uncheckable": 31
+            },
+            "removed": {
+              "correct": 119,
+              "wrong": 22,
+              "uncheckable": 218
+            },
+            "more_correct": 102,
+            "fewer_correct": 72,
+            "unchanged": 196,
+            "fields_by_slots": {
+              "6": 112,
+              "7": 135,
+              "8": 249,
+              "9": 129,
+              "10": 115
+            }
+          },
+          "plain": {
+            "fixed": {
+              "correct": 4724,
+              "wrong": 275,
+              "uncheckable": 921
+            },
+            "shared": {
+              "correct": 4793,
+              "wrong": 256,
+              "uncheckable": 871
+            },
+            "gain": 69,
+            "moved": 545,
+            "added": {
+              "correct": 311,
+              "wrong": 53,
+              "uncheckable": 181
+            },
+            "removed": {
+              "correct": 242,
+              "wrong": 72,
+              "uncheckable": 231
+            },
+            "more_correct": 124,
+            "fewer_correct": 154,
+            "unchanged": 92,
+            "fields_by_slots": {
+              "6": 224,
+              "7": 97,
+              "8": 91,
+              "9": 111,
+              "10": 217
+            }
+          },
+          "xgb": {
+            "fixed": {
+              "correct": 4671,
+              "wrong": 330,
+              "uncheckable": 919
+            },
+            "shared": {
+              "correct": 4769,
+              "wrong": 276,
+              "uncheckable": 875
+            },
+            "gain": 98,
+            "moved": 581,
+            "added": {
+              "correct": 342,
+              "wrong": 68,
+              "uncheckable": 171
+            },
+            "removed": {
+              "correct": 244,
+              "wrong": 122,
+              "uncheckable": 215
+            },
+            "more_correct": 137,
+            "fewer_correct": 145,
+            "unchanged": 88,
+            "fields_by_slots": {
+              "6": 253,
+              "7": 75,
+              "8": 78,
+              "9": 87,
+              "10": 247
+            }
+          },
+          "trees": {
+            "fixed": {
+              "correct": 4664,
+              "wrong": 302,
+              "uncheckable": 954
+            },
+            "shared": {
+              "correct": 4742,
+              "wrong": 250,
+              "uncheckable": 928
+            },
+            "gain": 78,
+            "moved": 522,
+            "added": {
+              "correct": 291,
+              "wrong": 57,
+              "uncheckable": 174
+            },
+            "removed": {
+              "correct": 213,
+              "wrong": 109,
+              "uncheckable": 200
+            },
+            "more_correct": 128,
+            "fewer_correct": 132,
+            "unchanged": 110,
+            "fields_by_slots": {
+              "6": 210,
+              "7": 102,
+              "8": 108,
+              "9": 118,
+              "10": 202
+            }
+          },
+          "bare": {
+            "fixed": {
+              "correct": 4700,
+              "wrong": 274,
+              "uncheckable": 946
+            },
+            "shared": {
+              "correct": 4784,
+              "wrong": 252,
+              "uncheckable": 884
+            },
+            "gain": 84,
+            "moved": 545,
+            "added": {
+              "correct": 314,
+              "wrong": 50,
+              "uncheckable": 181
+            },
+            "removed": {
+              "correct": 230,
+              "wrong": 72,
+              "uncheckable": 243
+            },
+            "more_correct": 122,
+            "fewer_correct": 149,
+            "unchanged": 99,
+            "fields_by_slots": {
+              "6": 219,
+              "7": 107,
+              "8": 84,
+              "9": 115,
+              "10": 215
+            }
+          }
+        },
+        "shuffle": {
+          "observed": 4712,
+          "exact_mean": 4583.194389978214,
+          "simulated_mean": 4583.1073,
+          "gain_points": 2.175770439557202,
+          "central95": [
+            4550,
+            4616
+          ],
+          "at_least_observed": 0,
+          "histogram": {
+            "4518": 1,
+            "4524": 1,
+            "4525": 1,
+            "4528": 1,
+            "4529": 1,
+            "4530": 1,
+            "4532": 2,
+            "4533": 3,
+            "4534": 4,
+            "4535": 5,
+            "4536": 3,
+            "4537": 2,
+            "4538": 3,
+            "4539": 9,
+            "4540": 9,
+            "4541": 10,
+            "4542": 13,
+            "4543": 11,
+            "4544": 18,
+            "4545": 26,
+            "4546": 27,
+            "4547": 24,
+            "4548": 27,
+            "4549": 28,
+            "4550": 40,
+            "4551": 47,
+            "4552": 40,
+            "4553": 66,
+            "4554": 54,
+            "4555": 68,
+            "4556": 63,
+            "4557": 76,
+            "4558": 73,
+            "4559": 73,
+            "4560": 92,
+            "4561": 79,
+            "4562": 140,
+            "4563": 112,
+            "4564": 129,
+            "4565": 117,
+            "4566": 153,
+            "4567": 163,
+            "4568": 149,
+            "4569": 163,
+            "4570": 169,
+            "4571": 176,
+            "4572": 185,
+            "4573": 168,
+            "4574": 211,
+            "4575": 202,
+            "4576": 230,
+            "4577": 199,
+            "4578": 236,
+            "4579": 210,
+            "4580": 251,
+            "4581": 241,
+            "4582": 231,
+            "4583": 215,
+            "4584": 254,
+            "4585": 229,
+            "4586": 243,
+            "4587": 240,
+            "4588": 249,
+            "4589": 248,
+            "4590": 197,
+            "4591": 191,
+            "4592": 226,
+            "4593": 187,
+            "4594": 195,
+            "4595": 168,
+            "4596": 178,
+            "4597": 160,
+            "4598": 154,
+            "4599": 156,
+            "4600": 140,
+            "4601": 150,
+            "4602": 116,
+            "4603": 116,
+            "4604": 124,
+            "4605": 77,
+            "4606": 117,
+            "4607": 104,
+            "4608": 85,
+            "4609": 76,
+            "4610": 58,
+            "4611": 58,
+            "4612": 57,
+            "4613": 45,
+            "4614": 38,
+            "4615": 33,
+            "4616": 42,
+            "4617": 31,
+            "4618": 25,
+            "4619": 25,
+            "4620": 19,
+            "4621": 16,
+            "4622": 21,
+            "4623": 12,
+            "4624": 13,
+            "4625": 14,
+            "4626": 11,
+            "4627": 8,
+            "4628": 7,
+            "4629": 3,
+            "4630": 3,
+            "4631": 6,
+            "4632": 3,
+            "4633": 6,
+            "4634": 4,
+            "4635": 2,
+            "4636": 3,
+            "4639": 1,
+            "4641": 1,
+            "4643": 1,
+            "4645": 2,
+            "4648": 1
+          }
+        }
+      }
+    }
+  },
+  "shuffle_family": {
+    "4": {
+      "p": 0.00039996000399960006,
+      "holm_p": 0.00039996000399960006
+    },
+    "3": {
+      "p": 9.999000099990002e-05,
+      "holm_p": 0.00029997000299970003
+    },
+    "2": {
+      "p": 9.999000099990002e-05,
+      "holm_p": 0.00029997000299970003
+    }
+  }
+}

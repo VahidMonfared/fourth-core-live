@@ -1,0 +1,137 @@
+/* Two follow-up studies stay visually separate from the primary reading result. */
+#quality .follow-up {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem;padding:1rem .25rem 0}
+#quality .follow-up h3 {font-size:.98rem;font-weight:600}
+#quality .follow-up p {margin-top:.45rem;color:var(--muted);font-size:.88rem;line-height:1.6}
+#quality .follow-up b {color:var(--ink);font-weight:600}
+
+#systems {
+  --sys-pad:clamp(1.15rem,2.6vw,2rem);
+  --sys-left:#57618a;--sys-right:var(--teal);
+}
+#systems .system-methods {font-size:.88rem;font-weight:600;margin-bottom:.22rem}
+#sys-summary,#sys-error {color:var(--muted);font-size:.94rem;line-height:1.57}
+#sys-retry {color:var(--teal);text-decoration:underline;padding:.55rem 0}
+#systems .sys-a {--side:var(--sys-left)}
+#systems .sys-b {--side:var(--sys-right)}
+#systems .sys-pair,#systems .sys-estimates {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,4vw,3.4rem)
+}
+#systems .sys-pair {padding:1.45rem var(--sys-pad) 1.2rem;background:#eef2eb;border-bottom:1px solid var(--line)}
+#systems .sys-pair label,#systems .sys-est p:first-child {
+  display:flex;align-items:center;gap:.55rem;font-size:.87rem;font-weight:600;color:var(--side)
+}
+#systems .sys-pair b,#systems .sys-est p:first-child b {
+  display:inline-grid;place-items:center;flex:none;width:1.36rem;height:1.36rem;
+  font:600 .83rem var(--mono);border-radius:50%;background:var(--side);color:var(--white)
+}
+#systems .sys-pair select {margin:.55rem 0 .5rem;font-weight:600}
+#systems .sys-pair p,#systems .sys-details p {font-size:.87rem;line-height:1.55;color:var(--muted)}
+#systems .sys-chart-head {display:flex;justify-content:space-between;gap:.55rem 1rem;align-items:center;flex-wrap:wrap;margin:1.3rem var(--sys-pad) .75rem}
+#sys-chart {padding:0 var(--sys-pad)}
+#systems .sys-row {
+  display:grid;grid-template-columns:minmax(0,1fr) 10.8rem minmax(0,1fr);
+  align-items:center;gap:1.3rem;min-height:2.65rem
+}
+#systems .sys-row+.sys-row {border-top:1px solid #e4e8e1}
+#systems .sys-row [role=rowheader] {grid-column:2;grid-row:1;color:var(--muted);font-size:.86rem;text-align:center}
+#systems .sys-val {display:flex;gap:1.05rem;align-items:center;min-width:0;font-size:.91rem}
+#systems .sys-val.sys-a {grid-row:1;grid-column:1}
+#systems .sys-val.sys-b {grid-row:1;grid-column:3;flex-direction:row-reverse;text-align:right}
+#systems .sys-val b {min-width:6.4rem;font-weight:600}
+#systems .sys-row:nth-child(2) {min-height:3.45rem}
+#systems .sys-row:nth-child(2) b {font-size:1.08rem;color:var(--side)}
+#systems .sys-row:nth-child(2) [role=rowheader] {font-weight:600;color:var(--ink)}
+#systems .sys-row:nth-child(2) .sys-track {height:.78rem}
+#systems .sys-track {flex:1;min-width:0;display:flex;height:.47rem;background:#e8ede9;border-radius:.16rem;overflow:hidden}
+#systems .sys-a .sys-track {justify-content:flex-end}
+#systems .sys-track i {background:var(--side);border-radius:.12rem}
+#systems .sys-chart-caption {line-height:1.55;padding:.8rem 0}
+#sys-takeaway {background:var(--light);color:#105850;padding:.82rem 1rem;font-size:.92rem;font-weight:600;border-radius:.55rem;margin:.25rem var(--sys-pad) 1rem}
+#systems .sys-details {padding:1rem var(--sys-pad);border-top:1px solid var(--line);font-size:.89rem}
+#systems .sys-details p {margin-top:.65rem}
+#systems .sys-details #sys-control {border-left:3px solid #bd6847;padding-left:.85rem;color:var(--ink)}
+
+/* A dark background marks the start of the hypothetical workload. */
+#systems .sys-cost {
+  --sys-left:#c1cbff;--sys-right:#86e2c5;
+  color:#f7fffb;background:radial-gradient(ellipse at top right,#1c4544,transparent 77%),var(--dark);
+  padding:var(--sys-pad);border-radius:1.05rem;margin-top:1rem
+}
+#systems .sys-cost-top {display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+#systems .sys-cost .eyebrow {color:#9bedce}
+#systems .sys-cost h3 {font:normal clamp(1.65rem,3vw,2.12rem)/1.15 var(--serif);letter-spacing:-.025em;margin-top:.5rem}
+#sys-reset {border:1px solid #73908d;border-radius:.6rem;padding:.5rem .83rem;font-size:.85rem;font-weight:600}
+#sys-reset:hover {background:#d9f2e9;color:var(--dark)}
+#systems .sys-rates {margin:1.35rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#systems .sys-rates label {font-size:.85rem;color:#d4e8e3;display:flex;flex-direction:column;justify-content:end}
+#systems .sys-rates input {
+  color:#fff;font:600 1.06rem/1.4 var(--mono);width:100%;min-width:0;border-radius:.55rem;
+  border:1px solid #71918c;background:#0d272a;margin-top:.42rem;padding:.62rem .8rem
+}
+#systems .sys-rates input {color-scheme:dark}
+#systems .sys-rates input:hover {border-color:#b3d8cf}
+#systems .sys-rates input[aria-invalid=true] {border-color:#ff9c7d}
+#systems .sys-rates input:focus-visible,#sys-reset:focus-visible {outline:3px solid #ffbb93;outline-offset:4px}
+#systems .sys-estimates {padding:1.35rem 0;border-top:1px solid #466561}
+#systems .sys-est {min-width:0;overflow-wrap:anywhere}
+#systems .sys-est p:first-child b {color:var(--dark)}
+#systems .sys-est strong {display:block;font:normal clamp(2rem,4vw,3.15rem)/1.16 var(--serif);letter-spacing:-.025em;margin:.52rem 0}
+#systems .sys-est p {font-size:.94rem;line-height:1.6}
+#systems .sys-est p:last-child {color:#c9dcd7;font-size:.85rem;margin-top:.2rem}
+#systems .sys-saving,#systems .sys-invalid {font-size:.92rem;background:#fff1;border-radius:.55rem;padding:.8rem 1rem}
+#systems .sys-invalid {color:#ffd5c6}
+#systems .sys-limit {line-height:1.6;font-size:.81rem;color:#c4d8d4;margin-top:.95rem}
+#systems .sys-source {margin-top:.92rem}
+@media (prefers-reduced-motion:no-preference) {
+  #systems .sys-track i {animation:appear .2s ease-out}
+}
+@media (min-width:811px) and (max-width:1030px) {
+  .top:has(a[href="#systems"]) {gap:1rem}
+  nav:has(a[href="#systems"]) {gap:.85rem;font-size:.82rem}
+}
+@media (min-width:811px) and (max-width:910px) {
+  nav:has(a[href="#systems"]) a:last-child {display:none}
+}
+@media (min-width:421px) and (max-width:810px) {
+  nav:has(a[href="#systems"]),nav a[href="#systems"]:not(:last-child) {display:flex}
+}
+@media (max-width:570px) {
+  nav:has(a[href="#systems"]) a:last-child {display:none}
+  nav a[href="#systems"] {font-size:.79rem}
+}
+@media (max-width:810px) {
+  #quality .follow-up {grid-template-columns:1fr}
+  #systems .sys-row {grid-template-columns:minmax(0,1fr) 8.5rem minmax(0,1fr);gap:1rem;padding:.6rem 0}
+  #systems .sys-val,#systems .sys-val.sys-b {display:block;font-size:.87rem}
+  #systems .sys-val b {min-width:0}
+  #systems .sys-row:nth-child(2) b {font-size:.92rem}
+  #systems .sys-track {margin-top:.4rem}
+  #systems .sys-est p {font-size:.86rem}
+}
+@media (max-width:575px) {
+  #systems {--sys-pad:1rem}
+  #systems .sys-pair {padding-block:1.1rem;gap:.95rem;grid-template-columns:1fr}
+  #systems .sys-pair p {font-size:.82rem}
+  #systems .sys-pair select {margin:.35rem 0}
+  #systems .sys-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .85rem;padding:.72rem 0}
+  #systems .sys-row [role=rowheader] {grid-column:1/-1;text-align:left;font-weight:600;font-size:.81rem}
+  #systems .sys-row .sys-val.sys-a {grid-column:1;grid-row:2}
+  #systems .sys-row .sys-val.sys-b {grid-column:2;grid-row:2}
+  #systems .sys-val b::before {font:600 .78rem var(--mono);color:var(--side);margin-right:.35rem}
+  #systems .sys-val.sys-a b::before {content:"A"}
+  #systems .sys-val.sys-b b::before {content:"B"}
+  #systems .sys-row:nth-child(2) b {font-size:.87rem}
+  #systems .sys-chart-head {margin-top:1rem}
+  #systems .sys-chart-head .switch {width:100%}
+  #systems .sys-chart-head button {white-space:normal;flex:1 1 auto}
+  #systems .sys-rates {grid-template-columns:1fr 1fr;margin:1rem 0}
+  #systems .sys-rates label:first-child {grid-column:1/-1}
+  #systems .sys-rates label {font-size:.8rem}
+  #systems .sys-estimates {grid-template-columns:1fr;gap:1rem;padding:1rem 0}
+  #systems .sys-est+.sys-est {border-top:1px solid #466561;padding-top:1rem}
+  #systems .sys-est strong {margin:.3rem 0}
+}
+@media print {
+  #systems .sys-rates input,#systems .sys-cost,#systems .sys-study {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #systems .sys-cost,#systems .sys-study {break-inside:avoid}
+}

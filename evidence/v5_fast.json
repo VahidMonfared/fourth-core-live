@@ -1,0 +1,353 @@
+{
+  "start_utc": "2026-12-20T06:04:58.833591+00:00",
+  "seed": 184287,
+  "environment": {
+    "python": "3.10.2",
+    "system": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_processors": 20,
+    "physical_cores": 14,
+    "sqlite": "3.35.5",
+    "packages": {
+      "psutil": "6.0.0",
+      "fastapi": "0.116.1",
+      "pydantic": "2.11.7",
+      "uvicorn": "0.35.0",
+      "h11": "0.16.0",
+      "starlette": "0.46.2",
+      "anyio": "4.14.2"
+    }
+  },
+  "protocol": "One worker per arm, loopback, persistent HTTP clients, h11, local rules, ask plus export",
+  "sha256": {
+    "server.py": "4f3804920154c985bc99fdb6c691a87f9cbf673b306c00dcd44ebab6cf27398f",
+    "agent.py": "40b6068f88bf12d93b6ef1d75b2f26ea4c2b8b413794f1affc40a0ca769bcecf",
+    "edge.py": "e79631944a7536dd244e59db860be90ad80d9c7a7acf9cf398123ac891418bbf",
+    "intent_cues.py": "70587356bd94b5798a304a010702594c5a3503c0b436886ee65e45edabeddc0a",
+    "policy.py": "b89ba6663078bbdf5130f7be031ccb28b46830fb56326a669f8caabf8012c27f",
+    "live.py": "c32c3cb4cfd316a7a925c4bf5fe52642d784c83cdfd7537a3b3948c9e192dc90",
+    "scripts/v5_load.py": "dd1c710a95bf5b10630055264db55991b8461d2bd355b45e66d312f15f431e75",
+    "results/v4.json": "71e5874f19a489b716beff3a146e8ed093e674b8bae3fdd3b25032feb33ceee1",
+    "results/v4_model.json": "92426da4286fe9e8dfcbd96d64751cd7d9cb81e429f4daddfadf610bf4d5c0dc",
+    "results/manifest.json": "bf1d968dda8b1e17081dcfb7c1a30a9a88354eda0a6749982aca3316243a1b73",
+    "server_fast.py": "282c1cba03bccfd07960afc5d195e5614e579de8cd36a6841a7c607b58f15610",
+    "scripts/v5_fast.py": "93afe060c02a0b89dc78521746b6de648f85e385cce206dbf9e125225c68fc6e",
+    "docs/v5_fast_plan.md": "cb5839dfb35564363a787fc60452448713a9fc9b33d55b58d6f793cd19fcd495"
+  },
+  "stages": [
+    {
+      "arm": "server",
+      "phase": "analysis",
+      "clients": 1,
+      "resources": {
+        "server_mean_cores": 0.7683,
+        "driver_mean_cores": 0.0867,
+        "host_cpu_percent": 11.2,
+        "server_peak_threads_sampled": 14,
+        "rss_samples": 34,
+        "server_rss_start_mib": 100.04,
+        "server_rss_end_mib": 101.38,
+        "server_rss_max_mib": 101.38,
+        "driver_rss_max_mib": 76.29
+      },
+      "attempted": 140,
+      "successful": 140,
+      "errors": 0,
+      "failures": {},
+      "elapsed_s": 6.670524300003308,
+      "successful_per_s": 20.987855482354,
+      "bytes": 10774782,
+      "http_status": {
+        "200": 280
+      },
+      "total_ms": {
+        "n": 140,
+        "p50": 44.65100000379607,
+        "p95": 77.32799999939743,
+        "p99": 112.85020000650547,
+        "p100": 135.14919999579433
+      },
+      "first_ms": {
+        "n": 140,
+        "p50": 38.835800005472265,
+        "p95": 67.63299999875017,
+        "p99": 83.56099999218713,
+        "p100": 97.26450000016484
+      },
+      "export_ms": {
+        "n": 140,
+        "p50": 2.642899999045767,
+        "p95": 5.760700005339459,
+        "p99": 6.884100002935156,
+        "p100": 39.23179999401327
+      },
+      "first_ms_by_kind": {
+        "audit": {
+          "n": 112,
+          "p50": 37.79239999130368,
+          "p95": 65.25909999618307,
+          "p99": 74.76229999156203,
+          "p100": 78.00120000320021
+        },
+        "rank": {
+          "n": 28,
+          "p50": 42.67120000440627,
+          "p95": 83.56099999218713,
+          "p99": 97.26450000016484,
+          "p100": 97.26450000016484
+        }
+      }
+    },
+    {
+      "arm": "server",
+      "phase": "analysis",
+      "clients": 16,
+      "resources": {
+        "server_mean_cores": 0.9908,
+        "driver_mean_cores": 0.0859,
+        "host_cpu_percent": 15.9,
+        "server_peak_threads_sampled": 22,
+        "rss_samples": 34,
+        "server_rss_start_mib": 101.39,
+        "server_rss_end_mib": 105.01,
+        "server_rss_max_mib": 105.98,
+        "driver_rss_max_mib": 77.39
+      },
+      "attempted": 140,
+      "successful": 140,
+      "errors": 0,
+      "failures": {},
+      "elapsed_s": 6.544802600008552,
+      "successful_per_s": 21.391019493822025,
+      "bytes": 10774786,
+      "http_status": {
+        "200": 280
+      },
+      "total_ms": {
+        "n": 140,
+        "p50": 303.9113999984693,
+        "p95": 2489.7498000063933,
+        "p99": 3754.420500001288,
+        "p100": 4607.779599988135
+      },
+      "first_ms": {
+        "n": 140,
+        "p50": 230.50420000799932,
+        "p95": 2416.0775000054855,
+        "p99": 3701.105700005428,
+        "p100": 4525.589700002456
+      },
+      "export_ms": {
+        "n": 140,
+        "p50": 56.90100000356324,
+        "p95": 137.76290000532754,
+        "p99": 170.4463000060059,
+        "p100": 209.24470000318252
+      },
+      "first_ms_by_kind": {
+        "audit": {
+          "n": 112,
+          "p50": 221.3469999987865,
+          "p95": 2426.8232000031276,
+          "p99": 3701.105700005428,
+          "p100": 4525.589700002456
+        },
+        "rank": {
+          "n": 28,
+          "p50": 234.24510000040755,
+          "p95": 1367.7212999900803,
+          "p99": 2478.073400008725,
+          "p100": 2478.073400008725
+        }
+      }
+    },
+    {
+      "arm": "server_fast",
+      "phase": "analysis",
+      "clients": 1,
+      "resources": {
+        "server_mean_cores": 0.5483,
+        "driver_mean_cores": 0.1777,
+        "host_cpu_percent": 12.3,
+        "server_peak_threads_sampled": 8,
+        "rss_samples": 17,
+        "server_rss_start_mib": 99.28,
+        "server_rss_end_mib": 99.5,
+        "server_rss_max_mib": 99.66,
+        "driver_rss_max_mib": 82.73
+      },
+      "attempted": 140,
+      "successful": 140,
+      "errors": 0,
+      "failures": {},
+      "elapsed_s": 3.0775866999902064,
+      "successful_per_s": 45.49018878995205,
+      "bytes": 10774728,
+      "http_status": {
+        "200": 280
+      },
+      "total_ms": {
+        "n": 140,
+        "p50": 19.66550000361167,
+        "p95": 39.523500003269874,
+        "p99": 55.07980000402313,
+        "p100": 55.43129998841323
+      },
+      "first_ms": {
+        "n": 140,
+        "p50": 13.758800007053651,
+        "p95": 25.175999995553866,
+        "p99": 41.30369999620598,
+        "p100": 42.61889999906998
+      },
+      "export_ms": {
+        "n": 140,
+        "p50": 2.456899994285777,
+        "p95": 5.833699993672781,
+        "p99": 7.108999998308718,
+        "p100": 7.240000006277114
+      },
+      "first_ms_by_kind": {
+        "audit": {
+          "n": 112,
+          "p50": 13.202200003433973,
+          "p95": 21.404799990705214,
+          "p99": 25.803299999097362,
+          "p100": 41.30369999620598
+        },
+        "rank": {
+          "n": 28,
+          "p50": 17.683099998976104,
+          "p95": 40.59679999772925,
+          "p99": 42.61889999906998,
+          "p100": 42.61889999906998
+        }
+      }
+    },
+    {
+      "arm": "server_fast",
+      "phase": "analysis",
+      "clients": 16,
+      "resources": {
+        "server_mean_cores": 0.7168,
+        "driver_mean_cores": 0.2233,
+        "host_cpu_percent": 14.8,
+        "server_peak_threads_sampled": 18,
+        "rss_samples": 15,
+        "server_rss_start_mib": 99.5,
+        "server_rss_end_mib": 102.3,
+        "server_rss_max_mib": 102.3,
+        "driver_rss_max_mib": 83.88
+      },
+      "attempted": 140,
+      "successful": 140,
+      "errors": 0,
+      "failures": {},
+      "elapsed_s": 2.6593006000039168,
+      "successful_per_s": 52.64542113057614,
+      "bytes": 10774764,
+      "http_status": {
+        "200": 280
+      },
+      "total_ms": {
+        "n": 140,
+        "p50": 270.3732999943895,
+        "p95": 463.1155000097351,
+        "p99": 492.7966999966884,
+        "p100": 521.0485999996308
+      },
+      "first_ms": {
+        "n": 140,
+        "p50": 226.22450000199024,
+        "p95": 404.5717999979388,
+        "p99": 427.06339999858756,
+        "p100": 430.3051000024425
+      },
+      "export_ms": {
+        "n": 140,
+        "p50": 27.636500002699904,
+        "p95": 99.02780000993516,
+        "p99": 159.28149998944718,
+        "p100": 202.36799999838695
+      },
+      "first_ms_by_kind": {
+        "audit": {
+          "n": 112,
+          "p50": 228.4096000075806,
+          "p95": 404.5717999979388,
+          "p99": 427.06339999858756,
+          "p100": 430.3051000024425
+        },
+        "rank": {
+          "n": 28,
+          "p50": 216.74190000339877,
+          "p95": 424.3740000092657,
+          "p99": 424.85280000255443,
+          "p100": 424.85280000255443
+        }
+      }
+    }
+  ],
+  "controls": {
+    "server": {
+      "review": {
+        "invalid_case": 422,
+        "simultaneous_rejections": 8,
+        "winners": 1,
+        "conflicts": 7,
+        "winner_note_match": true
+      },
+      "store": {
+        "statuses": {
+          "reject": 1,
+          "pending": 296
+        },
+        "exact_ids": true,
+        "records_ok": true,
+        "integrity": "ok",
+        "journal": "delete",
+        "connection_default_synchronous": 2,
+        "database_bytes": 1851392,
+        "removed": true
+      }
+    },
+    "server_fast": {
+      "review": {
+        "invalid_case": 422,
+        "simultaneous_rejections": 8,
+        "winners": 1,
+        "conflicts": 7,
+        "winner_note_match": true
+      },
+      "store": {
+        "statuses": {
+          "reject": 1,
+          "pending": 296
+        },
+        "exact_ids": true,
+        "records_ok": true,
+        "integrity": "ok",
+        "journal": "delete",
+        "connection_default_synchronous": 2,
+        "database_bytes": 1851392,
+        "removed": true
+      }
+    }
+  },
+  "end_utc": "2026-12-20T06:05:24.845878+00:00",
+  "files_stable": true,
+  "valid": true,
+  "paired": [
+    {
+      "clients": 1,
+      "throughput_ratio": 2.1674529266793803,
+      "p95_drop_percent": 48.88850092647184
+    },
+    {
+      "clients": 16,
+      "throughput_ratio": 2.4610992078138563,
+      "p95_drop_percent": 81.39911488260604
+    }
+  ],
+  "events_sha256": "286074782b9d9dff0b4d5f97d286a74098b0f8539d7e5175f048e1b9458c5ef2"
+}

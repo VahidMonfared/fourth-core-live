@@ -1,0 +1,22 @@
+{
+  "checks": 70560,
+  "cases": 2940,
+  "errors": 0,
+  "forecast": {
+    "total": 1113,
+    "correct": 862,
+    "wrong": 163,
+    "uncheckable": 88
+  },
+  "pqa": {
+    "correct": 337,
+    "n": 500,
+    "maybeDetected": 3,
+    "maybeTotal": 55,
+    "macroF1": 0.5030896505583861,
+    "withEvidence": 78,
+    "withoutEvidence": 33,
+    "accepted": 177,
+    "retainedCorrect": 132
+  }
+}

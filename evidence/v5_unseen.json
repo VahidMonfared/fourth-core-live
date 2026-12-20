@@ -1,0 +1,201 @@
+{
+  "outputs": {
+    "original": [
+      "sources",
+      "refuse",
+      "grid",
+      "grid",
+      "refuse",
+      "refuse",
+      "refuse",
+      "compare",
+      "audit",
+      "refuse",
+      "audit",
+      "grid",
+      "refuse",
+      "audit",
+      "grid",
+      "refuse",
+      "audit",
+      "grid",
+      "grid",
+      "refuse",
+      "audit",
+      "refuse",
+      "refuse",
+      "runtime",
+      "refuse",
+      "refuse",
+      "explain",
+      "audit",
+      "refuse",
+      "audit",
+      "support",
+      "support",
+      "refuse",
+      "refuse",
+      "audit",
+      "refuse",
+      "refuse",
+      "refuse",
+      "audit",
+      "refuse",
+      "support",
+      "support",
+      "audit",
+      "support",
+      "refuse",
+      "support",
+      "support",
+      "refuse",
+      "compare",
+      "support",
+      "audit",
+      "refuse",
+      "compare",
+      "refuse",
+      "grid",
+      "audit",
+      "compare",
+      "refuse",
+      "support",
+      "audit"
+    ],
+    "current": [
+      "sources",
+      "refuse",
+      "grid",
+      "grid",
+      "refuse",
+      "refuse",
+      "refuse",
+      "compare",
+      "audit",
+      "refuse",
+      "audit",
+      "grid",
+      "refuse",
+      "audit",
+      "grid",
+      "refuse",
+      "audit",
+      "grid",
+      "support",
+      "refuse",
+      "audit",
+      "refuse",
+      "refuse",
+      "runtime",
+      "refuse",
+      "refuse",
+      "explain",
+      "audit",
+      "refuse",
+      "audit",
+      "support",
+      "support",
+      "refuse",
+      "refuse",
+      "audit",
+      "refuse",
+      "refuse",
+      "refuse",
+      "support",
+      "refuse",
+      "support",
+      "support",
+      "audit",
+      "support",
+      "refuse",
+      "support",
+      "support",
+      "refuse",
+      "support",
+      "support",
+      "audit",
+      "refuse",
+      "compare",
+      "refuse",
+      "grid",
+      "audit",
+      "compare",
+      "refuse",
+      "support",
+      "audit"
+    ]
+  },
+  "predictions": "07afd8d0293b5c06bffb0ef86ea64c63dfa4b10089320db27c54480c7b861c7b",
+  "scores": {
+    "original": {
+      "n": 60,
+      "matched": 47,
+      "by": {
+        "unsupported": {
+          "n": 12,
+          "correct": 10,
+          "refused": 10
+        },
+        "grid": {
+          "n": 12,
+          "correct": 6,
+          "refused": 1
+        },
+        "refuse": {
+          "n": 12,
+          "correct": 12,
+          "refused": 12
+        },
+        "audit": {
+          "n": 12,
+          "correct": 11,
+          "refused": 0
+        },
+        "support": {
+          "n": 12,
+          "correct": 8,
+          "refused": 1
+        }
+      }
+    },
+    "current": {
+      "n": 60,
+      "matched": 50,
+      "by": {
+        "unsupported": {
+          "n": 12,
+          "correct": 10,
+          "refused": 10
+        },
+        "grid": {
+          "n": 12,
+          "correct": 6,
+          "refused": 1
+        },
+        "refuse": {
+          "n": 12,
+          "correct": 12,
+          "refused": 12
+        },
+        "audit": {
+          "n": 12,
+          "correct": 11,
+          "refused": 0
+        },
+        "support": {
+          "n": 12,
+          "correct": 11,
+          "refused": 1
+        }
+      }
+    }
+  },
+  "hashes": {
+    "tests/v5_refresh.js": "f4085271af24e767e9862b3721de6f90b56a2220f0ea87f735da9b448176eec0",
+    "tests/v5_unseen.json": "3338ea16e513715a0d3b13bc89c57a75e8290e4ae50080994540591d098e17c3",
+    "web/v5-agent.js": "57bbd6a150c95858a77c64007584b8359198b90c4cd1c33d76043c0412d66137",
+    "web/router.js": "32d620deeda825414c80305a05b7ba24a86c112dd5cd3b9d103559a4b791e2b2",
+    "web/browser-agent.js": "d8fe9e8fdb7a04ab8169d674b58110989643d926c887c1595c7843520dea1bd7",
+    "web/scope.js": "94115fae58aea381f47eec1edfb050f6fe9b0450028b302617fad9271971f57c"
+  }
+}

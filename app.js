@@ -5,6 +5,9 @@ const $ = id => document.getElementById(id);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const questions = {
   audit: "Will this spatial pattern repeat in the hidden core?",
+  quality:"How do you check for hallucinations in agent answers?",
+  cloud:"Compare edge vs cloud routing and refusals.",
+  study5:"How well did V5 transfer to other studies?",
   compare: "Compare the models",
   explain: "Explain the decision tree",
   sources: "Show data sources",
@@ -23,7 +26,7 @@ const questions = {
   runtime:"How much GPU memory did training need?"
 };
 const intents = {
-  audit: "Spatial audit", compare: "Model comparison", explain: "Decision tree",
+  quality:"Answer checks",cloud:"Edge vs cloud",study5:"V5 results",audit: "Spatial audit", compare: "Model comparison", explain: "Decision tree",
   sources: "Provenance", refuse: "Outside scope", rank: "Pair ranking", budget: "Fixed budget",
   external:"External test", stack:"V2 ensemble", grid:"Local check", features:"Features",
   world:"Three studies",
@@ -84,6 +87,9 @@ function exportLink(entry) {
     anchor.addEventListener("click",()=>{
       const record=publicLab.record(entry.data.run);
       if(entry.counts) record.coordinate_check=entry.counts;
+      if(entry.data.audit && globalThis.FourthReview)record.release={
+        stage:entry.finalReport?"final":entry.review?.action==="reject"?"rejected":entry.review?"withheld":"draft",
+        receipt:entry.receipt||null,report:entry.finalReport||null};
       if(entry.order) record.displayed_ranking={method:entry.order,rows:entry.order==="live"?entry.data.audit.ranked:publicLab.rank(entry.request,entry.order)};
       const blob = new Blob([JSON.stringify(record,null,2)],{type:"application/json"});
       const url=URL.createObjectURL(blob);
@@ -176,6 +182,7 @@ function setBusy(value, message = "") {
     node.disabled = value;
   }
   $("model").disabled = value || !catalog?.edge;
+  if(publicLab && globalThis.FourthReview)syncRelease();
 }
 
 function signed(value) {
@@ -316,9 +323,23 @@ function renderCheck(entry){
   out.append(element("p","detail","Rebuilt 5, 10 and 20-neighbor scores plus the local reference. Counts shown at k = 10. This verifies arithmetic. A forecast can still be wrong."));
 }
 
+function syncRelease(){
+  const entry=activeAudit, box=$("approval"), check=$("approval-check");
+  if(!entry?.data?.audit || !globalThis.FourthReview || !publicLab || entry.review){
+    box.hidden=true;check.checked=false;return;
+  }
+  box.hidden=false;
+  const draft=FourthReview.preflight(entry);
+  const unlocked=draft && JSON.stringify(draft)===entry.reviewSnapshot;
+  check.disabled=busy||!unlocked;
+  check.checked=!!unlocked && entry.confirmed===true;
+  $("reveal").disabled=busy||!unlocked||!check.checked;
+  $("approval-state").textContent=unlocked?"18 numerical values checked against the three visible cell maps. Review the rule and source, then confirm or reject.":entry.counts?"Mismatch found. Reject the draft or repeat verification.":"Run “Verify from cell coordinates” below. No held-out result has been requested.";
+}
 async function verifyMaps(){
   if (busy||!activeAudit) return;
   const entry=activeAudit, audit=entry.data.audit, pair=pairFor(audit.pair);
+  if(!entry.review){entry.confirmed=false;delete entry.reviewSnapshot;delete entry.counts;}
   const maps=audit.cores.slice();
   if(entry.review?.core) maps.push(entry.review.core);
   const rows=[];
@@ -333,6 +354,11 @@ async function verifyMaps(){
       rows.push({id:core.id,cells:core.cells.length,...values,matches});
     }
     entry.counts=rows;
+    if(globalThis.FourthReview && !entry.review){
+      const ready=FourthReview.preflight(entry);
+      if(ready)entry.reviewSnapshot=JSON.stringify(ready);
+      syncRelease();
+    }
     renderCheck(entry);
   } catch(error) {
     $("recount-output").textContent="Could not verify these cells.";
@@ -537,7 +563,7 @@ function renderReview() {
   if (!audit) return;
   renderMaps();
   const review = activeAudit.review;
-  $("review-title").textContent = review ? "Reviewed" : "Human review";
+  $("review-title").textContent = review ? (activeAudit.finalReport?"Final research report":review.action==="reject"?"Rejected":"Reviewed") : "Human review";
   $("review-status").className = "label " + audit.decision;
   $("review-status").textContent = audit.decision === "report" ? "Report · " + audit.direction : "Defer to review";
   $("decision").textContent = audit.reason;
@@ -559,13 +585,18 @@ function renderReview() {
   renderSecond(audit.second);
   $("note").value = activeAudit.draft || "";
   $("review-form").hidden = Boolean(review);
-  $("review-response").textContent = review?.answer || "";
+  $("review-response").textContent = activeAudit.finalReport?.text || review?.answer || "";
+  if(publicLab && globalThis.FourthReview)syncRelease();
   if(candidate && review?.core && review.core.E>=5 && review.core.score!==0) {
     const same=(review.core.score>0)===(candidate.direction==="enriched");
     $("review-response").append(element("p","","The separate V2 suggestion "+(same?"agreed":"disagreed")+" with this observation."));
   }
   renderCheck(activeAudit);
   $("review-links").replaceChildren();
+  if(publicLab && globalThis.FourthReview){
+    $("review-links").append(link("Original cell data ↗","https://doi.org/10.17632/mpjzbtfgfr.1"));
+    if(activeAudit.finalReport)$("review-links").append(exportLink(activeAudit));
+  }
   if (activeAudit !== responseEntry) {
     $("review-links").append(button("View audit trace", () => {
       renderAnswer(activeAudit);
@@ -621,6 +652,11 @@ function renderAnswer(entry) {
   const question = element("h3", "", request.question);
   question.dir = "auto";
   $("response").replaceChildren(info, question, element("p", "answer", data.answer));
+  if(publicLab && data.audit && globalThis.FourthReview){
+    const badge=element("div","draft-status",entry.finalReport?"Completed · original draft":review?.action==="reject"?"Rejected · draft retained for audit":review?"Unverified · release blocked":"Draft · waiting for human review");
+    info.after(badge);
+    if(entry.finalReport)$("response").append(element("p","review-final",entry.finalReport.text));
+  }
   if (data.audit?.ranked?.length) renderRanking(entry);
   if(data.team)FourthTeam.show($("response"),data.team);
   if(data.follow){
@@ -646,6 +682,11 @@ function renderAnswer(entry) {
   }));
   $("provenance").hidden = !trace.length;
   $("agent-links").replaceChildren(exportLink(entry), button("Study figures", () => showTab("study")));
+  if(publicLab && data.audit && !entry.review && globalThis.FourthReview)$("agent-links").prepend(button("Review draft",()=>{$("review-box").scrollIntoView({block:"center"});}));
+  if(["quality","cloud","study5"].includes(topic)){
+    $("agent-links").prepend(link("Inspect results ↗","./validation.html"+(topic==="quality"?"#quality":topic==="cloud"?"#platform":"")));
+    $("agent-links").append(link("Published protocol ↗",publicLab.repo+"/blob/main/evidence/v5_results.md"));
+  }
   if(topic==="world") $("agent-links").prepend(button("Explore all 15 methods",()=>openChallenge(data.panel)));
   if(data.team||topic==="reliability") $("agent-links").prepend(button("Open reliability lab",()=>{showTab("study");$("reliability").scrollIntoView({block:"start"});}));
   renderReview();
@@ -796,11 +837,24 @@ async function reviewAudit(action) {
   const body = {run: data.run, action, note: $("note").value.trim()};
   setBusy(true, action === "reject" ? "Recording rejection…" : "Checking the held-out core…");
   try {
+    const receipt=(publicLab && globalThis.FourthReview && action==="reveal")?FourthReview.authorize(activeAudit,activeAudit.confirmed):null;
     const review = await api("review", body);
     if (action === "reveal" && review.core?.id !== data.audit.hidden) {
       throw new Error("The held-out core could not be verified. Check this run’s JSON record.");
     }
     activeAudit.review = {...review, action, core: action === "reveal" ? review.core : null};
+    if(receipt){
+      activeAudit.receipt=receipt;
+      try{
+        const values=rebuildGraph(review.core.cells,catalog.types)(pairFor(data.audit.pair));
+        activeAudit.finalReport=FourthReview.finish(receipt,review.core,values);
+        activeAudit.review.trace=[...(review.trace||[]),{tool:"Release check",detail:"18 visible values verified before approval. Six held-out values verified after approval."}];
+      }catch(error){
+        activeAudit.review.core=null;
+        activeAudit.review.answer="Evidence mismatch after approval. Final report withheld.";
+        activeAudit.review.trace=[{tool:"Release blocked",detail:"Held-out evidence failed verification."}];
+      }
+    }
     if(action==="reveal") delete activeAudit.counts;
     activeAudit.draft = "";
     renderAnswer(activeAudit);
@@ -816,6 +870,12 @@ async function reviewAudit(action) {
 function wireEvents() {
   if(publicLab){
     $("recount").addEventListener("click",verifyMaps);
+    if(globalThis.FourthReview){
+      $("reveal").textContent="Confirm & check";
+      $("approval-check").addEventListener("change",event=>{if(activeAudit){activeAudit.confirmed=event.target.checked;syncRelease();}});
+      const anchor=element("a","validation-link","Validation ↗");anchor.href="./validation.html";
+      document.querySelector(".mast nav").append(anchor);
+    }
     $("slots").addEventListener("input",renderCapacity);
     $("validation").hidden=false;
     $("tools-demo").hidden=false;
@@ -824,7 +884,7 @@ function wireEvents() {
       $("question").value="P18, B cells and CD8, hold out 35_A. Check the local background.";
       $("question").focus();
     });
-    for(const key of ["attribution","reliability","world","external","stack","features","neuron","support","grid","phenotype","runtime"]){
+    for(const key of ["quality","attribution","study5","cloud","reliability","world","external","stack","features","neuron","support","grid","phenotype","runtime"]){
       const item=element("button","",intents[key]);item.type="button";item.dataset.intent=key;
       $("prompts").append(item);
     }
@@ -892,7 +952,7 @@ async function init() {
     $("example-menu").hidden = !catalog.examples.length;
     const example=publicLab ? new URLSearchParams(location.search).get("case"):"";
     const demoIndex=example==="extra"?5:example==="reversal"?4:example==="miss"?2:example==="mixed"?1:0;
-    if (example==="shap")loadCase({patient:"P01",pair:"CD8_Stroma",hidden:"1_A"});
+    if (example==="shap"||example==="review")loadCase({patient:"P01",pair:"CD8_Stroma",hidden:"1_A"});
     else if (catalog.examples.length) loadCase(catalog.examples[demoIndex]||catalog.examples[0]);
     else updateCores();
     $("model").checked = !publicLab && Boolean(catalog.edge);
@@ -902,8 +962,10 @@ async function init() {
       : "The language model is unavailable. The agent uses local rules.";
     renderStudy();
     $("workspace").hidden = false;
-    await ask(example==="shap"?questions.attribution:example==="reversal"?questions.grid:example==="rank"?questions.rank:questions.audit, true);
-    if(example==="shap"){
+    await ask(example==="quality"?questions.quality:example==="shap"?questions.attribution:example==="reversal"?questions.grid:example==="rank"?questions.rank:questions.audit, true);
+    if(example==="review"){
+      $("review-box").scrollIntoView({block:"center"});
+    } else if(example==="shap"||example==="quality"){
       $("response").scrollIntoView({block:"center"});
     } else if(example==="reliability"||example==="triangle"){
       showTab("study");

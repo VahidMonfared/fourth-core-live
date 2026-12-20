@@ -1,0 +1,13 @@
+.approval {margin:1rem 0;padding:1.1rem 1.2rem;border-radius:12px;background:#f1f6f4;border:1px solid #d1e4dc;color:#153f3b}
+.approval p {margin:.45rem 0 .8rem;font-size:.94rem;line-height:1.5}
+.approval label {display:flex;align-items:flex-start;gap:.6rem;line-height:1.4;cursor:pointer;font-size:.93rem;font-weight:620}
+.approval input {accent-color:#046354;width:18px;height:18px;flex:none;margin:.05rem 0 0}
+.approval small {display:block;margin:.65rem 0 0;color:#526964;font-size:.82rem;line-height:1.45}
+.draft-status {display:inline-block;font-size:.82rem;font-weight:650;color:#754413;background:#fbf1e4;padding:.33rem .65rem;margin-bottom:.7rem;border-radius:6px}
+.review-final {border-left:3px solid #087668;padding:.65rem .9rem;background:#f0f7f3;line-height:1.55}
+#review-box,#approval {scroll-margin:5rem}
+nav .validation-link {font-size:.9rem;font-weight:600;color:#087668;}
+#review-form button:disabled {opacity:.55;cursor:not-allowed}
+@media(max-width:1020px){.mast {gap:1rem} .mast nav {gap:1rem} }
+@media(max-width:680px){.mast nav{flex-wrap:wrap;gap:.45rem}.mast nav .validation-link,.mast nav button{font-size:.8rem}}
+@media(max-width:410px){.mast nav .validation-link{flex:1 0 100%;margin:.1rem 0 .4rem}}

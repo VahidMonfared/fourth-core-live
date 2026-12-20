@@ -1,0 +1,47 @@
+[
+  {
+    "source": "crc",
+    "fields_per_person": 2,
+    "ranked_sha256": "4144cd56a6ea0ded694d39249eae4112c7051b07cca7df9a2d21871f538d0e11"
+  },
+  {
+    "source": "nt",
+    "fields_per_person": 2,
+    "ranked_sha256": "55435f4e1d16cba76736df8031823459b388839fceee53ccfb6e293d3bd67ed4"
+  },
+  {
+    "source": "spain",
+    "fields_per_person": 2,
+    "ranked_sha256": "5977a66c54baa12c5080c2423fb4795079221e33972fa36d89f8f5a6b617c92d"
+  },
+  {
+    "source": "stanford",
+    "fields_per_person": 2,
+    "ranked_sha256": "dab55a93bd63a4afea95070e0e7d4704dd62d07090290acb32abcf170753c0d6"
+  },
+  {
+    "source": "crc",
+    "fields_per_person": 3,
+    "ranked_sha256": "d115f6fac4fc79f97356a9b72c4329aa7dddaa4daa9bfa44b8df10d47175c91e"
+  },
+  {
+    "source": "nt",
+    "fields_per_person": 3,
+    "ranked_sha256": "c77ef493effd206d0c2b62f5d15a8756a25e8814f9cd3f5ff325caac159f239f"
+  },
+  {
+    "source": "crc",
+    "fields_per_person": 4,
+    "ranked_sha256": "2f2ad27ba38b4d49ae7950d47e44cd06aae2bdd4fd59b2e43cdf087acc77b011"
+  },
+  {
+    "source": "nt",
+    "fields_per_person": 4,
+    "ranked_sha256": "19103a8874f8ad3ea93aeb941c9da8edeaacc07cd267aa59ab2decea396cfc17"
+  },
+  {
+    "source": "spain",
+    "fields_per_person": 4,
+    "ranked_sha256": "aeb4d125b32f1a121789494f686198d2fab00d05cd483ad37c6f873503f2bcb2"
+  }
+]

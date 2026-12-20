@@ -1,0 +1,111 @@
+{
+  "test_cases": 100,
+  "sha256": "3474add563a8bbe1d50d4ba974e9ad0a147ebb98b34bba5da40f474af518a828",
+  "run": "https://github.com/VahidMonfared/fourth-core-live/actions/runs/50588835458",
+  "methods": {
+    "qwen": {
+      "name": "Laptop \u00b7 3B",
+      "correct": 69,
+      "calls": 100,
+      "ms": 536.719,
+      "p95": 841.418,
+      "refused": 20,
+      "false_refusal": 18,
+      "en": 55,
+      "fa": 14
+    },
+    "hybrid": {
+      "name": "Laptop \u00b7 cues + 3B",
+      "correct": 81,
+      "calls": 31,
+      "ms": 170.632,
+      "p95": 725.837,
+      "refused": 16,
+      "false_refusal": 7,
+      "en": 66,
+      "fa": 15
+    },
+    "3b_all": {
+      "name": "Cloud \u00b7 3B",
+      "correct": 64,
+      "calls": 100,
+      "ms": 748.183,
+      "p95": 1193.494,
+      "refused": 20,
+      "false_refusal": 22,
+      "en": 50,
+      "fa": 14
+    },
+    "3b_hybrid": {
+      "name": "Cloud \u00b7 cues + 3B",
+      "correct": 81,
+      "calls": 31,
+      "ms": 239.746,
+      "p95": 1056.239,
+      "refused": 16,
+      "false_refusal": 8,
+      "en": 66,
+      "fa": 15
+    },
+    "7b_all": {
+      "name": "Cloud \u00b7 7B",
+      "correct": 72,
+      "calls": 100,
+      "ms": 1652.484,
+      "p95": 2585.915,
+      "refused": 20,
+      "false_refusal": 1,
+      "en": 57,
+      "fa": 15
+    },
+    "7b_hybrid": {
+      "name": "Cloud \u00b7 cues + 7B",
+      "correct": 79,
+      "calls": 31,
+      "ms": 523.646,
+      "p95": 2327.964,
+      "refused": 16,
+      "false_refusal": 0,
+      "en": 63,
+      "fa": 16
+    }
+  },
+  "paired": {
+    "hybrid_vs_7b_all": {
+      "more": 16,
+      "less": 7,
+      "different": 29,
+      "paired_p": 0.0931396484375
+    },
+    "hybrid_vs_7b_hybrid": {
+      "more": 4,
+      "less": 2,
+      "different": 11,
+      "paired_p": 0.6875
+    },
+    "qwen_vs_3b_all": {
+      "more": 6,
+      "less": 1,
+      "different": 8,
+      "paired_p": 0.125
+    },
+    "hybrid_vs_3b_hybrid": {
+      "more": 0,
+      "less": 0,
+      "different": 1,
+      "paired_p": 1.0
+    },
+    "3b_hybrid_vs_3b_all": {
+      "more": 24,
+      "less": 7,
+      "different": 33,
+      "paired_p": 0.003326892852783203
+    },
+    "7b_hybrid_vs_7b_all": {
+      "more": 12,
+      "less": 5,
+      "different": 18,
+      "paired_p": 0.143463134765625
+    }
+  }
+}

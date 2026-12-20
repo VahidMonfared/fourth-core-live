@@ -1,0 +1,9 @@
+# Matched local API test
+
+The original [HTTP load test](v5_load.md) identified slow concurrent analysis and export. This is an engineering comparison on a known workload. Its results do not measure model generalization.
+
+1. Keep the original analysis, review, request validation, access rules and evidence hashes. The candidate queues writes before dispatch to worker threads and returns native JSON directly for the two POST handlers. Preserve the SQLite journal and synchronous settings in both arms. No response cache, delayed commits or database substitutions.
+2. Use a disposable database in a fresh process for each arm. Run one Uvicorn worker, h11, asyncio, loopback and identical persistent clients. Use the exact load harness for concurrent rejection, reference checks, the workload and nearest-rank quantiles. Both arms warm with 16 lookups and 16 analyses. Language model routing is off.
+3. Run the original implementation first, then the candidate, once each. In each process run 140 workflows with one client and repeat the same 140 with 16 clients. Per stage, 112 ask for one audit and 28 ask for a ranking. Every workflow includes an immediate export, response parsing and checks. All 35 public colorectal participants and 140 omitted regions appear once per stage.
+4. Report validated workflows per wall second and p95 total workflow time for both client counts. Show failures, the p50, p99 and maximum, endpoint times and sampled memory separately. Keep the individual anonymous timings. Cross-check the full set of stored IDs and statuses, SQLite integrity and review-race results. A speedup claim requires zero failed workflows and successful checks in both arms.
+5. This single, fixed-order comparison measures combined changes. It cannot establish which change helped or whether an effect persists across hosts, long sessions or language model calls. Do not replace an unfavorable completed run with a faster trial.

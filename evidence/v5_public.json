@@ -1,0 +1,1432 @@
+{
+  "panels": [
+    {
+      "k": 4,
+      "source": "All cohorts",
+      "people": 25,
+      "cells": 385663,
+      "fields": 100,
+      "ceiling": 744,
+      "perfect": 47,
+      "gate": {
+        "correct": 349,
+        "wrong": 7,
+        "uncheckable": 6,
+        "issued": 362,
+        "ci95": [
+          0.9346398944193062,
+          0.9857142857142858
+        ],
+        "types": 8
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 663,
+          "wrong": 39,
+          "uncheckable": 98,
+          "issued": 800,
+          "ci95": [
+            0.78375,
+            0.86625
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 656,
+          "wrong": 41,
+          "uncheckable": 103,
+          "issued": 800,
+          "ci95": [
+            0.77625,
+            0.8575
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 646,
+          "wrong": 43,
+          "uncheckable": 111,
+          "issued": 800,
+          "ci95": [
+            0.76,
+            0.85125
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 665,
+          "wrong": 39,
+          "uncheckable": 96,
+          "issued": 800,
+          "ci95": [
+            0.78875,
+            0.8675
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 654,
+          "wrong": 51,
+          "uncheckable": 95,
+          "issued": 800,
+          "ci95": [
+            0.77125,
+            0.8575
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 657,
+          "wrong": 45,
+          "uncheckable": 98,
+          "issued": 800,
+          "ci95": [
+            0.77625,
+            0.86
+          ]
+        },
+        {
+          "name": "TONIC logistic",
+          "correct": 661,
+          "wrong": 46,
+          "uncheckable": 93,
+          "issued": 800,
+          "ci95": [
+            0.7775,
+            0.8675
+          ]
+        },
+        {
+          "name": "TONIC XGBoost",
+          "correct": 644,
+          "wrong": 60,
+          "uncheckable": 96,
+          "issued": 800,
+          "ci95": [
+            0.75875,
+            0.84625
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 662,
+          "wrong": 39,
+          "uncheckable": 99,
+          "issued": 800,
+          "ci95": [
+            0.7825,
+            0.865
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "source": "Stage III colorectal",
+      "people": 14,
+      "cells": 283996,
+      "fields": 56,
+      "ceiling": 446,
+      "perfect": 46,
+      "gate": {
+        "correct": 254,
+        "wrong": 4,
+        "uncheckable": 0,
+        "issued": 258,
+        "ci95": [
+          0.9609358016304348,
+          1.0
+        ],
+        "types": 8
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 426,
+          "wrong": 11,
+          "uncheckable": 11,
+          "issued": 448,
+          "ci95": [
+            0.8973214285714286,
+            0.9866071428571429
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 419,
+          "wrong": 15,
+          "uncheckable": 14,
+          "issued": 448,
+          "ci95": [
+            0.8839285714285714,
+            0.9709821428571429
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 418,
+          "wrong": 17,
+          "uncheckable": 13,
+          "issued": 448,
+          "ci95": [
+            0.8816964285714286,
+            0.96875
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 425,
+          "wrong": 11,
+          "uncheckable": 12,
+          "issued": 448,
+          "ci95": [
+            0.8928571428571429,
+            0.9866071428571429
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 419,
+          "wrong": 18,
+          "uncheckable": 11,
+          "issued": 448,
+          "ci95": [
+            0.875,
+            0.9754464285714286
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 419,
+          "wrong": 14,
+          "uncheckable": 15,
+          "issued": 448,
+          "ci95": [
+            0.875,
+            0.9776785714285714
+          ]
+        },
+        {
+          "name": "TONIC logistic",
+          "correct": 421,
+          "wrong": 15,
+          "uncheckable": 12,
+          "issued": 448,
+          "ci95": [
+            0.8705357142857143,
+            0.984375
+          ]
+        },
+        {
+          "name": "TONIC XGBoost",
+          "correct": 418,
+          "wrong": 23,
+          "uncheckable": 7,
+          "issued": 448,
+          "ci95": [
+            0.8705357142857143,
+            0.9776785714285714
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 425,
+          "wrong": 11,
+          "uncheckable": 12,
+          "issued": 448,
+          "ci95": [
+            0.8928571428571429,
+            0.9866071428571429
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "source": "NeoTRIP breast",
+      "people": 5,
+      "cells": 15532,
+      "fields": 20,
+      "ceiling": 137,
+      "perfect": 1,
+      "gate": {
+        "correct": 25,
+        "wrong": 3,
+        "uncheckable": 4,
+        "issued": 32,
+        "ci95": [
+          0.46153846153846156,
+          0.9629629629629629
+        ],
+        "types": 7
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 103,
+          "wrong": 15,
+          "uncheckable": 42,
+          "issued": 160,
+          "ci95": [
+            0.49375,
+            0.73125
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 106,
+          "wrong": 14,
+          "uncheckable": 40,
+          "issued": 160,
+          "ci95": [
+            0.5125,
+            0.75
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 96,
+          "wrong": 14,
+          "uncheckable": 50,
+          "issued": 160,
+          "ci95": [
+            0.44375,
+            0.75
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 108,
+          "wrong": 14,
+          "uncheckable": 38,
+          "issued": 160,
+          "ci95": [
+            0.5375,
+            0.75625
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 103,
+          "wrong": 16,
+          "uncheckable": 41,
+          "issued": 160,
+          "ci95": [
+            0.5,
+            0.75625
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 108,
+          "wrong": 17,
+          "uncheckable": 35,
+          "issued": 160,
+          "ci95": [
+            0.5375,
+            0.75625
+          ]
+        },
+        {
+          "name": "TONIC logistic",
+          "correct": 109,
+          "wrong": 15,
+          "uncheckable": 36,
+          "issued": 160,
+          "ci95": [
+            0.54375,
+            0.7625
+          ]
+        },
+        {
+          "name": "TONIC XGBoost",
+          "correct": 99,
+          "wrong": 19,
+          "uncheckable": 42,
+          "issued": 160,
+          "ci95": [
+            0.50625,
+            0.70625
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 104,
+          "wrong": 16,
+          "uncheckable": 40,
+          "issued": 160,
+          "ci95": [
+            0.49375,
+            0.75
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "source": "Spain breast",
+      "people": 6,
+      "cells": 86135,
+      "fields": 24,
+      "ceiling": 161,
+      "perfect": 0,
+      "gate": {
+        "correct": 70,
+        "wrong": 0,
+        "uncheckable": 2,
+        "issued": 72,
+        "ci95": [
+          0.9298245614035088,
+          1.0
+        ],
+        "types": 6
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 134,
+          "wrong": 13,
+          "uncheckable": 45,
+          "issued": 192,
+          "ci95": [
+            0.6197916666666666,
+            0.7760416666666666
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 131,
+          "wrong": 12,
+          "uncheckable": 49,
+          "issued": 192,
+          "ci95": [
+            0.609375,
+            0.7552083333333334
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 132,
+          "wrong": 12,
+          "uncheckable": 48,
+          "issued": 192,
+          "ci95": [
+            0.5989583333333334,
+            0.7760416666666666
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 132,
+          "wrong": 14,
+          "uncheckable": 46,
+          "issued": 192,
+          "ci95": [
+            0.6197916666666666,
+            0.7552083333333334
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 132,
+          "wrong": 17,
+          "uncheckable": 43,
+          "issued": 192,
+          "ci95": [
+            0.6041666666666666,
+            0.765625
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 130,
+          "wrong": 14,
+          "uncheckable": 48,
+          "issued": 192,
+          "ci95": [
+            0.5989583333333334,
+            0.75
+          ]
+        },
+        {
+          "name": "TONIC logistic",
+          "correct": 131,
+          "wrong": 16,
+          "uncheckable": 45,
+          "issued": 192,
+          "ci95": [
+            0.6041666666666666,
+            0.7604166666666666
+          ]
+        },
+        {
+          "name": "TONIC XGBoost",
+          "correct": 127,
+          "wrong": 18,
+          "uncheckable": 47,
+          "issued": 192,
+          "ci95": [
+            0.5625,
+            0.7552083333333334
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 133,
+          "wrong": 12,
+          "uncheckable": 47,
+          "issued": 192,
+          "ci95": [
+            0.6197916666666666,
+            0.7604166666666666
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "source": "All cohorts",
+      "people": 131,
+      "cells": 782316,
+      "fields": 393,
+      "ceiling": 2961,
+      "perfect": 187,
+      "gate": {
+        "correct": 1270,
+        "wrong": 19,
+        "uncheckable": 21,
+        "issued": 1310,
+        "ci95": [
+          0.9559745909935495,
+          0.9808138751300679
+        ],
+        "types": 8
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 2691,
+          "wrong": 126,
+          "uncheckable": 327,
+          "issued": 3144,
+          "ci95": [
+            0.8342875318066157,
+            0.8762722646310432
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 2690,
+          "wrong": 141,
+          "uncheckable": 313,
+          "issued": 3144,
+          "ci95": [
+            0.8342875318066157,
+            0.8753180661577609
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 2649,
+          "wrong": 129,
+          "uncheckable": 366,
+          "issued": 3144,
+          "ci95": [
+            0.8196564885496184,
+            0.8638676844783715
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 2698,
+          "wrong": 136,
+          "uncheckable": 310,
+          "issued": 3144,
+          "ci95": [
+            0.837468193384224,
+            0.8781806615776081
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 2705,
+          "wrong": 137,
+          "uncheckable": 302,
+          "issued": 3144,
+          "ci95": [
+            0.8393686386768449,
+            0.8804071246819338
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 2681,
+          "wrong": 138,
+          "uncheckable": 325,
+          "issued": 3144,
+          "ci95": [
+            0.8311068702290076,
+            0.8734096692111959
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 2701,
+          "wrong": 130,
+          "uncheckable": 313,
+          "issued": 3144,
+          "ci95": [
+            0.8381043256997456,
+            0.8788167938931297
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "source": "Stage III colorectal",
+      "people": 19,
+      "cells": 331007,
+      "fields": 57,
+      "ceiling": 456,
+      "perfect": 48,
+      "gate": {
+        "correct": 261,
+        "wrong": 4,
+        "uncheckable": 0,
+        "issued": 265,
+        "ci95": [
+          0.9578014374597725,
+          1.0
+        ],
+        "types": 8
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 439,
+          "wrong": 9,
+          "uncheckable": 8,
+          "issued": 456,
+          "ci95": [
+            0.9254385964912281,
+            0.993421052631579
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 443,
+          "wrong": 8,
+          "uncheckable": 5,
+          "issued": 456,
+          "ci95": [
+            0.9385964912280702,
+            1.0
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 442,
+          "wrong": 9,
+          "uncheckable": 5,
+          "issued": 456,
+          "ci95": [
+            0.9364035087719298,
+            0.9978070175438597
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 442,
+          "wrong": 6,
+          "uncheckable": 8,
+          "issued": 456,
+          "ci95": [
+            0.9364035087719298,
+            0.993421052631579
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 442,
+          "wrong": 7,
+          "uncheckable": 7,
+          "issued": 456,
+          "ci95": [
+            0.9342105263157895,
+            0.9978070175438597
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 438,
+          "wrong": 11,
+          "uncheckable": 7,
+          "issued": 456,
+          "ci95": [
+            0.9254385964912281,
+            0.9868421052631579
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 442,
+          "wrong": 6,
+          "uncheckable": 8,
+          "issued": 456,
+          "ci95": [
+            0.9364035087719298,
+            0.993421052631579
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "source": "NeoTRIP breast",
+      "people": 112,
+      "cells": 451309,
+      "fields": 336,
+      "ceiling": 2505,
+      "perfect": 139,
+      "gate": {
+        "correct": 1009,
+        "wrong": 15,
+        "uncheckable": 21,
+        "issued": 1045,
+        "ci95": [
+          0.9498495486459378,
+          0.9788870643962739
+        ],
+        "types": 8
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 2252,
+          "wrong": 117,
+          "uncheckable": 319,
+          "issued": 2688,
+          "ci95": [
+            0.8125,
+            0.8612351190476191
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 2247,
+          "wrong": 133,
+          "uncheckable": 308,
+          "issued": 2688,
+          "ci95": [
+            0.8113839285714286,
+            0.8590029761904762
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 2207,
+          "wrong": 120,
+          "uncheckable": 361,
+          "issued": 2688,
+          "ci95": [
+            0.7946428571428571,
+            0.8463541666666666
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 2256,
+          "wrong": 130,
+          "uncheckable": 302,
+          "issued": 2688,
+          "ci95": [
+            0.8147321428571429,
+            0.8627232142857143
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 2263,
+          "wrong": 130,
+          "uncheckable": 295,
+          "issued": 2688,
+          "ci95": [
+            0.8180803571428571,
+            0.8653273809523809
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 2243,
+          "wrong": 127,
+          "uncheckable": 318,
+          "issued": 2688,
+          "ci95": [
+            0.8095238095238095,
+            0.8582589285714286
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 2259,
+          "wrong": 124,
+          "uncheckable": 305,
+          "issued": 2688,
+          "ci95": [
+            0.8162202380952381,
+            0.8634672619047619
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "source": "All cohorts",
+      "people": 370,
+      "cells": 2840439,
+      "fields": 740,
+      "ceiling": 5352,
+      "perfect": 259,
+      "gate": {
+        "correct": 1995,
+        "wrong": 20,
+        "uncheckable": 52,
+        "issued": 2067,
+        "ci95": [
+          0.9549722284821257,
+          0.9744214660831102
+        ],
+        "types": 6
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 4712,
+          "wrong": 293,
+          "uncheckable": 915,
+          "issued": 5920,
+          "ci95": [
+            0.7787119932432433,
+            0.8130067567567567
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 4737,
+          "wrong": 281,
+          "uncheckable": 902,
+          "issued": 5920,
+          "ci95": [
+            0.7826013513513513,
+            0.8170650337837837
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 4697,
+          "wrong": 249,
+          "uncheckable": 974,
+          "issued": 5920,
+          "ci95": [
+            0.7753378378378378,
+            0.8109797297297298
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 4724,
+          "wrong": 275,
+          "uncheckable": 921,
+          "issued": 5920,
+          "ci95": [
+            0.7809121621621622,
+            0.8148648648648649
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 4671,
+          "wrong": 330,
+          "uncheckable": 919,
+          "issued": 5920,
+          "ci95": [
+            0.7716216216216216,
+            0.8060810810810811
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 4664,
+          "wrong": 302,
+          "uncheckable": 954,
+          "issued": 5920,
+          "ci95": [
+            0.7699324324324325,
+            0.8054054054054054
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 4700,
+          "wrong": 274,
+          "uncheckable": 946,
+          "issued": 5920,
+          "ci95": [
+            0.7765202702702703,
+            0.8109797297297298
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "source": "Stage III colorectal",
+      "people": 17,
+      "cells": 214152,
+      "fields": 34,
+      "ceiling": 272,
+      "perfect": 25,
+      "gate": {
+        "correct": 114,
+        "wrong": 0,
+        "uncheckable": 0,
+        "issued": 114,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "types": 5
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 259,
+          "wrong": 9,
+          "uncheckable": 4,
+          "issued": 272,
+          "ci95": [
+            0.9117647058823529,
+            0.9852941176470589
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 259,
+          "wrong": 9,
+          "uncheckable": 4,
+          "issued": 272,
+          "ci95": [
+            0.9117647058823529,
+            0.9852941176470589
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 260,
+          "wrong": 8,
+          "uncheckable": 4,
+          "issued": 272,
+          "ci95": [
+            0.9191176470588235,
+            0.9852941176470589
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 260,
+          "wrong": 8,
+          "uncheckable": 4,
+          "issued": 272,
+          "ci95": [
+            0.9154411764705882,
+            0.9852941176470589
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 258,
+          "wrong": 9,
+          "uncheckable": 5,
+          "issued": 272,
+          "ci95": [
+            0.9007352941176471,
+            0.9852941176470589
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 260,
+          "wrong": 9,
+          "uncheckable": 3,
+          "issued": 272,
+          "ci95": [
+            0.9154411764705882,
+            0.9889705882352942
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 259,
+          "wrong": 8,
+          "uncheckable": 5,
+          "issued": 272,
+          "ci95": [
+            0.9117647058823529,
+            0.9852941176470589
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "source": "NeoTRIP breast",
+      "people": 2,
+      "cells": 3610,
+      "fields": 4,
+      "ceiling": 32,
+      "perfect": 1,
+      "gate": {
+        "correct": 16,
+        "wrong": 0,
+        "uncheckable": 0,
+        "issued": 16,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "types": 5
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 28,
+          "wrong": 1,
+          "uncheckable": 3,
+          "issued": 32,
+          "ci95": [
+            0.8125,
+            0.9375
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 30,
+          "wrong": 1,
+          "uncheckable": 1,
+          "issued": 32,
+          "ci95": [
+            0.875,
+            1.0
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 30,
+          "wrong": 1,
+          "uncheckable": 1,
+          "issued": 32,
+          "ci95": [
+            0.875,
+            1.0
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 28,
+          "wrong": 1,
+          "uncheckable": 3,
+          "issued": 32,
+          "ci95": [
+            0.8125,
+            0.9375
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 29,
+          "wrong": 0,
+          "uncheckable": 3,
+          "issued": 32,
+          "ci95": [
+            0.875,
+            0.9375
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 29,
+          "wrong": 0,
+          "uncheckable": 3,
+          "issued": 32,
+          "ci95": [
+            0.875,
+            0.9375
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 29,
+          "wrong": 1,
+          "uncheckable": 2,
+          "issued": 32,
+          "ci95": [
+            0.875,
+            0.9375
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "source": "Spain breast",
+      "people": 216,
+      "cells": 1576293,
+      "fields": 432,
+      "ceiling": 3120,
+      "perfect": 169,
+      "gate": {
+        "correct": 1191,
+        "wrong": 9,
+        "uncheckable": 24,
+        "issued": 1224,
+        "ci95": [
+          0.9607197700011944,
+          0.9838969745353312
+        ],
+        "types": 5
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 2799,
+          "wrong": 150,
+          "uncheckable": 507,
+          "issued": 3456,
+          "ci95": [
+            0.7858796296296297,
+            0.8344907407407407
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 2801,
+          "wrong": 145,
+          "uncheckable": 510,
+          "issued": 3456,
+          "ci95": [
+            0.7870370370370371,
+            0.8344907407407407
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 2773,
+          "wrong": 126,
+          "uncheckable": 557,
+          "issued": 3456,
+          "ci95": [
+            0.7783564814814815,
+            0.8269675925925926
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 2808,
+          "wrong": 137,
+          "uncheckable": 511,
+          "issued": 3456,
+          "ci95": [
+            0.7887731481481481,
+            0.8368055555555556
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 2779,
+          "wrong": 175,
+          "uncheckable": 502,
+          "issued": 3456,
+          "ci95": [
+            0.7803819444444444,
+            0.828125
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 2764,
+          "wrong": 160,
+          "uncheckable": 532,
+          "issued": 3456,
+          "ci95": [
+            0.7754629629629629,
+            0.8243634259259259
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 2790,
+          "wrong": 136,
+          "uncheckable": 530,
+          "issued": 3456,
+          "ci95": [
+            0.7832754629629629,
+            0.8318865740740741
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "source": "Stanford breast",
+      "people": 135,
+      "cells": 1046384,
+      "fields": 270,
+      "ceiling": 1928,
+      "perfect": 64,
+      "gate": {
+        "correct": 674,
+        "wrong": 11,
+        "uncheckable": 28,
+        "issued": 713,
+        "ci95": [
+          0.9242213297458941,
+          0.9641846620837791
+        ],
+        "types": 6
+      },
+      "models": [
+        {
+          "name": "V5",
+          "correct": 1626,
+          "wrong": 133,
+          "uncheckable": 401,
+          "issued": 2160,
+          "ci95": [
+            0.725925925925926,
+            0.7787037037037037
+          ]
+        },
+        {
+          "name": "V4",
+          "correct": 1647,
+          "wrong": 126,
+          "uncheckable": 387,
+          "issued": 2160,
+          "ci95": [
+            0.7356481481481482,
+            0.7893518518518519
+          ]
+        },
+        {
+          "name": "TONIC counts",
+          "correct": 1634,
+          "wrong": 114,
+          "uncheckable": 412,
+          "issued": 2160,
+          "ci95": [
+            0.7282291666666667,
+            0.7847222222222222
+          ]
+        },
+        {
+          "name": "Two-step logistic",
+          "correct": 1628,
+          "wrong": 129,
+          "uncheckable": 403,
+          "issued": 2160,
+          "ci95": [
+            0.7277777777777777,
+            0.7791666666666667
+          ]
+        },
+        {
+          "name": "XGBoost",
+          "correct": 1605,
+          "wrong": 146,
+          "uncheckable": 409,
+          "issued": 2160,
+          "ci95": [
+            0.7157407407407408,
+            0.7699074074074074
+          ]
+        },
+        {
+          "name": "Extra Trees",
+          "correct": 1611,
+          "wrong": 133,
+          "uncheckable": 416,
+          "issued": 2160,
+          "ci95": [
+            0.7175925925925926,
+            0.7726851851851851
+          ]
+        },
+        {
+          "name": "V5 without context",
+          "correct": 1622,
+          "wrong": 129,
+          "uncheckable": 409,
+          "issued": 2160,
+          "ci95": [
+            0.7240740740740741,
+            0.7763888888888889
+          ]
+        }
+      ]
+    }
+  ],
+  "platform": {
+    "http": [
+      {
+        "clients": 1,
+        "rate": 18.3,
+        "p95": 103.6
+      },
+      {
+        "clients": 4,
+        "rate": 19.77,
+        "p95": 322.5
+      },
+      {
+        "clients": 8,
+        "rate": 19.86,
+        "p95": 804.0
+      },
+      {
+        "clients": 16,
+        "rate": 18.21,
+        "p95": 2404.7
+      }
+    ],
+    "mcp": [
+      {
+        "clients": 1,
+        "rate": 102.33807412036363,
+        "p95": 16.111999997519888
+      },
+      {
+        "clients": 4,
+        "rate": 122.2258763875848,
+        "p95": 58.53800001204945
+      },
+      {
+        "clients": 8,
+        "rate": 125.64465806072776,
+        "p95": 112.98510000051465
+      },
+      {
+        "clients": 16,
+        "rate": 134.05417454791126,
+        "p95": 188.62429998989683
+      }
+    ],
+    "agents": [
+      {
+        "name": "Single controller",
+        "correct": 88,
+        "total": 88,
+        "unaided": 88,
+        "denied": 24,
+        "ms": 31.99935
+      },
+      {
+        "name": "MCP team",
+        "correct": 88,
+        "total": 88,
+        "unaided": 88,
+        "denied": 24,
+        "ms": 31.83415
+      },
+      {
+        "name": "Qwen 3B + MCP",
+        "correct": 50,
+        "total": 88,
+        "unaided": 26,
+        "denied": 24,
+        "ms": 1288.28325
+      }
+    ],
+    "fast": [
+      {
+        "name": "Original",
+        "rate": 21.391019493822025,
+        "p95": 2489.7498000063933
+      },
+      {
+        "name": "Optimized",
+        "rate": 52.64542113057614,
+        "p95": 463.1155000097351
+      }
+    ],
+    "cloud": [
+      {
+        "name": "Laptop \u00b7 3B",
+        "correct": 69,
+        "calls": 100,
+        "ms": 536.719,
+        "p95": 841.418,
+        "refused": 20,
+        "false_refusal": 18,
+        "en": 55,
+        "fa": 14
+      },
+      {
+        "name": "Laptop \u00b7 cues + 3B",
+        "correct": 81,
+        "calls": 31,
+        "ms": 170.632,
+        "p95": 725.837,
+        "refused": 16,
+        "false_refusal": 7,
+        "en": 66,
+        "fa": 15
+      },
+      {
+        "name": "Cloud \u00b7 3B",
+        "correct": 64,
+        "calls": 100,
+        "ms": 748.183,
+        "p95": 1193.494,
+        "refused": 20,
+        "false_refusal": 22,
+        "en": 50,
+        "fa": 14
+      },
+      {
+        "name": "Cloud \u00b7 cues + 3B",
+        "correct": 81,
+        "calls": 31,
+        "ms": 239.746,
+        "p95": 1056.239,
+        "refused": 16,
+        "false_refusal": 8,
+        "en": 66,
+        "fa": 15
+      },
+      {
+        "name": "Cloud \u00b7 7B",
+        "correct": 72,
+        "calls": 100,
+        "ms": 1652.484,
+        "p95": 2585.915,
+        "refused": 20,
+        "false_refusal": 1,
+        "en": 57,
+        "fa": 15
+      },
+      {
+        "name": "Cloud \u00b7 cues + 7B",
+        "correct": 79,
+        "calls": 31,
+        "ms": 523.646,
+        "p95": 2327.964,
+        "refused": 16,
+        "false_refusal": 0,
+        "en": 63,
+        "fa": 16
+      }
+    ]
+  }
+}

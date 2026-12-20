@@ -1,0 +1,24 @@
+{
+  "reference_replay_equal": true,
+  "original_seal_sha256": "065c5730f5c78364568f02751eaed4bab3ff295f42664a78e81b27bb07241c1a",
+  "control_sha256": "070a4cdf6aeac8002a97a79870443086e8250c28ff0e7ccfc91555b5548e15c8",
+  "scope": "Post-hoc software test. Move adjacent-pair values across cases while preserving region IDs.",
+  "displayed": {
+    "support": {
+      "attempts": 2940,
+      "detected": 2935,
+      "identical": 5
+    },
+    "grid": {
+      "attempts": 2940,
+      "detected": 2935,
+      "identical": 5
+    }
+  },
+  "structured": {
+    "attempts": 2940,
+    "detected": 2935,
+    "identical": 5,
+    "undetected": 0
+  }
+}
