@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the cost of deferring uncertain biomedical questions in Fourth Core's local replication of Fiorillo on PubMedQA.">
+  <title>When should a reader defer? · Fourth Core</title>
+  <link rel="stylesheet" href="./v9.css?v=6cc0690f78">
+  <script src="./v9.js?v=c080d8a113" defer></script>
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="brand" href="./index.html"><svg viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"><g fill="currentColor"><circle cx="10" cy="10" r="8"/><circle cx="30" cy="10" r="8"/><circle cx="10" cy="30" r="8"/></g><circle cx="30" cy="30" r="7" fill="none" stroke="#cd5941" stroke-width="2.5"/></svg>Fourth Core</a>
+  <nav><a href="./index.html#question">Ask the agent</a><a href="./private.html">Private mode</a><a href="./guarded.html#question">Guarded mode</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div><p class="tag">Research / 09 &nbsp; · &nbsp; PubMedQA</p>
+      <h1>When should a reader defer?</h1>
+      <p class="lead">Two policies got <strong>404 of 500</strong> right. One recognized 2 inconclusive answers. The other recognized 11. Switch readers to see how the errors change.</p>
+    </div>
+    <div class="score"><div class="tag">Two-model follow-up</div><div class="giant">80.8<span>%</span></div>
+      <div>95% Wilson interval &nbsp; 77.1–84.0%</div><strong>46 correct answers short of 90%</strong></div>
+  </div>
+  <section class="lab" aria-labelledby="lab">
+    <div class="controls">
+      <div class="tag">01 &nbsp; / &nbsp; Explore the tradeoff</div><h2 id="lab">Set a review policy</h2>
+      <form id="controls" hidden>
+        <label for="reader">Reader</label>
+        <select id="reader">
+          <option value="discount">Two models · question discount</option>
+          <option value="cost_only">Two models · 3× maybe</option>
+          <option value="canonical">Fiorillo · primary reader</option>
+          <option value="bio">BioGPT · three choices</option>
+          <option value="two_to_one">Two models · 2 to 1 average</option>
+          <option value="equal">Two models · equal average</option>
+          <option value="product_only">Two models · no discount</option>
+          <option value="bounded">Bounded combination</option>
+        </select>
+        <fieldset hidden><legend>Weight on “maybe”</legend>
+          <div class="weights">
+            <label><input name="weight" type="radio" value="canonical" checked><span>1×</span></label>
+            <label><input name="weight" type="radio" value="maybe_1.5"><span>1.5×</span></label>
+            <label><input name="weight" type="radio" value="maybe_2"><span>2×</span></label>
+            <label><input name="weight" type="radio" value="maybe_3"><span>3×</span></label>
+          </div>
+          <small>Multiply the “maybe” probability and normalize all three scores. 1× uses the original reader.</small>
+        </fieldset>
+        <label for="threshold">Minimum confidence <output id="cut" for="threshold"></output></label>
+        <input type="range" min="0" max="13" step="1" value="0" id="threshold">
+        <div class="presets"><button type="button" data-gate="0">Keep all</button><button type="button" data-gate="10">0.80</button><button type="button" data-gate="13">0.95</button></div>
+        <small>Keep the highest scoring answer if it reaches the threshold. Otherwise, set it aside for review.</small>
+        <small id="targetNote"></small>
+      </form>
+      <p id="status" role="status">Reading aggregate results…</p>
+      <noscript>Enable JavaScript to explore policies or use the figures below.</noscript>
+    </div>
+    <div class="plot" aria-live="polite" aria-atomic="true">
+      <div class="line"><span class="tag">500 questions</span><span>Each dot = 1 question</span></div>
+      <div class="metrics">
+        <div><b id="accuracy">—</b>Accuracy of kept answers</div>
+        <div><b id="coverage">—</b>Coverage</div>
+      </div>
+      <div id="dots" aria-hidden="true"></div>
+      <div class="legend"><span><i></i>Correct <b id="correct">—</b></span><span><i class="error"></i>Wrong <b id="errors">—</b></span><span><i class="held"></i>For review <b id="held">—</b></span></div>
+      <p id="reading">Dots are grouped by outcome.</p>
+    </div>
+    <div class="full"><div><strong>Before the review step</strong><small>Change readers to compare full-test results. The confidence threshold only changes which answers you keep.</small></div>
+      <div><b id="all">—</b>Correct overall</div><div><b id="maybe">—</b>“Maybe” detected</div><div><b id="precision">—</b>“Maybe” precision</div><div><b id="macro">—</b>Macro F1</div>
+    </div>
+  </section>
+  <p class="caption">“Maybe” is a reference answer. Deferral is a workflow decision. Review counts describe workload only. No human corrections were assumed. <a href="./evidence/v9_fixed.json">Single reader</a> · <a href="./evidence/v9_pair.json">Two readers</a> · <a href="./evidence/v9_cascade.json">Bounded scores</a></p>
+  <section class="chapter split">
+    <div><p class="tag">02 &nbsp; / &nbsp; Matched questions</p><h2>Where the gain came from</h2>
+      <p>The specialist corrected <strong>57</strong> earlier errors and introduced <strong>23</strong> new ones on the same 500 items. With only the question, its score fell to 293/500. The main test supplies the abstract with its conclusion withheld.</p>
+      <p>We reproduced the published <a href="https://huggingface.co/johanneli/fiorillo-v0.5">Fiorillo v0.5</a> result locally. The author adapted Qwen3-4B-Base to PubMedQA and previously used this test. Our analysis measures tradeoffs on an established benchmark.</p>
+      <p><a href="./evidence/v9_fusion.md">Adding two Qwen votes</a> at one-third weight scored 394/500. A secondary full-weight run matched 398 and recognized 6/55 “maybe” answers. At 0.80 it kept 364 answers instead of 292, with 52 errors versus 27.</p>
+    </div>
+    <div class="references">
+      <table><caption>Full coverage &nbsp; · &nbsp; Official PQA-L test</caption>
+      <thead><tr><th>Reader</th><th>Protocol</th><th>Accuracy</th></tr></thead>
+      <tbody>
+        <tr><td>V8</td><td>Local baseline</td><td>72.8%</td></tr>
+        <tr><td><a href="https://arxiv.org/pdf/2303.13375#page=10">GPT-4</a></td><td>Published zero-shot</td><td>75.2%</td></tr>
+        <tr class="focus"><td>Fiorillo</td><td>Local specialist</td><td>79.6%</td></tr>
+        <tr><td><a href="https://arxiv.org/pdf/2303.13375#page=10">GPT-4-base</a></td><td>Published zero-shot</td><td>80.4%</td></tr>
+        <tr class="focus"><td>Two readers</td><td>Exploratory</td><td>80.8%</td></tr>
+        <tr><td><a href="https://arxiv.org/pdf/2311.16452#page=12">GPT-4</a></td><td>Published Medprompt</td><td>82.0%</td></tr>
+      </tbody></table>
+      <small>Fiorillo alone was 4.4 points over the reported GPT-4 zero-shot rate. Training and prompting differ. We have no paired GPT-4 outputs or matched hardware runs. <a href="./evidence/v9_sources.md">Compare protocols</a></small>
+    </div>
+  </section>
+  <section class="chapter split" id="ceiling">
+    <div><p class="tag">Follow-up &nbsp; / &nbsp; Two readers</p><h2>Where do both models fail?</h2>
+      <p>Fiorillo and BioGPT both missed 76 answers. Even a perfect choice between their top labels would get just 424 right. Reaching 85% takes 425, and 90% takes 450. A different decision rule or new evidence is necessary.</p>
+      <p>Combining their probability scores and discounting the question-only guess gave 404 correct. Without that discount the score was 403. The six-answer improvement over Fiorillo is uncertain (paired p = 0.362).</p>
+      <p>A separate rule limited each later model’s influence. Skipping steps that could no longer change the winner preserved all 500 labels of that rule, with <strong>614 instead of 1,500</strong> item evaluations in replay. That rule got 401 right. This saving applies to labels only.</p>
+      <a href="./evidence/v9_pair.md">Equations and limits ↗</a>
+    </div>
+    <article><a href="./evidence/v9_pair.png"><img loading="lazy" src="./evidence/v9_pair.png" alt="Paired outcomes and the 424-answer upper bound on selecting between two first choices"></a><a href="./evidence/v9_pair.pdf">Two readers · PDF</a></article>
+  </section>
+  <section class="chapter">
+    <p class="tag">03 &nbsp; / &nbsp; The same accuracy, different mistakes</p><h2>How much should “maybe” count?</h2>
+    <p>Tripling the weight on “maybe” in the two-model follow-up changed 23 answers. It corrected nine mistakes and introduced nine others. It found 11 of the 55 inconclusive answers, up from two. Precision on that label fell from 2/3 to 11/26. Macro F1 rose from 0.590 to 0.659.</p>
+    <p>A separate classifier trained through 450 validation fits on the development data left all 500 top choices unchanged under the main correction. <a href="./evidence/v9_uncertain.md">Review the ablations and tradeoffs</a></p>
+  </section>
+  <section class="chapter">
+    <p class="tag">04 &nbsp; / &nbsp; Transfer tests</p><h2>What changes with the evidence?</h2>
+    <p class="intro">The same specialist reads supplied evidence on other tasks. Each dataset has its own label mix. These adapted tests measure transfer and exclude document retrieval.</p>
+    <div class="cards" id="transfer"></div>
+    <p class="caption"><a href="./evidence/v9_external.pdf">Transfer figure · PDF</a> &nbsp; <a href="./evidence/v9_external.json">SciFact data</a> &nbsp; <a id="more" href="./evidence/v9_more.json" hidden>Additional datasets</a></p>
+    <h3>Can we detect when the evidence is missing?</h3>
+    <p>A separate 13-feature classifier trained on 492 SciFact examples flagged <strong>83 of 110</strong> insufficient abstracts in the SciFact panel. It also flagged 31 of 166 answerable cases. Accuracy rose from 123 to 185 correct. A simple word-overlap rule got 186 right.</p>
+    <p>On HealthVer the classifier caught <strong>46 of 60</strong> insufficient abstracts but flagged 67 of 120 answerable cases. Overall accuracy changed by one answer, from 85 to 86. These follow-up tests reuse the panels above. <a href="./evidence/v9_suff.md">Check the decision rule and false alarms</a></p>
+  </section>
+  <section class="chapter">
+    <p class="tag">05 &nbsp; / &nbsp; Research figures</p><h2>Reader and agent, measured separately</h2>
+    <div class="split">
+      <article><a href="./evidence/v9_reader.png"><img loading="lazy" src="./evidence/v9_reader.png" alt="Full test accuracy and changes in ambiguity detection for the local PubMedQA reader"></a><h3>Evidence reading</h3><p>The 4B reader ran in a separate laptop experiment. This page replays the aggregates in your browser.</p><a href="./evidence/v9_reader.pdf">Reader figure · PDF</a></article>
+      <article><a href="./evidence/v9_agent.png"><img loading="lazy" src="./evidence/v9_agent.png" alt="Agent routing with and without a guard and retrieval on a closed evidence library"></a><h3>Agent behavior</h3><p>Guarded mode prevented nine more unwanted reads but completed three fewer single requests. Hybrid search ranked the target first in 63/64 separate queries.</p><a href="./evidence/v9_agent.pdf">Agent figure · PDF</a></article>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap mast"><span>Research prototype · For evaluation only</span><a href="./bench.html">All benchmarks ↗</a></div></footer>
+</body>
+</html>

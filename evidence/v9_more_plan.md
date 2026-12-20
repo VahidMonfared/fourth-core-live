@@ -1,0 +1,32 @@
+# Testing one frozen reader on two additional sources
+
+These two transfer checks supplement the [SciFact protocol](v9_external_plan.md). They ask different questions. Can the reader answer a binary question given relevant literature? Can it distinguish support, contradiction and missing evidence in a new domain? Report all three transfer sets separately. Do not combine their denominators. Neither subset is an official leaderboard evaluation or a clinical validation.
+
+## Source material, attribution and scope
+
+- **BioASQ.** Krithara, Nentidis, Bougiatiotis and Paliouras, [dataset release, DOI 10.5281/zenodo.7655130](https://doi.org/10.5281/zenodo.7655130), [Scientific Data, 2023](https://doi.org/10.1038/s41597-023-02068-4). The authors' Zenodo record specifies [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). Use the questions and selected passages from the historical 11b training archive for this research evaluation. No question from it was used for project training. There is no assurance a pretrained model has never seen these public materials.
+- **HealthVer.** Sarrouti, Ben Abacha, Mrabet and Demner-Fushman, [Findings of EMNLP, 2021](https://aclanthology.org/2021.findings-emnlp.297/). Use the abstract-level processing of Wadden and colleagues, [MultiVerS, 2022](https://aclanthology.org/2022.findings-naacl.6/), from [their archive](https://github.com/dwadden/multivers/blob/main/script/get_data.sh). The [processed dataset card](https://huggingface.co/datasets/dwadden/healthver_entailment/blob/main/README.md) lists [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/). Restrict this use to noncommercial research. The code license does not transfer rights in source articles.
+
+Only measurements, aggregate checks, methods and staging code may be shared in this release. Raw articles, prompts, source IDs, answer keys and individual outputs remain local to the analysis. Article owners retain their respective rights. The [manifest](v9_more_lock.json) preserves checksums and source URLs.
+
+## Selection before evaluation
+
+Take 180 question IDs per source. Rank them by the SHA-256 digest of the UTF-8 string `FourthCore-184287/{source}/{id}`. Source keys are `bioasq` and `healthver`. The selection routine sees only IDs, claims or questions, article IDs and texts. No balancing, label filtering, text-length rejection or post-score substitution. All selected cases count even if the reader is uncertain or its context window clips the evidence.
+
+**BioASQ.** Start with all 1,271 yes/no records in the 4,719-question archive. Use the original question and concatenate the provided snippets in original order. Standardize whitespace and skip exact duplicate and empty snippets. Keep up to the first 300 words. This limit is reached for 80 records. Source titles can appear as supplied snippets. No generated summaries, exact answers or ideal answers enter the prompts. Supplying expert-selected text removes the retrieval task. The reference labels are yes and no. Count any maybe or invalid prediction as wrong, even when the excerpt could be incomplete. Compute macro F1 over yes and no. This preserves the reader's native three choices.
+
+**HealthVer.** The MultiVerS test file contains 230 claims and 903 associated claim/abstract pairs. For each selected claim, choose the one assigned document minimizing the digest above with the suffix `/{doc_id}`. This rule is independent of whether annotators found evidence. Prepend the same question as for SciFact and provide the chosen abstract in source order. Exclude the title, article identifier, rationale markers and verdicts. No retrieval or rationale selection is scored. Assign yes for SUPPORT, no for CONTRADICT and maybe for an assigned abstract without evidence. The latter means insufficient evidence for this specific claim in this abstract. Score all three labels in macro F1. One supplied abstract contains its claim verbatim. Retain that case.
+
+Both panels use one context field named ABSTRACT in the shared software schema. In BioASQ the field contains snippets from one or more publications. In HealthVer it contains the full text of one abstract before model-side truncation.
+
+## Independence and analysis
+
+Check normalized inputs against each other, both halves of PQA-L and the 276 SciFact cases. Use Unicode NFKC, case folding and word runs. Compare questions after removing the fixed claim wrapper. Count shared consecutive evidence windows of 8, 12 and 20 words. Flag explicit answer markers and prefixes. For BioASQ compare the 950 snippet publication IDs against all 1,000 PubMedQA IDs. Fail staging for a shared PMID, identical normalized query or context across panels, a 12-word match or an explicit answer marker. Do not replace any detected match. These checks cannot exclude semantic overlap, prior pretraining exposure or annotation artifacts.
+
+The primary outcome is exact accuracy out of 180 per panel. Report per-class precision, recall and F1, the proportion of yes/no predictions, and accuracy among those decisions with its denominator. Conditional accuracy ignores uncertain answers and should never replace the primary score. For HealthVer report how often a definite answer was given on an insufficient-evidence record. Compare with the fixed yes baseline from PubMedQA. Do not fit or select a model using the transfer results.
+
+For each panel group records linked by the same normalized query or any shared publication, taking connected components. A shared PMID and a duplicated normalized question yield 178 clusters in BioASQ. There are 103 clusters in HealthVer. Resample complete clusters with replacement 10,000 times, using seed 184287, and compute percentile intervals at 2.5% and 97.5% for accuracy. The calculation allows the number of records to vary on each draw. Intervals describe these samples only.
+
+## Reproduction
+
+After preparing the published PubMedQA and SciFact inputs, run `python -B scripts/v9_more.py --download`. Stage raw public data on the local drive. The shared reader receives only the blinded files. Seal each full stream of ordered decisions with its input hash before grading. Run `python -B scripts/v9_more_score.py --save` to produce the [two aggregate tables](v9_more.json), or omit the option to verify a full regrade. With no raw archives, `python -B scripts/v9_more_score.py --portable` checks seals and arithmetic without downloading anything.

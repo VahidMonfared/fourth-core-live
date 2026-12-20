@@ -1,0 +1,150 @@
+{
+  "scope": "Authored bilingual card retrieval. Closed index. Includes all misses. No clinical or answer quality inference.",
+  "locked_sha256": "07764de52020db0f07cac6f8c0e1b5ac91c853bdc48df216f8ede341ef9ad09f",
+  "index_sha256": "6b129c9db9feee6675f1501436d9c376418445b68aa2619d8f405838a606300d",
+  "prediction_sha256": "58dbdc75ab70e479172a559abcf7d2b0d8c60a9f14cbd07044f858b3cb3810fc",
+  "prompt_overlap": {
+    "normalized": 0,
+    "same_tokens": 0
+  },
+  "all": {
+    "n": 64,
+    "bm25": {
+      "top1": 52,
+      "top3": 60,
+      "mrr3": 0.86979,
+      "empty": 0,
+      "hits_returned": 191
+    },
+    "aliases": {
+      "top1": 60,
+      "top3": 63,
+      "mrr3": 0.96094,
+      "empty": 0,
+      "hits_returned": 192
+    },
+    "augmented": {
+      "top1": 62,
+      "top3": 64,
+      "mrr3": 0.98177,
+      "empty": 0,
+      "hits_returned": 192
+    },
+    "dense": {
+      "top1": 62,
+      "top3": 64,
+      "mrr3": 0.98438,
+      "empty": 0,
+      "hits_returned": 192
+    },
+    "hybrid": {
+      "top1": 63,
+      "top3": 64,
+      "mrr3": 0.99219,
+      "empty": 0,
+      "hits_returned": 192
+    }
+  },
+  "en": {
+    "n": 32,
+    "bm25": {
+      "top1": 28,
+      "top3": 31,
+      "mrr3": 0.92188,
+      "empty": 0,
+      "hits_returned": 96
+    },
+    "aliases": {
+      "top1": 30,
+      "top3": 32,
+      "mrr3": 0.96875,
+      "empty": 0,
+      "hits_returned": 96
+    },
+    "augmented": {
+      "top1": 32,
+      "top3": 32,
+      "mrr3": 1,
+      "empty": 0,
+      "hits_returned": 96
+    },
+    "dense": {
+      "top1": 32,
+      "top3": 32,
+      "mrr3": 1,
+      "empty": 0,
+      "hits_returned": 96
+    },
+    "hybrid": {
+      "top1": 32,
+      "top3": 32,
+      "mrr3": 1,
+      "empty": 0,
+      "hits_returned": 96
+    }
+  },
+  "fa": {
+    "n": 32,
+    "bm25": {
+      "top1": 24,
+      "top3": 29,
+      "mrr3": 0.81771,
+      "empty": 0,
+      "hits_returned": 95
+    },
+    "aliases": {
+      "top1": 30,
+      "top3": 31,
+      "mrr3": 0.95313,
+      "empty": 0,
+      "hits_returned": 96
+    },
+    "augmented": {
+      "top1": 30,
+      "top3": 32,
+      "mrr3": 0.96354,
+      "empty": 0,
+      "hits_returned": 96
+    },
+    "dense": {
+      "top1": 30,
+      "top3": 32,
+      "mrr3": 0.96875,
+      "empty": 0,
+      "hits_returned": 96
+    },
+    "hybrid": {
+      "top1": 31,
+      "top3": 32,
+      "mrr3": 0.98438,
+      "empty": 0,
+      "hits_returned": 96
+    }
+  },
+  "hybrid_vs": {
+    "bm25": {
+      "gains": 11,
+      "losses": 0,
+      "net": 11,
+      "p_two_sided_grouped": 0.000976563
+    },
+    "aliases": {
+      "gains": 3,
+      "losses": 0,
+      "net": 3,
+      "p_two_sided_grouped": 0.25
+    },
+    "augmented": {
+      "gains": 2,
+      "losses": 1,
+      "net": 1,
+      "p_two_sided_grouped": 1
+    },
+    "dense": {
+      "gains": 2,
+      "losses": 1,
+      "net": 1,
+      "p_two_sided_grouped": 1
+    }
+  }
+}

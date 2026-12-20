@@ -46,7 +46,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   const summary=node("summary","More tools and examples");
   help.append(summary,toolbox,el("prompts"));
   const nav=node("div","","bench8");
-  nav.append(link("Benchmarks ↗","./bench.html"),link("File workspace ↗","./files.html"),link("Study validation ↗","./validation.html"));
+  nav.append(link("V9 · Evidence study ↗","./v9.html"),link("Benchmarks ↗","./bench.html"),link("File workspace ↗","./files.html"),link("Study validation ↗","./validation.html"));
   const fileHint=node("p","Start with “Search:” to find a source. Use Local file to inspect a table, note or image on this device.","hint8");
   guide.textContent="Public research examples only. Never enter personal information.";
   form.before(guide);
@@ -106,10 +106,11 @@ window.addEventListener("DOMContentLoaded",()=>{
         }
         box.append(ref);
       }
+      globalThis.FourthSearch9?.mount(box,entry.request.question);
     }
     if(["quality","cloud","study5","runtime","library"].includes(data.topic)){
       const jump=node("div","","ref8");
-      jump.append(link("Latest results · 300 questions and three local models ↗","./bench.html#latest"));
+      jump.append(link("V8 results · 300 questions and three local models ↗","./bench.html#latest"));
       box.append(jump);
     }
     if(data.topic==="refuse"){
@@ -130,6 +131,12 @@ window.addEventListener("DOMContentLoaded",()=>{
   new MutationObserver(()=>{if(!error.hidden)moved=false;}).observe(error,{attributes:true,attributeFilter:["hidden"]});
   const mast=document.querySelector(".mast nav");
   mast.append(link("Benchmarks ↗","./bench.html","validation-link"));
+  const strict=location.pathname.endsWith("/guarded.html");
+  if(strict){
+    guide.textContent="Extra clause checks are on. Public research questions only.";
+    el("agent-title").firstChild.textContent="Ask · clause review";
+  }
+  nav.append(link(strict?"Standard mode ↗":"Extra clause checks ↗",strict?"./index.html#question":"./guarded.html#question"),link("Offline mode ↗","./private.html#question"));
   const tabs=document.querySelector(".agent");
   if(location.hash==="#question"){
     const jump=new MutationObserver(()=>{if(!el("workspace").hidden){tabs.scrollIntoView({block:"start"});jump.disconnect();}});

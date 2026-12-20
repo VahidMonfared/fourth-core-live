@@ -1,0 +1,146 @@
+{
+  "code_sha256": "77e9e52b174df8caac9c1594ffe7a89e249cbf0fcd5a1db06b0e997d84c73134",
+  "compared_inputs": {
+    "dev": "c9094c1c7440fbc13d9b4bf3d095dda71dfceab7bb61918fa5a9ff3acb2cb3d9",
+    "external": "eff23ca93a9e73113f7fbdd29f44a1f8103850ea7b8d49625a1233ce84ff655a",
+    "test": "617f309c5c71cc9e94ae98b3e3c75dfcf1f55fdbea1f4fd38528885f40a06537"
+  },
+  "overlap": {
+    "bioasq": {
+      "answer_markers": 0,
+      "compared_to": {
+        "dev": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 2
+          }
+        },
+        "external": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 0
+          }
+        },
+        "healthver": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 0
+          }
+        },
+        "test": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 3
+          }
+        }
+      },
+      "query_quoted": 0,
+      "unique_contexts": 180,
+      "unique_queries": 179,
+      "yes_no_prefixes": 0
+    },
+    "healthver": {
+      "answer_markers": 0,
+      "compared_to": {
+        "bioasq": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 0
+          }
+        },
+        "dev": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 6
+          }
+        },
+        "external": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 0
+          }
+        },
+        "test": {
+          "same_context": 0,
+          "same_question": 0,
+          "shared_windows": {
+            "12": 0,
+            "20": 0,
+            "8": 6
+          }
+        }
+      },
+      "query_quoted": 1,
+      "unique_contexts": 103,
+      "unique_queries": 180,
+      "yes_no_prefixes": 0
+    }
+  },
+  "plan_sha256": "cff1e7d4c3be549f5b33671d84dbb570f2af761526ea751251af94a9ac7b9504",
+  "sets": {
+    "bioasq": {
+      "at_word_cap": 80,
+      "cluster_sizes": {
+        "1": 176,
+        "2": 2
+      },
+      "clusters": 178,
+      "eligible": 1271,
+      "evidence_words": [
+        15,
+        245.5,
+        300
+      ],
+      "index_sha256": "d1fe18b89876527ce5dfdd8482a4a5aa383c9d05ff09fb0ca14a24d7abc9e477",
+      "n": 180,
+      "pqa_shared_pmids": 0,
+      "sha256": "f3a4d74aab067b459ebedd8de6a194da74f8d4f23f2ae016e068d4cb07431a4d",
+      "source_sha256": "6df656862ca860efc355c7805d07ddca700d64ecc3785c519a49afccaaeeac98",
+      "unique_publications": 950,
+      "url": "https://zenodo.org/api/records/7655130/files/training11b.json/content"
+    },
+    "healthver": {
+      "cluster_sizes": {
+        "1": 56,
+        "2": 28,
+        "3": 12,
+        "4": 3,
+        "5": 4
+      },
+      "clusters": 103,
+      "eligible": 230,
+      "evidence_words": [
+        37,
+        208.0,
+        564
+      ],
+      "index_sha256": "853ffdb20ae6cf9d5c830fa1cfa86145c5a5c216d5d40ebfdd8269e9d7b595e6",
+      "n": 180,
+      "sha256": "f6ea5743576c617796564742f3663362046f672e9bb8a44cea907e222e9a641c",
+      "source_sha256": "0ce25066f18572af3307438a08d0d318a734d97d1d8c27ca43b51e81ae3d683c",
+      "unique_publications": 103,
+      "url": "https://scifact.s3.us-west-2.amazonaws.com/longchecker/latest/data.tar.gz"
+    }
+  }
+}

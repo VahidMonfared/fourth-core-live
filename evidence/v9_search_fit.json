@@ -1,0 +1,44 @@
+{
+  "cards": 32,
+  "paraphrases": 256,
+  "train_rows": 1873,
+  "vocabulary": 5618,
+  "hard_negative_weight": 3,
+  "temperature": 0.18,
+  "epochs": 35,
+  "objective_before_final_step": [
+    0.61637393,
+    0.58200366
+  ],
+  "int8_train_top_parity": 1778,
+  "train_top": 1563,
+  "coefficients": 179776,
+  "coefficient_bytes": 179776,
+  "coefficient_float32_bytes": 719104,
+  "vector_sha256": "9dfa971919b5e9d95389ad8a675d02399037078543aea4888664e649ccc4535b",
+  "authored_cv": {
+    "n": 256,
+    "bm25": {
+      "top1": 184,
+      "top3": 223
+    },
+    "aliases": {
+      "top1": 227,
+      "top3": 247
+    },
+    "augmented": {
+      "top1": 216,
+      "top3": 244
+    },
+    "dense": {
+      "top1": 210,
+      "top3": 240
+    },
+    "hybrid": {
+      "top1": 222,
+      "top3": 245
+    }
+  },
+  "model_bytes": 389128,
+  "sha256": "6b129c9db9feee6675f1501436d9c376418445b68aa2619d8f405838a606300d"
+}

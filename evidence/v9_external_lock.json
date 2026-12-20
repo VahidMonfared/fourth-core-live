@@ -1,0 +1,40 @@
+{
+  "source": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+  "source_sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "split": "claims_dev",
+  "source_claims": 300,
+  "corpus_abstracts": 5183,
+  "source_citation_counts": {
+    "1": 276,
+    "2": 15,
+    "3": 4,
+    "4": 3,
+    "5": 2
+  },
+  "kept": 276,
+  "unique_cited_abstracts": 227,
+  "blind_sha256": "034633719344a238b5a9f75296fd09b91b9e065afdef6fcb869b465376b219d6",
+  "private_index_sha256": "b574ac6f54122a01c10a3ef57d074523af645859b9809dc7877f7c775ff4ec5d",
+  "pqa_sha256": {
+    "dev": "9ff6403875126b76e85544abf606b10e0b0f7a5cfa7c766e3693b58682c55c23",
+    "test": "3d288ad21604fbb466dc80f020edad66a9ab49476bad13857cb5b4dcf2412685"
+  },
+  "overlap": {
+    "compared_questions": 1000,
+    "matched_questions": 0,
+    "rows_sharing_window": {
+      "8": 2,
+      "12": 0,
+      "20": 0
+    },
+    "verbatim_claim_in_abstract": 1,
+    "explicit_answer_markers": 0
+  },
+  "words_per_input": {
+    "min": 77,
+    "median": 195.0,
+    "max": 1090
+  },
+  "staging_sha256": "52ed308412a0770e710a66285fecb8a31fd51dd47daa54fb601c57419e31c11e",
+  "plan_sha256": "e3d1d04c060849d7cb2beeca9ff085d742cd1b95eb5a0fce222750165f66e712"
+}

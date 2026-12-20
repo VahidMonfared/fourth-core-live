@@ -1,0 +1,10 @@
+.v9-search {margin:1.15rem 0 .45rem;border-top:1px solid #bed9ce;padding-top:1rem;color:#143e3a}
+.v9-search strong {font-size:.94rem}
+.v9-search .v9-hint {font-size:.82rem;color:#506568;margin:.42rem 0 .86rem}
+.v9-search details {border-top:1px solid #dde6e3;padding:.58rem .12rem;font-size:.88rem}
+.v9-search details:last-child {border-bottom:1px solid #dde6e3}
+.v9-search summary {color:#00695c;font-weight:600;cursor:pointer}
+.v9-search details[open] summary {color:#143e3a}
+.v9-search p {line-height:1.52;margin:.52rem 0;font-size:.91rem}
+.v9-search a {display:inline-block;max-width:100%;color:#00695c;font-size:.82rem;font-weight:550;line-height:1.36;overflow-wrap:anywhere;text-underline-offset:.14rem}
+.v9-search :is(summary,a):focus-visible{outline:2px solid #08695c;outline-offset:2px}

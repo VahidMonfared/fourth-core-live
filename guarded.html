@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Clause review · Fourth Core · Spatial evidence agent</title>
+  <link rel="stylesheet" href="./style.css?v=cb0ff949fc">
+  <link rel="stylesheet" href="./challenge.css?v=cdae043160">
+  <link rel="stylesheet" href="./pocket.css?v=6ef1a1424a">
+  <link rel="stylesheet" href="./reliability.css?v=95f5f9b0e5">
+  <link rel="stylesheet" href="./evidence-lab.css?v=8ece58edcc">
+  <script defer src="./browser-study.js?v=625829bc4b"></script>
+  <script defer src="./router.js?v=32d620deed"></script>
+  <script defer src="./scope.js?v=94115fae58"></script>
+  <script defer src="./challenge.js?v=a999baca61"></script>
+  <script defer src="./pocket.js?v=b38f5b5a94"></script>
+  <script defer src="./score-v4.js?v=634f7ebb4a"></script>
+  <script defer src="./team.js?v=8176d0bc93"></script>
+  <script defer src="./reliability.js?v=8feb7df726"></script>
+  <script defer src="./evidence-lab.js?v=7e90603f06"></script>
+  <script defer src="./browser-agent.js?v=d8fe9e8fdb"></script>
+  <script defer src="./review-v5.js?v=ca4754be1e"></script>
+  <script defer src="./v5-agent.js?v=57bbd6a150"></script>
+  <link rel="stylesheet" href="./review-v5.css?v=25c80c4a79">
+  <script defer src="./v7-base.js?v=56f50d9c07"></script>
+  <script defer src="./v6-agent.js?v=d9981edd23"></script>
+  <script defer src="./v8-agent.js?v=1ab9c719f3"></script>
+  <script defer src="./v9-agent.js?v=df6ef03499"></script>
+  <script defer src="./v6-library.js?v=5c2fcfa3be"></script>
+  <link rel="stylesheet" href="./explain8.css?v=1cf2bdc771">
+  <script defer src="./explain8.js?v=4af3dc74b8"></script>
+  <link rel="stylesheet" href="./v8-ui.css?v=e4731363e3">
+  <link rel="stylesheet" href="./v9-search.css?v=fad12cff29">
+  <script defer src="./v9-search.js?v=8dc4651ca5"></script>
+  <script defer src="./v8-ui.js?v=a597dd5ad6"></script>
+  <script defer src="./preview8.js?v=167fee5030"></script>
+  <script src="./app.js?v=ab6f41ccf5" defer></script>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM12 15v2"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 4h5v5M9 4H4v5m0 6v5h5m6 0h5v-5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38">
+          <g fill="currentColor"><circle cx="10" cy="10" r="8"/><circle cx="29" cy="10" r="8"/><circle cx="10" cy="29" r="8"/></g>
+          <circle cx="29" cy="29" r="8" fill="none" stroke="#cd5941" stroke-width="2.5"/><circle cx="29" cy="29" r="2.8" fill="#cd5941"/>
+        </svg>
+        <span>Fourth Core</span>
+      </div>
+      <nav aria-label="Sections">
+        <button type="button" data-tab="workspace" aria-current="page">Workspace</button>
+        <button type="button" data-tab="study">Study &amp; figures</button>
+        <button type="button" data-tab="runs">Run log <span id="pending" hidden></span></button>
+      </nav>
+      <div class="status"><span class="dot"></span> Research only</div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div id="loading" role="status">Loading the study…</div>
+    <div id="error" class="error" role="alert" hidden>
+      <span id="error-text"></span><button type="button" id="retry">Try again</button>
+    </div>
+    <section id="workspace" aria-labelledby="headline" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Spatial evidence agent</div>
+          <h1 id="headline">Will the pattern <em>repeat?</em></h1>
+          <p>Look for the same cell neighborhood pattern in a fourth tissue core from the same patient.</p>
+        </div>
+        <label class="menu" id="example-menu">Explore a case
+          <select id="example"></select>
+        </label>
+        <a class="jump" href="#question">Ask the agent ↓</a>
+      </div>
+      <div class="workspace">
+        <div class="case">
+          <section class="atlas" aria-label="Tissue samples">
+            <fieldset id="case-selector" class="set">
+              <legend class="sr">Select a case to run an audit</legend>
+              <label>Patient<select id="patient"></select></label>
+              <label>Cell pair<select id="pair"></select></label>
+              <label>Held out<select id="hidden-core"></select></label>
+            </fieldset>
+            <div id="atlas-content">
+              <div id="maps" class="maps"></div>
+              <div class="key">
+                <div id="legend" class="legend"></div>
+                <label class="filter"><input type="checkbox" id="isolate"> Pair only</label>
+              </div>
+              <div class="method">
+                <span>CODEX · Open a core to inspect cell neighbors</span>
+                <details>
+                  <summary>How to read the scores</summary>
+                  <p>Each cell links to its ten nearest neighbors. A positive score means more links between the selected cell types than expected if we shuffled the labels within that core. A negative score means fewer links. Zero is the reference.</p>
+                  <p class="formula">score = log₂[(observed + 0.5) / (expected + 0.5)]</p>
+                  <p>Each map fits the full set of cell coordinates in its core. Distances can look different across maps. Proximity alone cannot establish that two cells communicate.</p>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section class="review" aria-labelledby="review-title" id="review-box">
+            <div class="review-heading">
+              <h2 id="review-title">Human review</h2>
+              <span id="review-status" class="label"></span>
+            </div>
+            <p id="decision"></p>
+            <div id="pathway" hidden></div>
+            <details id="second" hidden>
+              <summary>Second read · Exploratory</summary>
+              <p id="second-outcome"></p>
+              <div id="joint" hidden>
+                <dl id="joint-scores"></dl>
+                <p>The joint estimate multiplies the chance of enough evidence by the fusion model’s confidence in its more likely direction.</p>
+              </div>
+              <p>Estimated probability of enrichment</p>
+              <dl id="probabilities"></dl>
+              <p id="ensemble" hidden></p>
+              <p>The fusion model reports depletion at 20% or below and enrichment at 80% or above. In between, it defers.</p>
+            </details>
+            <div class="approval" id="approval" hidden>
+              <strong>Check the draft before opening the fourth region</strong>
+              <p id="approval-state" role="status"></p>
+              <label><input type="checkbox" id="approval-check" disabled> I reviewed the visible evidence and authorize the held-out check.</label>
+              <small>No clinical decision or external submission. This review applies to the original rule. SHAP is a separate model check.</small>
+            </div>
+            <form id="review-form" hidden>
+              <label for="note" class="sr">Review note, optional</label>
+              <input id="note" type="text" placeholder="Review note (optional)" maxlength="280" autocomplete="off">
+              <button type="submit" value="reject" class="secondary" id="reject">Reject</button>
+              <button type="submit" value="reveal" class="primary" id="reveal">Reveal core <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+            <div id="review-response" aria-live="polite"></div>
+            <div id="check-coordinates" hidden>
+              <button type="button" class="secondary" id="recount">Verify from cell coordinates</button>
+              <div role="status" id="recount-output"></div>
+            </div>
+            <div id="review-links" class="links"></div>
+          </section>
+        </div>
+        <aside class="agent" aria-labelledby="agent-title">
+          <div class="agent-heading">
+            <h2 id="agent-title">Ask the agent</h2>
+            <label class="switch"><input type="checkbox" id="model" role="switch"> <span id="model-label">Local LLM</span></label>
+          </div>
+          <form id="ask-form">
+            <label class="sr" for="question">Question about the selected evidence</label>
+            <textarea id="question" rows="2" maxlength="300" required placeholder="Ask about this pair, the models or the data…" aria-describedby="selector-guide" autocomplete="off" dir="auto"></textarea>
+            <button class="primary" type="submit" id="send" aria-label="Send question" title="Send question"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button>
+          </form>
+          <p id="selector-guide">Questions use the current selection. Type for local routing or use a shortcut below. Public research questions only.</p>
+          <div id="tools-demo" hidden>
+            <button class="sample" id="try-query" type="button">Try “P18, B cells and CD8, hold out 35_A. Check the local background.”</button>
+            <p id="llm-info">Optional SmolLM2 selects a second evidence check on your device. First use downloads 92 MB from Hugging Face.</p>
+          </div>
+          <div id="prompts" aria-label="Suggested questions">
+            <button type="button" data-intent="audit">Audit</button>
+            <button type="button" data-intent="compare">Compare</button>
+            <button type="button" data-intent="explain">Explain</button>
+            <button type="button" data-intent="sources">Sources</button>
+            <button type="button" data-intent="rank">Rank 8 pairs</button>
+            <button type="button" data-intent="budget">Fixed-budget yield</button>
+          </div>
+          <div id="activity" role="status"></div>
+          <article id="response" aria-live="polite"></article>
+          <details id="provenance" hidden>
+            <summary>Evidence trace <span id="trace-count"></span></summary>
+            <ol id="trace"></ol>
+          </details>
+          <div id="agent-links" class="links"></div>
+          <a class="jump" href="#case-selector">Back to tissue cores ↑</a>
+        </aside>
+      </div>
+    </section>
+    <section id="study" aria-labelledby="study-title" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Study evidence</div>
+          <h1 id="study-title">Across the <em>cohort</em></h1>
+          <p id="cohort"></p>
+        </div>
+      </div>
+      <dl id="metrics"></dl>
+      <section id="reliability" hidden aria-labelledby="rel-title">
+        <div class="eyebrow">V4 · Evidence review · Breast-trained model</div>
+        <h2 id="rel-title">What does a confident answer leave out?</h2>
+        <p>The model gets eight review slots per hidden field. Raise the minimum score to see how many correct forecasts it sets aside. The threshold policies require the chosen direction to survive omission of each visible field.</p>
+        <div class="ch-controls">
+          <label>Evidence source<select id="rel-cohort"><option value="tietscher">Tietscher · Breast IMC</option><option value="puch">PUCH · Melanoma IMC</option><option value="extension">TONIC · Additional breast MIBI</option></select></label>
+          <label>Review policy<select id="rel-level"><option value="all">All eight per field</option><option value="80">Score ≥ 80% and stable sign</option><option value="90" selected>Score ≥ 90% and stable sign</option><option value="95">Score ≥ 95% and stable sign</option></select></label>
+        </div>
+        <div id="rel-name"></div>
+        <div id="rel-card" aria-live="polite"><div><div id="rel-percent"></div><span id="rel-rate"></span><span id="rel-ci"></span></div><div><div id="rel-marks" aria-hidden="true"></div><div id="rel-key"></div></div></div>
+        <p id="rel-explain"></p>
+        <details open><summary>Compare all eight slots before deferral</summary>
+          <div id="rel-models"></div>
+          <p>Each mark above is a review slot, grouped by outcome. A slot can fail through a wrong direction or too little evidence. A high score cannot guarantee replication. The COZIpy row is a forecasting adaptation.</p>
+        </details>
+        <details><summary>Why check the tree and remove features?</summary><p id="rel-tree"></p><p id="rel-deletion"></p></details>
+        <div class="links"><a href="?case=shap">Run the SHAP team ↗</a><a href="?case=triangle">Change an observation ↗</a><a href="evidence/v4_summary.png" target="_blank" rel="noopener">Figure ↗</a><a href="evidence/v4_table.csv" download>Results ↓</a><a href="evidence/v4_pairs.csv" download>Pair audit ↓</a><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v4_results.md" target="_blank" rel="noopener">Methods ↗</a></div>
+      </section>
+      <section id="evidence-lab" hidden></section>
+      <section id="challenge" hidden aria-labelledby="challenge-title">
+        <div class="eyebrow">Cross-study benchmark · 90 people · 360 regions · 1,014,499 cells</div>
+        <h2 id="challenge-title">Which eight forecasts deserve review?</h2>
+        <p>Three visible regions, one unseen. Each method chooses eight signs of cell proximity per field. A wrong sign and an unverifiable forecast each cost one slot. All models trained on colorectal data. Only PUCH was new when this comparison was fixed.</p>
+        <div class="ch-controls">
+          <label>Study<select id="ch-data"><option value="puch">Melanoma · PUCH · IMC</option><option value="tonic">Breast · TONIC · MIBI</option><option value="crc">Colorectal · CODEX</option></select></label>
+          <label>Eligible pairs<select id="ch-rule"><option value="all">All 15 common pairs</option><option value="min4">At least 4 different-type pairs</option><option value="different">Different types only · 10 pairs</option></select></label>
+        </div>
+        <div id="ch-score" aria-live="polite"></div>
+        <div id="pocket"></div>
+        <div id="ch-key"><span>Correct</span><span>Wrong</span><span>Uncheckable</span></div>
+        <div id="ch-rows"></div>
+        <p id="ch-note"></p>
+        <details><summary>How should I read this comparison?</summary>
+          <p>Rows are sorted by correct calls. The preselected three-state model and simple update are highlighted. Intervals resample whole people 10,000 times. Different-type constraints and a second, local background are secondary tests. The local check credits correct signs that remain verifiable in the same direction within a tile-conditioned reference.</p>
+          <p>All studies share five cell classes. Macrophages lack a direct match in PUCH. V2 keeps its original input layout with that class absent in PUCH. COZIpy and the other spatial statistics are adapted for forecasting here. The comparison does not establish a global ranking or clinical utility.</p>
+        </details>
+        <div class="links"><a href="evidence/world_table.csv" download>All 135 results ↓</a><a href="evidence/world.png" target="_blank" rel="noopener">Full figure ↗</a><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/world_results.md" target="_blank" rel="noopener">Methods &amp; limitations ↗</a></div>
+      </section>
+      <section id="capacity" hidden>
+        <div class="eyebrow">Interactive replay · Colorectal tissue</div>
+        <h2>What would you spend a review slot on?</h2>
+        <label for="slots">Pairs to check per core <output id="slot-number" for="slots">8 of 21</output></label>
+        <input type="range" min="1" max="21" step="1" value="8" id="slots">
+        <p id="slot-summary"></p>
+        <div id="outcome-key"><span>Correct</span><span>Wrong</span><span>Uncheckable</span></div>
+        <div id="trade"></div>
+        <p id="cost-story" aria-live="polite"></p>
+        <div class="links"><a href="evidence/upgrade_curves.csv">Download all review budgets ↓</a></div>
+      </section>
+      <section id="validation" hidden>
+        <div class="eyebrow">Independent transfer · TONIC</div>
+        <h2>How often did the same rule work in breast tissue?</h2>
+        <div class="e-totals"><p><strong>1,358</strong> correct</p><p><strong>103</strong> wrong</p><p><strong>69</strong> uncheckable</p></div>
+        <div class="ribbon" aria-hidden="true"></div>
+        <p>Among 1,530 reports in an independent archive, 88.76% were correct and verifiable. Agreement was 92.95% among scorable reports, covering 58.70% of eligible tasks. This test measures spatial replication in a selected sample of 37 donors.</p>
+        <details><summary>What if every original report must stay?</summary>
+          <p>We kept every decision and flagged additional deferred cases for review when both estimates reached 80%. In TONIC this added 106 correct, 8 wrong and 21 uncheckable calls. Coverage rose to 63.28%. Agreement stayed near 92.95%, while correct yield per issued slot fell from 88.76% to 87.93%. All 135 extra reviews cost time.</p>
+          <div class="links"><a href="?case=extra">Try an additional review ↗</a><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/preserve.md" target="_blank" rel="noopener">See matched controls ↗</a></div>
+        </details>
+        <details><summary>What if each field gets eight review slots?</summary>
+          <p>The ensemble trained on colorectal tissue returned 1,072 correct, 46 wrong and 66 uncheckable calls in 1,184 slots. A simple formula that updated prior rates with three visible fields returned 1,079 correct. The difference in yield was −0.59 percentage points, with a 95% paired interval from −1.69 to +0.42. Neither model has a clear advantage.</p>
+          <div class="links"><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/transfer_upgrade.md" target="_blank" rel="noopener">Read the transfer analysis ↗</a></div>
+        </details>
+        <details><summary>How reliable is the question router?</summary>
+          <p>The router chose the intended tool family on 81 of 100 internal prompts. In a separate test of whether to refuse a request, adding the scope check improved decisions from 25 to 38 of 48. Three unsupported requests still passed and seven allowed questions were refused. Neither test rates the optional language model or answer quality.</p>
+          <div class="links"><a href="evidence/routing.json" target="_blank" rel="noopener">Review the test results ↗</a><a href="evidence/external.json" target="_blank" rel="noopener">TONIC results ↗</a></div>
+        </details>
+        <details><summary>Can the analysis be reproduced?</summary>
+          <p>We repeated all 1,260 V2 neural fits from the stored colorectal features and reran both external evaluations from prepared TONIC coordinates. On the same hardware, all 2,940 decisions and ranks matched. Seven checked output files were byte-identical. Elapsed time varied. For an independent calculation, open any workspace case and press Verify from cell coordinates.</p>
+          <div class="links"><a href="evidence/repeat_fit.json" target="_blank" rel="noopener">Repeated fit and file hashes ↗</a><a href="evidence/scaling.csv">Download 60 timing runs ↓</a></div>
+        </details>
+      </section>
+      <div id="figures"></div>
+      <h2>Sources</h2>
+      <ol id="sources" class="sources"></ol>
+    </section>
+    <section id="runs" aria-labelledby="runs-title" hidden>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Traceability</div>
+          <h1 id="runs-title">Run <em>log</em></h1>
+          <p>Review pending audits and export evidence from this browser session.</p>
+        </div>
+        <label class="menu">Show runs<select id="queue"><option value="all">All runs</option><option value="pending">Pending review</option></select></label>
+      </div>
+      <div id="history"></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Schürch et al. · Colorectal cancer · CODEX</span>
+    <span>Exploratory analysis of selected cores. For research use only.</span>
+  </footer>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="zoom-head">
+      <h2 id="zoom-title">Core view</h2>
+      <button type="button" aria-label="Close enlarged view" id="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="zoom-body"></div>
+  </dialog>
+</body>
+</html>

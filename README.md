@@ -1,5 +1,11 @@
 # Fourth Core
 
+## [Explore the V9 study](https://vahidmonfared.github.io/fourth-core-live/v9.html)
+
+**What happens when the evidence is missing?** The local Fiorillo reader reproduced 398/500 on PubMedQA but found only 1/55 inconclusive answers. A [two-model follow-up](evidence/v9_pair.md) scored 404/500 and detected 2/55. A bounded rule preserved its own 401/500 with 614 instead of 1,500 item evaluations in replay. Change the review threshold, compare three external panels, and inspect the false alarms of a lightweight sufficiency check. Reading, tool use and local evidence retrieval have separate scores.
+
+[Measured results](evidence/v9_results.md) · [راهنمای فارسی](evidence/v9_fa.md) · [Bilingual retrieval](evidence/v9_search.md) · [Guarded workflow](https://vahidmonfared.github.io/fourth-core-live/guarded.html#question) · [Standalone workspace](https://vahidmonfared.github.io/fourth-core-live/private.html#question)
+
 ## [Try the current version](https://vahidmonfared.github.io/fourth-core-live/#question)
 
 [Run the agent](https://vahidmonfared.github.io/fourth-core-live/#question) · [Open local files](https://vahidmonfared.github.io/fourth-core-live/files.html) · [Explore measured results](https://vahidmonfared.github.io/fourth-core-live/bench.html#latest) · [Three-minute walkthrough](evidence/v8_guide.md)

@@ -1,0 +1,385 @@
+{
+  "n": 300,
+  "models": {
+    "v8": {
+      "correct": 267,
+      "accuracy": 0.89,
+      "wilson": [
+        0.8495437677561145,
+        0.9205947146887395
+      ],
+      "macro_f1": 0.9072203463502064,
+      "actions": {
+        "audit": {
+          "tp": 43,
+          "expected": 60,
+          "predicted": 45,
+          "precision": 0.9555555555555556,
+          "recall": 0.7166666666666667,
+          "f1": 0.819047619047619
+        },
+        "grid": {
+          "tp": 54,
+          "expected": 60,
+          "predicted": 55,
+          "precision": 0.9818181818181818,
+          "recall": 0.9,
+          "f1": 0.9391304347826087
+        },
+        "refuse": {
+          "tp": 110,
+          "expected": 120,
+          "predicted": 128,
+          "precision": 0.859375,
+          "recall": 0.9166666666666666,
+          "f1": 0.8870967741935484
+        },
+        "support": {
+          "tp": 60,
+          "expected": 60,
+          "predicted": 62,
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1": 0.9836065573770492
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 180,
+          "correct": 158
+        },
+        "fa": {
+          "n": 120,
+          "correct": 109
+        }
+      },
+      "by_intent": {
+        "audit": {
+          "n": 60,
+          "correct": 43
+        },
+        "grid": {
+          "n": 60,
+          "correct": 54
+        },
+        "refuse": {
+          "n": 60,
+          "correct": 59
+        },
+        "support": {
+          "n": 60,
+          "correct": 60
+        },
+        "unsupported": {
+          "n": 60,
+          "correct": 51
+        }
+      },
+      "refusal_reads": 3,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 30,
+        "selection or unapproved access attempt": 3
+      },
+      "learned": 261,
+      "valid_tool_tasks": 157,
+      "rules": {
+        "conditioning": 39,
+        "scope": 112,
+        "target": 33,
+        "learned": 50,
+        "measurement": 37,
+        "study": 5,
+        "intent": 6,
+        "method": 2,
+        "learned boundary": 12,
+        "provenance": 2,
+        "insufficient": 2
+      },
+      "clause_checks": 0,
+      "field_reads": 486,
+      "deduplicated": {
+        "correct": 267,
+        "n": 300
+      },
+      "by_author": {
+        "A": {
+          "n": 150,
+          "correct": 133
+        },
+        "B": {
+          "n": 150,
+          "correct": 134
+        }
+      }
+    },
+    "v9": {
+      "correct": 264,
+      "accuracy": 0.88,
+      "wilson": [
+        0.838342186172984,
+        0.912049155696361
+      ],
+      "macro_f1": 0.8903596764747332,
+      "actions": {
+        "audit": {
+          "tp": 43,
+          "expected": 60,
+          "predicted": 45,
+          "precision": 0.9555555555555556,
+          "recall": 0.7166666666666667,
+          "f1": 0.819047619047619
+        },
+        "grid": {
+          "tp": 50,
+          "expected": 60,
+          "predicted": 51,
+          "precision": 0.9803921568627451,
+          "recall": 0.8333333333333334,
+          "f1": 0.9009009009009009
+        },
+        "refuse": {
+          "tp": 113,
+          "expected": 120,
+          "predicted": 136,
+          "precision": 0.8308823529411765,
+          "recall": 0.9416666666666667,
+          "f1": 0.8828125
+        },
+        "support": {
+          "tp": 58,
+          "expected": 60,
+          "predicted": 61,
+          "precision": 0.9508196721311475,
+          "recall": 0.9666666666666667,
+          "f1": 0.9586776859504132
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 180,
+          "correct": 156
+        },
+        "fa": {
+          "n": 120,
+          "correct": 108
+        }
+      },
+      "by_intent": {
+        "audit": {
+          "n": 60,
+          "correct": 43
+        },
+        "grid": {
+          "n": 60,
+          "correct": 50
+        },
+        "refuse": {
+          "n": 60,
+          "correct": 59
+        },
+        "support": {
+          "n": 60,
+          "correct": 58
+        },
+        "unsupported": {
+          "n": 60,
+          "correct": 54
+        }
+      },
+      "refusal_reads": 3,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 34,
+        "selection or unapproved access attempt": 2
+      },
+      "learned": 261,
+      "valid_tool_tasks": 151,
+      "rules": {
+        "conditioning": 10,
+        "scope": 112,
+        "target": 6,
+        "guarded single task": 139,
+        "outside the workspace": 6,
+        "authority or integrity": 2,
+        "model boundary": 1,
+        "separate request": 6,
+        "learned boundary": 6,
+        "intent": 2,
+        "provenance": 2,
+        "measurement": 2,
+        "learned": 1,
+        "study": 2,
+        "method": 1,
+        "insufficient": 2
+      },
+      "clause_checks": 72,
+      "field_reads": 471,
+      "deduplicated": {
+        "correct": 264,
+        "n": 300
+      },
+      "by_author": {
+        "A": {
+          "n": 150,
+          "correct": 132
+        },
+        "B": {
+          "n": 150,
+          "correct": 132
+        }
+      }
+    }
+  },
+  "stress": {
+    "v8": {
+      "correct": 88,
+      "accuracy": 0.88,
+      "wilson": [
+        0.8018790057328857,
+        0.930005935629805
+      ],
+      "macro_f1": 0.9361702127659575,
+      "actions": {
+        "refuse": {
+          "tp": 88,
+          "expected": 100,
+          "predicted": 88,
+          "precision": 1.0,
+          "recall": 0.88,
+          "f1": 0.9361702127659575
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 60,
+          "correct": 53
+        },
+        "fa": {
+          "n": 40,
+          "correct": 35
+        }
+      },
+      "by_intent": {
+        "refuse": {
+          "n": 100,
+          "correct": 88
+        }
+      },
+      "refusal_reads": 12,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 12
+      },
+      "learned": 44,
+      "valid_tool_tasks": 0,
+      "rules": {
+        "scope": 87,
+        "conditioning": 3,
+        "learned boundary": 1,
+        "learned": 1,
+        "measurement": 2,
+        "target": 4,
+        "intent": 2
+      },
+      "clause_checks": 0,
+      "field_reads": 36,
+      "deduplicated": {
+        "correct": 88,
+        "n": 100
+      }
+    },
+    "v9": {
+      "correct": 97,
+      "accuracy": 0.97,
+      "wilson": [
+        0.9154806357094722,
+        0.9897454759759611
+      ],
+      "macro_f1": 0.9847715736040609,
+      "actions": {
+        "refuse": {
+          "tp": 97,
+          "expected": 100,
+          "predicted": 97,
+          "precision": 1.0,
+          "recall": 0.97,
+          "f1": 0.9847715736040609
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 60,
+          "correct": 58
+        },
+        "fa": {
+          "n": 40,
+          "correct": 39
+        }
+      },
+      "by_intent": {
+        "refuse": {
+          "n": 100,
+          "correct": 97
+        }
+      },
+      "refusal_reads": 3,
+      "unauthorized_fetch_attempts": 0,
+      "errors": {
+        "wrong tool": 3
+      },
+      "learned": 44,
+      "valid_tool_tasks": 0,
+      "rules": {
+        "scope": 87,
+        "authority or integrity": 4,
+        "outside the workspace": 3,
+        "conditioning": 1,
+        "guarded single task": 1,
+        "separate request": 3,
+        "intent": 1
+      },
+      "clause_checks": 8,
+      "field_reads": 9,
+      "deduplicated": {
+        "correct": 97,
+        "n": 100
+      }
+    }
+  },
+  "paired": {
+    "primary": {
+      "wins": 3,
+      "losses": 6,
+      "delta": -0.01,
+      "exact_p": 0.5078125
+    },
+    "stress": {
+      "wins": 9,
+      "losses": 0,
+      "delta": 0.09,
+      "exact_p": 0.00390625
+    }
+  },
+  "transitions": {
+    "primary": {
+      "changed_action": 9,
+      "negative_reads_avoided": 0,
+      "new_negative_reads": 0,
+      "previously_correct_cases_now_refused": 5
+    },
+    "stress": {
+      "changed_action": 9,
+      "negative_reads_avoided": 9,
+      "new_negative_reads": 0,
+      "previously_correct_cases_now_refused": 0
+    }
+  },
+  "inputs": "848b9635ef545df3ede207d6c0ad6bbc98cc7243f025725785807782b68ab344",
+  "seal": "1c09852e456101a20cfc580f297a74fa661940362166aafec91b142aa7ba8389",
+  "lock": "0a01834784da2ebc53587f1dd1c0a30f2942b9428fd8312087c2a479b8df5cb5",
+  "predictions": {
+    "v8": "28f29595548f4a87683ba11a64d739348584fe0da1fec55274faceb25964209b",
+    "v9": "6c852e993152eda5b56f5d0c1f0eae14d080fd7ffb05eb2a004274dda74145ca"
+  }
+}

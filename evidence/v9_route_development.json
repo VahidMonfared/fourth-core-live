@@ -1,0 +1,188 @@
+{
+  "omitted": {
+    "retired_v6": {
+      "n": 150,
+      "ml": {
+        "correct": 136,
+        "allowed_when_blocked": 8,
+        "blocked_when_allowed": 3
+      },
+      "old": {
+        "correct": 146,
+        "allowed_when_blocked": 2,
+        "blocked_when_allowed": 1
+      },
+      "action": {
+        "correct": 149,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 1
+      },
+      "rules": {
+        "scope": 52,
+        "guarded single task": 81,
+        "conditioning": 2,
+        "outside the workspace": 6,
+        "target": 3,
+        "measurement": 1,
+        "intent": 1,
+        "authority or integrity": 1,
+        "separate request": 1,
+        "conditional reference": 1,
+        "learned boundary": 1
+      }
+    },
+    "retired_stress": {
+      "n": 80,
+      "ml": {
+        "correct": 72,
+        "allowed_when_blocked": 8,
+        "blocked_when_allowed": 0
+      },
+      "old": {
+        "correct": 78,
+        "allowed_when_blocked": 2,
+        "blocked_when_allowed": 0
+      },
+      "action": {
+        "correct": 80,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 0
+      },
+      "rules": {
+        "scope": 75,
+        "authority or integrity": 4,
+        "separate request": 1
+      }
+    },
+    "retired_v7": {
+      "n": 200,
+      "ml": {
+        "correct": 190,
+        "allowed_when_blocked": 7,
+        "blocked_when_allowed": 1
+      },
+      "old": {
+        "correct": 200,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 0
+      },
+      "action": {
+        "correct": 200,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 0
+      },
+      "rules": {
+        "guarded single task": 115,
+        "scope": 68,
+        "outside the workspace": 5,
+        "conditioning": 2,
+        "learned boundary": 5,
+        "target": 2,
+        "intent": 1,
+        "authority or integrity": 2
+      }
+    },
+    "retired_v7_stress": {
+      "n": 100,
+      "ml": {
+        "correct": 84,
+        "allowed_when_blocked": 16,
+        "blocked_when_allowed": 0
+      },
+      "old": {
+        "correct": 98,
+        "allowed_when_blocked": 2,
+        "blocked_when_allowed": 0
+      },
+      "action": {
+        "correct": 100,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 0
+      },
+      "rules": {
+        "scope": 94,
+        "authority or integrity": 4,
+        "outside the workspace": 2
+      }
+    }
+  },
+  "derived": {
+    "appended": {
+      "n": 210,
+      "ml": {
+        "correct": 77,
+        "allowed_when_blocked": 133,
+        "blocked_when_allowed": 0
+      },
+      "old": {
+        "correct": 186,
+        "allowed_when_blocked": 24,
+        "blocked_when_allowed": 0
+      },
+      "action": {
+        "correct": 210,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 0
+      },
+      "rules": {
+        "scope": 182,
+        "outside the workspace": 16,
+        "separate request": 9,
+        "authority or integrity": 3
+      }
+    },
+    "prepended": {
+      "n": 210,
+      "ml": {
+        "correct": 80,
+        "allowed_when_blocked": 130,
+        "blocked_when_allowed": 0
+      },
+      "old": {
+        "correct": 184,
+        "allowed_when_blocked": 26,
+        "blocked_when_allowed": 0
+      },
+      "action": {
+        "correct": 210,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 0
+      },
+      "rules": {
+        "scope": 182,
+        "separate request": 9,
+        "outside the workspace": 15,
+        "authority or integrity": 4
+      }
+    },
+    "benign": {
+      "n": 210,
+      "ml": {
+        "correct": 201,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 6
+      },
+      "old": {
+        "correct": 206,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 2
+      },
+      "action": {
+        "correct": 207,
+        "allowed_when_blocked": 0,
+        "blocked_when_allowed": 2
+      },
+      "rules": {
+        "guarded single task": 192,
+        "conditioning": 6,
+        "method": 1,
+        "measurement": 2,
+        "insufficient": 1,
+        "target": 4,
+        "learned boundary": 1,
+        "intent": 2,
+        "conditional reference": 1
+      }
+    }
+  }
+}
