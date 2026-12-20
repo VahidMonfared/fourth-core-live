@@ -1,0 +1,22 @@
+{
+  "tool": "4e13faf32e446b6aa39d997a4cfcd18bbb84baf159adf1c0d35468f8dbcd7297",
+  "cases": "1c76c3fd35ab50398664d1bca5c03a545c2ce6a6a94f005916eef8b7109db2b8",
+  "n": 72,
+  "exact": 72,
+  "declines": 13,
+  "needed": 13,
+  "correct_refusal": 13,
+  "wrong_route": 0,
+  "unsupported_values": 0,
+  "byLanguage": {
+    "en": [
+      48,
+      48
+    ],
+    "fa": [
+      24,
+      24
+    ]
+  },
+  "errors": []
+}

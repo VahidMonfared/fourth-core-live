@@ -6,8 +6,9 @@
 <meta name="description" content="Compare Fourth Core V9 with ten archived runs on the same 500 PubMedQA questions. Explore accuracy, macro F1, class recall and shared errors.">
 <title>Fourth Core · Three possible answers</title>
 <link rel="stylesheet" href="./v12.css?v=3dd2154eeb">
-<link rel="stylesheet" href="./v13.css?v=7989b0b341">
-<script defer src="./v13.js?v=bae757c28e"></script>
+<link rel="stylesheet" href="./v13.css?v=ae2454bc56">
+<script defer src="./v13-analyst.js?v=4e13faf32e"></script>
+<script defer src="./v13.js?v=27d0958d31"></script>
 <script defer src="./v13-cost.js?v=507f1eec5f"></script>
 <script defer src="./v13-route.js?v=a37c16dbe4"></script>
 </head>
@@ -16,7 +17,7 @@
   <a class="brand" href="./index.html"><b aria-hidden="true">⁙</b> Fourth Core</a>
   <nav aria-label="Study">
     <a href="./index.html#question">Spatial agent</a><a href="./v12.html">Study 12</a>
-    <a href="#ranking">Reader rankings</a><a href="#shared">Shared errors</a><a href="#mix">Error costs</a><a href="#compute">GPU replay</a><a href="#methods">Methods</a>
+    <a href="#ask-results">Ask</a><a href="#ranking">Reader rankings</a><a href="#shared">Shared errors</a><a href="#mix">Error costs</a><a href="#compute">GPU replay</a><a href="#methods">Methods</a>
   </nav>
 </header>
 <main>
@@ -28,6 +29,24 @@
   <div id="message" role="status">Loading the comparison…</div>
   <noscript>Enable JavaScript for the explorer or <a href="./evidence/v13_international.json">read the comparison data</a>.</noscript>
   <div id="ready" hidden>
+    <section id="ask-results" aria-labelledby="tool13">
+      <div class="eyebrow">Local evidence tool &nbsp; / &nbsp; English or فارسی</div>
+      <h2 id="tool13">Ask about the results</h2>
+      <p>Compare V9 with one reader, rank the eleven runs or check an error count. This tool uses fixed rules and published numbers in your browser. Use only public study questions.</p>
+      <form id="ask13" autocomplete="off">
+        <input type="text" id="query13" dir="auto" maxlength="260" disabled placeholder="Which reader leads on macro F1?" aria-label="Ask a study question" spellcheck="false" value="Compare V9 and Qwen 3.7 Plus on maybe recall.">
+        <button id="run13" class="go" type="submit" disabled>Ask ↗</button>
+      </form>
+      <div id="samples13" class="switches" aria-label="Example questions">
+        <button type="button" disabled data-q="Compare V9 and Qwen 3.7 Plus on maybe recall.">V9 vs Qwen</button>
+        <button type="button" disabled data-q="How often did V9 come first for macro F1?">Rank stability</button>
+        <button type="button" disabled data-q="How many questions did all 11 readers miss?">Shared errors</button>
+        <button type="button" disabled data-q="How many second reader calls did the BioASQ gate save?">BioASQ calls</button>
+        <button type="button" disabled data-q="What is the gap to GPT-4 Medprompt?">Medprompt gap</button>
+        <button type="button" disabled dir="rtl" data-q="کدام مدل بالاترین دقت متوازن را داشت؟">رتبهٔ مدل‌ها</button>
+      </div>
+      <div id="result13" hidden role="status" aria-live="polite"></div>
+    </section>
     <section class="frame" id="compare">
       <div class="bar">
         <div><div class="eyebrow">01 &nbsp; / &nbsp; Same questions, paired answers</div><h2>Where do the scores diverge?</h2></div>
@@ -76,6 +95,11 @@
         <tbody id="leaders"></tbody>
       </table>
       <p class="small">Ranks use unrounded values. Ties share a rank. The ten-reader vote is a separate aggregate and is excluded from the ranking. Point estimates alone cannot establish a reliable lead.</p>
+      <figure id="stability">
+        <a href="./evidence/v13_ranks.pdf" aria-label="Download the resampling figure"><img loading="lazy" src="./evidence/v13_ranks.svg" width="1500" height="900" style="width:100%;height:auto;display:block" alt="Fourth Core V9 placed first alone on macro F1 in 65,044 of 100,000 paired draws, versus 20,782 on accuracy."></a>
+        <figcaption>We resampled the same questions for all eleven readers together. V9’s macro F1 rank ranged from first to fifth in the central 95% of draws. These draws reuse the same answers.</figcaption>
+        <nav><a href="./evidence/v13_ranks.pdf">Figure PDF</a><a href="./evidence/v13_ranks.md">How we compared ranks</a><a href="./evidence/v13_ranks.json">Counts by rank</a></nav>
+      </figure>
     </section>
     <section class="frame" id="shared">
       <div class="eyebrow">03 &nbsp; / &nbsp; Shared errors</div>
@@ -120,7 +144,7 @@
         <div class="panel" aria-live="polite">
           <div class="plot">
             <div class="eyebrow">Questions read at each step</div><div id="phases13"></div>
-            <div class="route13"><div><small>Evaluations</small><strong id="calls13"></strong></div><div><small>Time saved</small><strong id="saved13"></strong></div><div><small>Board energy saved</small><strong id="joules13"></strong></div></div>
+            <div class="route13"><div><small>Evaluations</small><strong id="calls13"></strong></div><div><small>Time saved · replay</small><strong id="saved13"></strong></div><div><small>Board energy saved · replay</small><strong id="joules13"></strong></div></div>
             <small id="trace13"></small>
           </div>
           <div class="detail">
@@ -130,7 +154,7 @@
         </div>
         <p>These estimates replay recorded timings and GPU counters. They include the first batch and second-reader requests, excluding waits between requests. The 95% setting is a model score. It does not promise 95% accuracy.</p>
         <details><summary>Which negative results were missed?</summary>
-        <p>The earlier sensitive rule identified 47 of 50 negative answers. The full combination found 41, but reduced false negative calls on affirmative cases from 13 to one. Here a negative call means a predicted “no”. The two settings answer different priorities.</p>
+        <p>The earlier sensitive rule identified 47 of 50 negative answers. The full combination found 41. It mistakenly answered “no” to only one of 102 affirmative cases, down from 13. The two settings answer different priorities.</p>
         <p>The test used 86 BioASQ 12b questions and 66 from 13b. It excluded overlap with the development set under the documented matching checks. Training exposure of third-party readers remains possible. The pooled result has a 95% Wilson interval of 88.31–96.39%. The paired comparison against BioDecision alone was inconclusive.</p></details>
         <nav><a href="./evidence/v13_external.md">External evaluation</a><a href="./evidence/v13_savings.md">Replay method</a><a href="./evidence/v13_savings.json">Replay table</a></nav>
         <div class="bar" id="student">
@@ -145,7 +169,14 @@
         <nav><a href="./evidence/v13_cascade.md">Stopping rule</a><a href="./evidence/v13_cascade.json">Counts by route</a></nav>
       </div>
     </section>
-    <!-- followup -->
+    <section id="measure13" class="frame">
+      <div class="eyebrow">07 &nbsp; / &nbsp; Benchmarks and limits</div>
+      <h2>What remains unresolved?</h2>
+      <p>On all 500 PubMedQA questions V9 scored 404. The published <a href="https://pubmedqa.github.io/">GPT-4 Medprompt</a> result is 410. To exceed it takes seven net gains. To reach 85% takes 21. The two protocols differ.</p>
+      <p>We tested the results tool above separately. On its third set of AI-authored questions it selected the right action and returned the expected values for 69 of 72. We then fixed the three observed failures. Fresh human testing remains open.</p>
+      <nav><a href="./evidence/v13_analyst.md">Interface evaluation</a><a href="./evidence/v12_landscape.md">Published benchmarks</a></nav>
+      <!-- followup -->
+    </section>
     <footer id="methods">
       <div class="eyebrow">Methods &amp; downloads</div>
       <p>We matched the frozen local V9 predictions with ten archived multiple-choice runs by question ID. We checked every reference answer against the PubMedQA key. All 500 questions count, including any referred for review. No reviewer corrected the outputs. Model training, prompts and inference budgets differ.</p>

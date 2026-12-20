@@ -215,6 +215,10 @@
     return response.json();
   }
   Promise.all(["v13_international","v13_international_f1"].map(read))
-    .then(([data,f1])=>mount(validate(data,f1),document))
+    .then(([data,f1])=>{
+      const verified=validate(data,f1);
+      mount(verified,document);
+      globalThis.FourthAnalyst13?.mount(verified,rank,read);
+    })
     .catch(()=>{document.getElementById("message").textContent="The comparison could not be verified. Reload the hosted page or use a local HTTP server with both evidence files.";});
 })();

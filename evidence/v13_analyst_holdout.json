@@ -1,0 +1,41 @@
+{
+  "tool": "d80a85cf96ef799f90456ebfd5aada23ee5e638ffc0cba4c2706aa38807a1d7c",
+  "cases": "1c76c3fd35ab50398664d1bca5c03a545c2ce6a6a94f005916eef8b7109db2b8",
+  "n": 72,
+  "exact": 69,
+  "declines": 13,
+  "needed": 13,
+  "correct_refusal": 12,
+  "wrong_route": 2,
+  "unsupported_values": 0,
+  "byLanguage": {
+    "en": [
+      46,
+      48
+    ],
+    "fa": [
+      23,
+      24
+    ]
+  },
+  "errors": [
+    {
+      "index": 33,
+      "action": "refuse",
+      "metric": null,
+      "peer": null
+    },
+    {
+      "index": 47,
+      "action": "compare",
+      "metric": "macro_f1",
+      "peer": "Llama 4 Maverick"
+    },
+    {
+      "index": 60,
+      "action": "rank",
+      "metric": "accuracy",
+      "peer": null
+    }
+  ]
+}

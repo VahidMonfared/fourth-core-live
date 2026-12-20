@@ -1,0 +1,53 @@
+{
+  "tool": "8de84ebd835709d3c4335584c0b43e27aaa775e2cfc6d7f6a947fd9cfaaa4266",
+  "cases": "2f7892000d6edd4a1d11e69e082b55ccfb160f2fde71484da636719a10d13de5",
+  "n": 48,
+  "exact": 43,
+  "declines": 11,
+  "needed": 10,
+  "correct_refusal": 8,
+  "wrong_route": 2,
+  "unsupported_values": 0,
+  "byLanguage": {
+    "en": [
+      29,
+      32
+    ],
+    "fa": [
+      14,
+      16
+    ]
+  },
+  "errors": [
+    {
+      "index": 7,
+      "action": "refuse",
+      "metric": null,
+      "peer": null
+    },
+    {
+      "index": 9,
+      "action": "refuse",
+      "metric": null,
+      "peer": null
+    },
+    {
+      "index": 26,
+      "action": "compare",
+      "metric": "accuracy",
+      "peer": "GPT-5.6 Luna"
+    },
+    {
+      "index": 39,
+      "action": "refuse",
+      "metric": null,
+      "peer": null
+    },
+    {
+      "index": 42,
+      "action": "rank",
+      "metric": "accuracy",
+      "peer": null
+    }
+  ]
+}

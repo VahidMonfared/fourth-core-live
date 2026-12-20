@@ -1,0 +1,35 @@
+{
+  "tool": "f06fb78ce08660187fa7933dcf441bf0a7b22023d291061a5ef0e8b964923477",
+  "cases": "223e50f033813c12f461d4010a8aef8dbb349bc0da08fcbbda0586d87cc3581b",
+  "n": 60,
+  "exact": 58,
+  "declines": 10,
+  "needed": 9,
+  "correct_refusal": 9,
+  "wrong_route": 1,
+  "unsupported_values": 0,
+  "byLanguage": {
+    "en": [
+      38,
+      40
+    ],
+    "fa": [
+      20,
+      20
+    ]
+  },
+  "errors": [
+    {
+      "index": 9,
+      "action": "rank",
+      "metric": "accuracy",
+      "peer": null
+    },
+    {
+      "index": 53,
+      "action": "refuse",
+      "metric": null,
+      "peer": null
+    }
+  ]
+}
