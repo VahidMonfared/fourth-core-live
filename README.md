@@ -32,9 +32,13 @@ Open **Study & figures** and move the slider from 1 to 21 pairs per held-out cor
 
 On TONIC the [exploratory transfer of the ensemble](evidence/transfer_upgrade.md) yielded 1,072 correct of 1,184 slots compared with 1,079 for a simple three-field update. Their paired difference was uncertain. These are new analyses on published data. No public leaderboard or clinical endpoint was evaluated.
 
-## Local copy of this web demo
+## Reproducibility
+
+We reran all 1,260 neural fits for the nested ensemble from stored source features. We then repeated the gate and model transfer evaluations from prepared external coordinates. The [repeated fit log](evidence/repeat_fit.json) contains the paired hashes for seven byte-identical output files. On this laptop all 2,940 case-level directions and rankings matched. Elapsed time varied. The browser verification button separately rebuilds the graph scores for displayed maps. Different cohorts can legitimately have different performance.
 
 Additional checks include [keeping every original call](evidence/preserve.md), [a supplemental review candidate](https://vahidmonfared.github.io/fourth-core-live/?case=extra), [removing one sample](evidence/three_core.md) and [testing graph throughput across CPU threads](evidence/scaling.md).
+
+## Local copy of this web demo
 
 Clone or download this public repository. In its root run `python -m http.server 8080 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:8080/). Use a current browser with JavaScript, Web Crypto and WebAssembly. HTTPS or localhost is required. Training and raw image files are outside this static demo.
 

@@ -1,0 +1,66 @@
+{
+  "files": {
+    "upgrade.csv": {
+      "source": "a44a86e1e49c00df0d5406ba45cdb4cf5e70615d38228453d69dab2dc2ef44e6",
+      "repeat": "a44a86e1e49c00df0d5406ba45cdb4cf5e70615d38228453d69dab2dc2ef44e6"
+    },
+    "upgrade_components.csv": {
+      "source": "00932f0aace2b129d11457dc4ad6bec6dc87661b61465f4d14e21f24271aa201",
+      "repeat": "00932f0aace2b129d11457dc4ad6bec6dc87661b61465f4d14e21f24271aa201"
+    },
+    "upgrade_pairs.csv": {
+      "source": "94592a43b0f370a8aa7e05e271331073d767aba4dd4ff7643bd874a78e875550",
+      "repeat": "94592a43b0f370a8aa7e05e271331073d767aba4dd4ff7643bd874a78e875550"
+    },
+    "upgrade_weights.csv": {
+      "source": "1e37b8883765232b662c86345306df1cf4faf9293351b522fbfca9e0387cca6b",
+      "repeat": "1e37b8883765232b662c86345306df1cf4faf9293351b522fbfca9e0387cca6b"
+    },
+    "upgrade_curves.csv": {
+      "source": "1d7f50f3708d0daa9820c89f03422a1cf8ce5ddb23e8806ca38d7f0d98d5449d",
+      "repeat": "1d7f50f3708d0daa9820c89f03422a1cf8ce5ddb23e8806ca38d7f0d98d5449d"
+    },
+    "external_pairs.csv": {
+      "source": "a33c0d2f59ca1120ce214996dadd421178ab6184a3f452016d5f8e8cd339a022",
+      "repeat": "a33c0d2f59ca1120ce214996dadd421178ab6184a3f452016d5f8e8cd339a022"
+    },
+    "external.json": {
+      "source": "3664362bdf68c6a0e18cb70a9cda3be50edf09ce35fc636dc1005484275ddb5c",
+      "repeat": "3664362bdf68c6a0e18cb70a9cda3be50edf09ce35fc636dc1005484275ddb5c"
+    }
+  },
+  "byte_identical": 7,
+  "n_rows": 2940,
+  "different_decisions_or_ranks": 0,
+  "max_absolute_errors": {
+    "probability": 0.0,
+    "qc": 0.0,
+    "score": 0.0
+  },
+  "summary_max_abs_error": {
+    "upgrade": 0,
+    "external": 0,
+    "transfer_upgrade": 0.0
+  },
+  "tolerance": 1e-06,
+  "source": "Stored CRC visible rotation features and prepared external centroids",
+  "repeated_runtime": {
+    "neural_seconds": 54.792134499992244,
+    "fit_seconds": 280.8326289999968,
+    "torch": "2.8.0+cu128",
+    "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "max_allocated_MiB": 110.99609375,
+    "n_partitions": 210,
+    "net_seeds": [
+      11,
+      37,
+      83,
+      101,
+      197,
+      317
+    ],
+    "epochs": 160,
+    "n_networks": 1260
+  },
+  "pass": true
+}
