@@ -33,4 +33,6 @@ jobs:
           python3 -u scripts/v5_cloud.py 7b
       - name: Shut down the temporary test runtime
         if: always()
-        run: docker stop fc-ollama || true
+        run: |
+          docker logs fc-ollama 2>&1 | grep -E 'library=|offload|compute|device|CPU model' | tail -25 || true
+          docker stop fc-ollama || true

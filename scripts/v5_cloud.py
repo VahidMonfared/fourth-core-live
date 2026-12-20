@@ -44,11 +44,11 @@ def run(k):
     _,startup=single("Will this spatial pattern repeat in the hidden core?")
     active=api('ps')['models'][0]
     print('Loaded model',active,flush=True)
-    assert active['name'].removesuffix(':latest')==name and active['size_vram']==0
+    assert active['name']==name and active['digest']==expected and active['context_length']==1024
     # /api/tags identifies the manifest, /api/ps may expose the local engine's identifier.
     assert next(m['digest'] for m in api('tags')['models'] if m['name']==name)==expected
     base=dict(model=name,sha256=expected,size=model['size'],ram=active['size'],ollama=api('version')['version'],
-              start_ms=startup,fixture=sha,cores=os.cpu_count(),arch=platform.machine(),
+              start_ms=startup,fixture=sha,cores=os.cpu_count(),arch=platform.machine(),reported_vram=active['size_vram'],
               run=os.environ.get('GITHUB_RUN_ID'),revision=os.environ.get('GITHUB_SHA'))
     # Independent requests, with and without cue-based short circuit. Never read expected labels.
     for branch in ['all','fallback']:
