@@ -105,9 +105,9 @@ function run(full,review,pool,triage,risk,timing,ceiling,active) {
     row("allReaders",[label,m.correct,percent(m.accuracy),m.macro_f1.toFixed(3),b.predicted?percent(b.precision):"—",b.true_positive+" / 55"],m===p.pooled);
   }
   const paired=p.pooled.paired_discount;
-  write("comparison","Against the V9 question discount, the main five-input rule corrected "+paired.wins+" answers and broke "+paired.losses+" previously correct ones (paired exact p = "+paired.p.toFixed(3)+"). It scored "+p.pooled.correct+"/500, "+(450-p.pooled.correct)+" short of 90%.");
+  write("comparison","The main five-input rule changed "+paired.changed+" of the V9 discount decisions. Of these changes, "+paired.wins+" fixed an error and "+paired.losses+" introduced an error (paired exact p = "+paired.p.toFixed(3)+"). It scored "+p.pooled.correct+"/500, "+(450-p.pooled.correct)+" short of 90%.");
   const limits=ceiling.models;
-  write("ceiling","For any single set of class weights applied to all questions, the most the V9 discount scores could get right is "+limits.discount.upper_correct+"/500. The five-input limit is "+limits.pooled.upper_correct+"/500 and the three-view limit is "+limits.multiview.upper_correct+"/500. Reaching 90% requires 450.");
+  write("ceiling","Across all fixed class weights, the upper bounds are "+limits.discount.upper_correct+"/500 for the V9 discount rule, "+limits.pooled.upper_correct+"/500 for the five-input rule and "+limits.multiview.upper_correct+"/500 for the weighted three-view average. Reaching 90% requires 450.");
   write("matches",active.matching+" / 500 final labels matched");
   write("requests","After three shared passes, only "+active.requests.R+" questions needed the results view. Of those, "+active.requests.H+" also needed the version without headings.");
   const tally=active.combined;
