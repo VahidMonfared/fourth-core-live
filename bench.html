@@ -8,8 +8,8 @@
   <meta name="description" content="Compare bilingual task completion, three local GPU planners and abstract reading in Fourth Core. Explore observed time, GPU energy and illustrative costs.">
   <title>Benchmarks · Fourth Core</title>
   <link rel="stylesheet" href="./bench.css?v=2194629e98">
-  <link rel="stylesheet" href="./results8.css?v=e1f00295e7">
-  <script src="./results8.js?v=c68ac942a4" defer></script>
+  <link rel="stylesheet" href="./results8.css?v=44766e438f">
+  <script src="./results8.js?v=d6779fdc22" defer></script>
   <script src="./bench.js?v=ff68978446" defer></script>
 </head>
 <body>
@@ -224,6 +224,44 @@
         </div>
       </div>
       <p class="note"><a href="./evidence/v6_gpu_pqa.json" download>Local reader data ↓</a> &nbsp; · &nbsp; A forced-choice label checks one aspect of reading. It cannot establish a free-text hallucination rate or a medical safety guarantee.</p>
+      <div class="paper" id="readers8">
+        <div class="head"><h3>When is another model worth calling?</h3>
+          <a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/v7_reading.md">Selection protocol and results ↗</a>
+        </div>
+        <p>We used a separate 500-question development set to choose among three readers, a vote and 336 small classifiers. Each classifier combines model choices with optional text features. A separate policy can request another opinion on uncertain items.</p>
+        <p id="reading-status" role="status">Checking the model comparison…</p>
+        <p><strong>The selected classifier got 364 of 500 right, but it never predicted “maybe”.</strong> Asking Qwen 7B only when the first classifier fell below 0.60 gave 361 correct in a replay. It required 703 calls instead of 1,000. Both missed all 55 uncertain answers.</p>
+        <div id="reading-audit" hidden>
+          <div class="head">
+            <label for="read-choice">Inspect a decision rule</label>
+            <select id="read-choice" style="max-width:100%;text-overflow:ellipsis"></select>
+          </div>
+          <div id="read-metrics" aria-live="polite"></div>
+          <details><summary>All 500 questions, including uncertain answers</summary>
+            <div id="read-table"></div>
+          </details>
+          <p class="note">Policies replay recorded choices on the same questions. Call counts describe the inferred workload. Model switching, thermal pauses and total energy for a combined run were not measured. <a href="./evidence/v7_read.json">Download results ↗</a></p>
+        </div>
+      </div>
+      <div class="paper">
+        <a href="./evidence/v8_read.pdf"><img loading="lazy" style="display:block;width:100%;height:auto" src="./evidence/v8_read.png" alt="The selected local reader pair matches 364 of 500 answers and recognizes no uncertain labels. The selective policy uses 703 calls for 361 correct answers."></a>
+        <a class="note" href="./evidence/v8_read.pdf">Download the reading figure ↗</a>
+      </div>
+      <div class="paper" id="shortcut8">
+        <div class="head"><h3>Can two readers act like a simple tree?</h3>
+          <a href="./evidence/v7_read_shortcut.json">Check the proof data ↗</a>
+        </div>
+        <p>After scoring, we inspected every pair of possible reader outputs. The selected classifier follows Qwen 7B whenever it says yes or no. Only 84 of 500 questions needed the smaller reader. Try changing each answer below. No model runs here.</p>
+        <div class="route8">
+          <label>First · Qwen 7B<select id="first8">
+            <option>yes</option><option>no</option><option selected>maybe</option><option>invalid</option></select></label>
+          <label>Only if needed · Qwen 3B<select id="second8">
+            <option>yes</option><option>no</option><option selected>maybe</option><option>invalid</option></select></label>
+          <div><p class="tag">Reproduced label</p><output id="label8" for="first8 second8" aria-live="polite"></output></div>
+        </div>
+        <p id="how8"></p>
+        <p><strong>584 simulated calls instead of 1,000.</strong> All 500 labels matched the original two-reader decisions, including all 136 errors. This simplification cannot recover probabilities. It would also force a yes when both readers were uncertain. This behavior warrants human review.</p>
+      </div>
       <div class="paper references">
         <div class="head">
           <h3>Published scores on the same split</h3>

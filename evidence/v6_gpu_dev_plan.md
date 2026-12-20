@@ -1,0 +1,5 @@
+# Non-test reading addendum
+
+This addendum follows the [original experiment lock](v6_gpu_plan.md) and initial controller measurements. It changes no controller or test request. After independently sealing all three official reading streams, run the identical reader on the 500 PQA-L records outside the official test split. Use Qwen2.5 7B, Llama 3.1 8B, then Qwen2.5 3B. Keep the same prompt, template for each model, constrained answer choices, options, hardware, instrumentation and cooling policy. No log probabilities, second prompt, demonstrations or model-specific tuning. Preserve inaccessible-to-reader answer files in their earlier locations.
+
+Use the original development staging procedure with its existing question-and-context-only file. The SHA-256 must equal 9ff6403875126b76e85544abf606b10e0b0f7a5cfa7c766e3693b58682c55c23. Save the 500 responses and a separate seal per model under the ignored development directory. Record ordinal positions only. Separate downstream model fitting may use the development responses and corresponding development labels. Use no official test scores to choose those policies.

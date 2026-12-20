@@ -1,0 +1,1780 @@
+{
+  "n": 500,
+  "labels": [
+    "yes",
+    "no",
+    "maybe"
+  ],
+  "primary": "head_q3_q7",
+  "best_head": "head_q3_q7",
+  "best_per_subset": {
+    "q3": "head_q3",
+    "q7": "head_q7",
+    "l8": "head_l8",
+    "q3_q7": "head_q3_q7",
+    "q3_l8": "head_q3_l8",
+    "q7_l8": "head_q7_l8",
+    "q3_q7_l8": "head_q3_q7_l8"
+  },
+  "cascade": {
+    "base": "head_q3",
+    "confidence": "head_q3",
+    "threshold": 0.6,
+    "fallback": "head_q3_q7",
+    "development_call_limit": 1.5
+  },
+  "models": {
+    "q3": {
+      "n": 500,
+      "correct": 337,
+      "accuracy": 0.674,
+      "macro_f1": 0.5030896505583861,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 268,
+          "true_positive": 206,
+          "precision": 0.7686567164179104,
+          "recall": 0.7463768115942029,
+          "f1": 0.7573529411764706
+        },
+        "no": {
+          "support": 169,
+          "predicted": 212,
+          "true_positive": 128,
+          "precision": 0.6037735849056604,
+          "recall": 0.757396449704142,
+          "f1": 0.6719160104986877
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 20,
+          "true_positive": 3,
+          "precision": 0.15,
+          "recall": 0.05454545454545454,
+          "f1": 0.08
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 206,
+          "no": 61,
+          "maybe": 9,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 33,
+          "no": 128,
+          "maybe": 8,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 29,
+          "no": 23,
+          "maybe": 3,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6317220455546272,
+        0.7136246839647526
+      ],
+      "paired": {
+        "v5": {
+          "wins": 0,
+          "losses": 0,
+          "changed": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "q3": {
+          "wins": 0,
+          "losses": 0,
+          "changed": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "q7": {
+          "wins": 56,
+          "losses": 49,
+          "changed": 142,
+          "delta": 0.014,
+          "p": 0.5583942911655908
+        },
+        "l8": {
+          "wins": 113,
+          "losses": 70,
+          "changed": 211,
+          "delta": 0.086,
+          "p": 0.0018259086263285643
+        },
+        "vote": {
+          "wins": 27,
+          "losses": 39,
+          "changed": 90,
+          "delta": -0.024,
+          "p": 0.1752857944430353
+        }
+      },
+      "resource": {
+        "calls": 500,
+        "mean_calls": 1.0,
+        "by_reader": {
+          "q3": 500,
+          "q7": 0,
+          "l8": 0
+        },
+        "active_s_estimate": 105.21613639988936,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.662,
+        "macro_f1": 0.5233330355281575,
+        "mean_calls": 1.0,
+        "hits": [
+          331,
+          331,
+          331
+        ]
+      }
+    },
+    "q7": {
+      "n": 500,
+      "correct": 330,
+      "accuracy": 0.66,
+      "macro_f1": 0.5406715363371156,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 263,
+          "true_positive": 207,
+          "precision": 0.7870722433460076,
+          "recall": 0.75,
+          "f1": 0.7680890538033395
+        },
+        "no": {
+          "support": 169,
+          "predicted": 153,
+          "true_positive": 112,
+          "precision": 0.7320261437908496,
+          "recall": 0.6627218934911243,
+          "f1": 0.6956521739130435
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 84,
+          "true_positive": 11,
+          "precision": 0.13095238095238096,
+          "recall": 0.2,
+          "f1": 0.15827338129496402
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 207,
+          "no": 27,
+          "maybe": 42,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 26,
+          "no": 112,
+          "maybe": 31,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 30,
+          "no": 14,
+          "maybe": 11,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6173990695060175,
+        0.700161141546286
+      ],
+      "paired": {
+        "v5": {
+          "wins": 49,
+          "losses": 56,
+          "changed": 142,
+          "delta": -0.014,
+          "p": 0.5583942911655908
+        },
+        "q3": {
+          "wins": 49,
+          "losses": 56,
+          "changed": 142,
+          "delta": -0.014,
+          "p": 0.5583942911655908
+        },
+        "q7": {
+          "wins": 0,
+          "losses": 0,
+          "changed": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "l8": {
+          "wins": 106,
+          "losses": 70,
+          "changed": 218,
+          "delta": 0.072,
+          "p": 0.008150448639403575
+        },
+        "vote": {
+          "wins": 10,
+          "losses": 29,
+          "changed": 52,
+          "delta": -0.038,
+          "p": 0.0033778479119064286
+        }
+      },
+      "resource": {
+        "calls": 500,
+        "mean_calls": 1.0,
+        "by_reader": {
+          "q3": 0,
+          "q7": 500,
+          "l8": 0
+        },
+        "active_s_estimate": 172.32680759990762,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.676,
+        "macro_f1": 0.5793464425939508,
+        "mean_calls": 1.0,
+        "hits": [
+          338,
+          338,
+          338
+        ]
+      }
+    },
+    "l8": {
+      "n": 500,
+      "correct": 294,
+      "accuracy": 0.588,
+      "macro_f1": 0.3119924300885606,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 476,
+          "true_positive": 274,
+          "precision": 0.5756302521008403,
+          "recall": 0.9927536231884058,
+          "f1": 0.7287234042553191
+        },
+        "no": {
+          "support": 169,
+          "predicted": 24,
+          "true_positive": 20,
+          "precision": 0.8333333333333334,
+          "recall": 0.11834319526627218,
+          "f1": 0.20725388601036268
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 0,
+          "true_positive": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 274,
+          "no": 2,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 149,
+          "no": 20,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 53,
+          "no": 2,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.5443465920099858,
+        0.630311524068781
+      ],
+      "paired": {
+        "v5": {
+          "wins": 70,
+          "losses": 113,
+          "changed": 211,
+          "delta": -0.086,
+          "p": 0.0018259086263285643
+        },
+        "q3": {
+          "wins": 70,
+          "losses": 113,
+          "changed": 211,
+          "delta": -0.086,
+          "p": 0.0018259086263285643
+        },
+        "q7": {
+          "wins": 70,
+          "losses": 106,
+          "changed": 218,
+          "delta": -0.072,
+          "p": 0.008150448639403575
+        },
+        "l8": {
+          "wins": 0,
+          "losses": 0,
+          "changed": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "vote": {
+          "wins": 41,
+          "losses": 96,
+          "changed": 166,
+          "delta": -0.11,
+          "p": 2.954895419097377e-06
+        }
+      },
+      "resource": {
+        "calls": 500,
+        "mean_calls": 1.0,
+        "by_reader": {
+          "q3": 0,
+          "q7": 0,
+          "l8": 500
+        },
+        "active_s_estimate": 232.67666989995632,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.572,
+        "macro_f1": 0.2835133024814794,
+        "mean_calls": 1.0,
+        "hits": [
+          286,
+          286,
+          286
+        ]
+      }
+    },
+    "vote": {
+      "n": 500,
+      "correct": 349,
+      "accuracy": 0.698,
+      "macro_f1": 0.5439687702038639,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 311,
+          "true_positive": 234,
+          "precision": 0.752411575562701,
+          "recall": 0.8478260869565217,
+          "f1": 0.797274275979557
+        },
+        "no": {
+          "support": 169,
+          "predicted": 139,
+          "true_positive": 108,
+          "precision": 0.7769784172661871,
+          "recall": 0.6390532544378699,
+          "f1": 0.7012987012987013
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 50,
+          "true_positive": 7,
+          "precision": 0.14,
+          "recall": 0.12727272727272726,
+          "f1": 0.13333333333333333
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 234,
+          "no": 21,
+          "maybe": 21,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 39,
+          "no": 108,
+          "maybe": 22,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 38,
+          "no": 10,
+          "maybe": 7,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6563723120570818,
+        0.7366084491201434
+      ],
+      "paired": {
+        "v5": {
+          "wins": 39,
+          "losses": 27,
+          "changed": 90,
+          "delta": 0.024,
+          "p": 0.1752857944430353
+        },
+        "q3": {
+          "wins": 39,
+          "losses": 27,
+          "changed": 90,
+          "delta": 0.024,
+          "p": 0.1752857944430353
+        },
+        "q7": {
+          "wins": 29,
+          "losses": 10,
+          "changed": 52,
+          "delta": 0.038,
+          "p": 0.0033778479119064286
+        },
+        "l8": {
+          "wins": 96,
+          "losses": 41,
+          "changed": 166,
+          "delta": 0.11,
+          "p": 2.954895419097377e-06
+        },
+        "vote": {
+          "wins": 0,
+          "losses": 0,
+          "changed": 0,
+          "delta": 0.0,
+          "p": 1.0
+        }
+      },
+      "resource": {
+        "calls": 1500,
+        "mean_calls": 3.0,
+        "by_reader": {
+          "q3": 500,
+          "q7": 500,
+          "l8": 500
+        },
+        "active_s_estimate": 510.2196138997533,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.682,
+        "macro_f1": 0.5430230706589892,
+        "mean_calls": 3.0,
+        "hits": [
+          341,
+          341,
+          341
+        ]
+      }
+    },
+    "head_q3": {
+      "n": 500,
+      "correct": 334,
+      "accuracy": 0.668,
+      "macro_f1": 0.46426176104244515,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 312,
+          "true_positive": 219,
+          "precision": 0.7019230769230769,
+          "recall": 0.7934782608695652,
+          "f1": 0.7448979591836735
+        },
+        "no": {
+          "support": 169,
+          "predicted": 186,
+          "true_positive": 115,
+          "precision": 0.6182795698924731,
+          "recall": 0.6804733727810651,
+          "f1": 0.647887323943662
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 2,
+          "true_positive": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 219,
+          "no": 55,
+          "maybe": 2,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 54,
+          "no": 115,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 39,
+          "no": 16,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6255786634624316,
+        0.7078595581424869
+      ],
+      "paired": {
+        "v5": {
+          "wins": 15,
+          "losses": 18,
+          "changed": 48,
+          "delta": -0.006,
+          "p": 0.7283324808813632
+        },
+        "q3": {
+          "wins": 15,
+          "losses": 18,
+          "changed": 48,
+          "delta": -0.006,
+          "p": 0.7283324808813632
+        },
+        "q7": {
+          "wins": 58,
+          "losses": 54,
+          "changed": 153,
+          "delta": 0.008,
+          "p": 0.7769647513696725
+        },
+        "l8": {
+          "wins": 100,
+          "losses": 60,
+          "changed": 176,
+          "delta": 0.08,
+          "p": 0.001953728034064342
+        },
+        "vote": {
+          "wins": 31,
+          "losses": 46,
+          "changed": 105,
+          "delta": -0.03,
+          "p": 0.11001559898513336
+        }
+      },
+      "resource": {
+        "calls": 500,
+        "mean_calls": 1.0,
+        "by_reader": {
+          "q3": 500,
+          "q7": 0,
+          "l8": 0
+        },
+        "active_s_estimate": 105.21613639988936,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.6866666666666666,
+        "macro_f1": 0.4768115914457094,
+        "mean_calls": 1.0,
+        "hits": [
+          343,
+          343,
+          344
+        ]
+      },
+      "gate": {
+        "threshold": 0.8,
+        "accepted": 3,
+        "correct": 1,
+        "coverage": 0.006,
+        "accuracy": 0.3333333333333333,
+        "wilson": [
+          0.061491944720396215,
+          0.7923403991979523
+        ],
+        "misses": 2,
+        "held": 497,
+        "yield_all": 0.002,
+        "by_truth": {
+          "yes": {
+            "correct": 1,
+            "retained": 1
+          },
+          "no": {
+            "correct": 0,
+            "retained": 0
+          },
+          "maybe": {
+            "correct": 0,
+            "retained": 2
+          }
+        }
+      },
+      "fit": {
+        "features": 3,
+        "C": 0.003,
+        "weighted": false,
+        "readers": [
+          "q3"
+        ]
+      }
+    },
+    "head_q7": {
+      "n": 500,
+      "correct": 361,
+      "accuracy": 0.722,
+      "macro_f1": 0.49833670644613487,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 347,
+          "true_positive": 249,
+          "precision": 0.7175792507204611,
+          "recall": 0.9021739130434783,
+          "f1": 0.7993579454253612
+        },
+        "no": {
+          "support": 169,
+          "predicted": 153,
+          "true_positive": 112,
+          "precision": 0.7320261437908496,
+          "recall": 0.6627218934911243,
+          "f1": 0.6956521739130435
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 0,
+          "true_positive": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 249,
+          "no": 27,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 57,
+          "no": 112,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 41,
+          "no": 14,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6811514003636959,
+        0.7594633924713748
+      ],
+      "paired": {
+        "v5": {
+          "wins": 62,
+          "losses": 38,
+          "changed": 120,
+          "delta": 0.048,
+          "p": 0.020978735677851718
+        },
+        "q3": {
+          "wins": 62,
+          "losses": 38,
+          "changed": 120,
+          "delta": 0.048,
+          "p": 0.020978735677851718
+        },
+        "q7": {
+          "wins": 42,
+          "losses": 11,
+          "changed": 84,
+          "delta": 0.062,
+          "p": 2.2475594023241285e-05
+        },
+        "l8": {
+          "wins": 96,
+          "losses": 29,
+          "changed": 137,
+          "delta": 0.134,
+          "p": 1.429276407178026e-09
+        },
+        "vote": {
+          "wins": 28,
+          "losses": 16,
+          "changed": 70,
+          "delta": 0.024,
+          "p": 0.09614175442061423
+        }
+      },
+      "resource": {
+        "calls": 500,
+        "mean_calls": 1.0,
+        "by_reader": {
+          "q3": 0,
+          "q7": 500,
+          "l8": 0
+        },
+        "active_s_estimate": 172.32680759990762,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.734,
+        "macro_f1": 0.5073185998362945,
+        "mean_calls": 1.0,
+        "hits": [
+          367,
+          367,
+          367
+        ]
+      },
+      "gate": {
+        "threshold": 0.8,
+        "accepted": 0,
+        "correct": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "wilson": null,
+        "misses": 0,
+        "held": 500,
+        "yield_all": 0.0,
+        "by_truth": {
+          "yes": {
+            "correct": 0,
+            "retained": 0
+          },
+          "no": {
+            "correct": 0,
+            "retained": 0
+          },
+          "maybe": {
+            "correct": 0,
+            "retained": 0
+          }
+        }
+      },
+      "fit": {
+        "features": 1,
+        "C": 0.003,
+        "weighted": false,
+        "readers": [
+          "q7"
+        ]
+      }
+    },
+    "head_l8": {
+      "n": 500,
+      "correct": 306,
+      "accuracy": 0.612,
+      "macro_f1": 0.39944135077234505,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 385,
+          "true_positive": 239,
+          "precision": 0.6207792207792208,
+          "recall": 0.8659420289855072,
+          "f1": 0.7231467473524962
+        },
+        "no": {
+          "support": 169,
+          "predicted": 113,
+          "true_positive": 67,
+          "precision": 0.5929203539823009,
+          "recall": 0.39644970414201186,
+          "f1": 0.475177304964539
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 2,
+          "true_positive": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 239,
+          "no": 35,
+          "maybe": 2,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 102,
+          "no": 67,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 44,
+          "no": 11,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.568588177086666,
+        0.6537039706499463
+      ],
+      "paired": {
+        "v5": {
+          "wins": 62,
+          "losses": 93,
+          "changed": 184,
+          "delta": -0.062,
+          "p": 0.0156936187237202
+        },
+        "q3": {
+          "wins": 62,
+          "losses": 93,
+          "changed": 184,
+          "delta": -0.062,
+          "p": 0.0156936187237202
+        },
+        "q7": {
+          "wins": 66,
+          "losses": 90,
+          "changed": 204,
+          "delta": -0.048,
+          "p": 0.06520677354687995
+        },
+        "l8": {
+          "wins": 48,
+          "losses": 36,
+          "changed": 95,
+          "delta": 0.024,
+          "p": 0.2298644069691204
+        },
+        "vote": {
+          "wins": 45,
+          "losses": 88,
+          "changed": 167,
+          "delta": -0.086,
+          "p": 0.00024169574022819452
+        }
+      },
+      "resource": {
+        "calls": 500,
+        "mean_calls": 1.0,
+        "by_reader": {
+          "q3": 0,
+          "q7": 0,
+          "l8": 500
+        },
+        "active_s_estimate": 232.67666989995632,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.5826666666666667,
+        "macro_f1": 0.36148894668807746,
+        "mean_calls": 1.0,
+        "hits": [
+          291,
+          295,
+          288
+        ]
+      },
+      "gate": {
+        "threshold": 0.8,
+        "accepted": 17,
+        "correct": 11,
+        "coverage": 0.034,
+        "accuracy": 0.6470588235294118,
+        "wilson": [
+          0.4130036348521869,
+          0.8269027960275627
+        ],
+        "misses": 6,
+        "held": 483,
+        "yield_all": 0.022,
+        "by_truth": {
+          "yes": {
+            "correct": 4,
+            "retained": 5
+          },
+          "no": {
+            "correct": 7,
+            "retained": 9
+          },
+          "maybe": {
+            "correct": 0,
+            "retained": 3
+          }
+        }
+      },
+      "fit": {
+        "features": 3,
+        "C": 0.01,
+        "weighted": false,
+        "readers": [
+          "l8"
+        ]
+      }
+    },
+    "head_q3_q7": {
+      "n": 500,
+      "correct": 364,
+      "accuracy": 0.728,
+      "macro_f1": 0.5079659296526766,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 305,
+          "true_positive": 232,
+          "precision": 0.760655737704918,
+          "recall": 0.8405797101449275,
+          "f1": 0.7986230636833046
+        },
+        "no": {
+          "support": 169,
+          "predicted": 195,
+          "true_positive": 132,
+          "precision": 0.676923076923077,
+          "recall": 0.7810650887573964,
+          "f1": 0.7252747252747253
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 0,
+          "true_positive": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 232,
+          "no": 44,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 37,
+          "no": 132,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 36,
+          "no": 19,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6873673929547526,
+        0.7651559077947796
+      ],
+      "paired": {
+        "v5": {
+          "wins": 45,
+          "losses": 18,
+          "changed": 78,
+          "delta": 0.054,
+          "p": 0.0008980471786680215
+        },
+        "q3": {
+          "wins": 45,
+          "losses": 18,
+          "changed": 78,
+          "delta": 0.054,
+          "p": 0.0008980471786680215
+        },
+        "q7": {
+          "wins": 45,
+          "losses": 11,
+          "changed": 84,
+          "delta": 0.068,
+          "p": 5.37831811014966e-06
+        },
+        "l8": {
+          "wins": 114,
+          "losses": 44,
+          "changed": 175,
+          "delta": 0.14,
+          "p": 2.4032161538152177e-08
+        },
+        "vote": {
+          "wins": 30,
+          "losses": 15,
+          "changed": 68,
+          "delta": 0.03,
+          "p": 0.035697803555194696
+        }
+      },
+      "resource": {
+        "calls": 1000,
+        "mean_calls": 2.0,
+        "by_reader": {
+          "q3": 500,
+          "q7": 500,
+          "l8": 0
+        },
+        "active_s_estimate": 277.542943999797,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.744,
+        "macro_f1": 0.5195600525658205,
+        "mean_calls": 2.0,
+        "hits": [
+          372,
+          372,
+          372
+        ]
+      },
+      "gate": {
+        "threshold": 0.8,
+        "accepted": 0,
+        "correct": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "wilson": null,
+        "misses": 0,
+        "held": 500,
+        "yield_all": 0.0,
+        "by_truth": {
+          "yes": {
+            "correct": 0,
+            "retained": 0
+          },
+          "no": {
+            "correct": 0,
+            "retained": 0
+          },
+          "maybe": {
+            "correct": 0,
+            "retained": 0
+          }
+        }
+      },
+      "fit": {
+        "features": 1,
+        "C": 0.003,
+        "weighted": true,
+        "readers": [
+          "q3",
+          "q7"
+        ]
+      }
+    },
+    "head_q3_l8": {
+      "n": 500,
+      "correct": 340,
+      "accuracy": 0.68,
+      "macro_f1": 0.47274418961564657,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 313,
+          "true_positive": 223,
+          "precision": 0.7124600638977636,
+          "recall": 0.8079710144927537,
+          "f1": 0.7572156196943973
+        },
+        "no": {
+          "support": 169,
+          "predicted": 185,
+          "true_positive": 117,
+          "precision": 0.6324324324324324,
+          "recall": 0.6923076923076923,
+          "f1": 0.6610169491525424
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 2,
+          "true_positive": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 223,
+          "no": 51,
+          "maybe": 2,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 52,
+          "no": 117,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 38,
+          "no": 17,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6378729881233315,
+        0.7193822493105099
+      ],
+      "paired": {
+        "v5": {
+          "wins": 21,
+          "losses": 18,
+          "changed": 52,
+          "delta": 0.006,
+          "p": 0.7492586247608415
+        },
+        "q3": {
+          "wins": 21,
+          "losses": 18,
+          "changed": 52,
+          "delta": 0.006,
+          "p": 0.7492586247608415
+        },
+        "q7": {
+          "wins": 61,
+          "losses": 51,
+          "changed": 151,
+          "delta": 0.02,
+          "p": 0.39519335735782307
+        },
+        "l8": {
+          "wins": 97,
+          "losses": 51,
+          "changed": 163,
+          "delta": 0.092,
+          "p": 0.00019430029159324684
+        },
+        "vote": {
+          "wins": 33,
+          "losses": 42,
+          "changed": 101,
+          "delta": -0.018,
+          "p": 0.3556992390814875
+        }
+      },
+      "resource": {
+        "calls": 1000,
+        "mean_calls": 2.0,
+        "by_reader": {
+          "q3": 500,
+          "q7": 0,
+          "l8": 500
+        },
+        "active_s_estimate": 337.8928062998457,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.684,
+        "macro_f1": 0.4724352623614089,
+        "mean_calls": 2.0,
+        "hits": [
+          343,
+          341,
+          342
+        ]
+      },
+      "gate": {
+        "threshold": 0.8,
+        "accepted": 3,
+        "correct": 1,
+        "coverage": 0.006,
+        "accuracy": 0.3333333333333333,
+        "wilson": [
+          0.061491944720396215,
+          0.7923403991979523
+        ],
+        "misses": 2,
+        "held": 497,
+        "yield_all": 0.002,
+        "by_truth": {
+          "yes": {
+            "correct": 1,
+            "retained": 1
+          },
+          "no": {
+            "correct": 0,
+            "retained": 0
+          },
+          "maybe": {
+            "correct": 0,
+            "retained": 2
+          }
+        }
+      },
+      "fit": {
+        "features": 3,
+        "C": 0.003,
+        "weighted": false,
+        "readers": [
+          "q3",
+          "l8"
+        ]
+      }
+    },
+    "head_q7_l8": {
+      "n": 500,
+      "correct": 362,
+      "accuracy": 0.724,
+      "macro_f1": 0.5005128205128205,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 344,
+          "true_positive": 248,
+          "precision": 0.7209302325581395,
+          "recall": 0.8985507246376812,
+          "f1": 0.8
+        },
+        "no": {
+          "support": 169,
+          "predicted": 156,
+          "true_positive": 114,
+          "precision": 0.7307692307692307,
+          "recall": 0.6745562130177515,
+          "f1": 0.7015384615384616
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 0,
+          "true_positive": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 248,
+          "no": 28,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 55,
+          "no": 114,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 41,
+          "no": 14,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6832224284166226,
+        0.7613618670566019
+      ],
+      "paired": {
+        "v5": {
+          "wins": 62,
+          "losses": 37,
+          "changed": 118,
+          "delta": 0.05,
+          "p": 0.015432364507309008
+        },
+        "q3": {
+          "wins": 62,
+          "losses": 37,
+          "changed": 118,
+          "delta": 0.05,
+          "p": 0.015432364507309008
+        },
+        "q7": {
+          "wins": 43,
+          "losses": 11,
+          "changed": 84,
+          "delta": 0.064,
+          "p": 1.4013057456185862e-05
+        },
+        "l8": {
+          "wins": 95,
+          "losses": 27,
+          "changed": 134,
+          "delta": 0.136,
+          "p": 4.563546874350736e-10
+        },
+        "vote": {
+          "wins": 28,
+          "losses": 15,
+          "changed": 68,
+          "delta": 0.026,
+          "p": 0.0659940344557981
+        }
+      },
+      "resource": {
+        "calls": 1000,
+        "mean_calls": 2.0,
+        "by_reader": {
+          "q3": 0,
+          "q7": 500,
+          "l8": 500
+        },
+        "active_s_estimate": 405.00347749986395,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.734,
+        "macro_f1": 0.5073185998362945,
+        "mean_calls": 2.0,
+        "hits": [
+          367,
+          367,
+          367
+        ]
+      },
+      "gate": {
+        "threshold": 0.8,
+        "accepted": 0,
+        "correct": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "wilson": null,
+        "misses": 0,
+        "held": 500,
+        "yield_all": 0.0,
+        "by_truth": {
+          "yes": {
+            "correct": 0,
+            "retained": 0
+          },
+          "no": {
+            "correct": 0,
+            "retained": 0
+          },
+          "maybe": {
+            "correct": 0,
+            "retained": 0
+          }
+        }
+      },
+      "fit": {
+        "features": 1,
+        "C": 0.003,
+        "weighted": false,
+        "readers": [
+          "q7",
+          "l8"
+        ]
+      }
+    },
+    "head_q3_q7_l8": {
+      "n": 500,
+      "correct": 366,
+      "accuracy": 0.732,
+      "macro_f1": 0.5112073765772908,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 303,
+          "true_positive": 232,
+          "precision": 0.7656765676567657,
+          "recall": 0.8405797101449275,
+          "f1": 0.8013816925734024
+        },
+        "no": {
+          "support": 169,
+          "predicted": 197,
+          "true_positive": 134,
+          "precision": 0.6802030456852792,
+          "recall": 0.7928994082840237,
+          "f1": 0.73224043715847
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 0,
+          "true_positive": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 232,
+          "no": 44,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 35,
+          "no": 134,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 36,
+          "no": 19,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6915162794621877,
+        0.768946026563652
+      ],
+      "paired": {
+        "v5": {
+          "wins": 46,
+          "losses": 17,
+          "changed": 77,
+          "delta": 0.058,
+          "p": 0.0003367093494662382
+        },
+        "q3": {
+          "wins": 46,
+          "losses": 17,
+          "changed": 77,
+          "delta": 0.058,
+          "p": 0.0003367093494662382
+        },
+        "q7": {
+          "wins": 47,
+          "losses": 11,
+          "changed": 85,
+          "delta": 0.072,
+          "p": 2.031594536044956e-06
+        },
+        "l8": {
+          "wins": 114,
+          "losses": 42,
+          "changed": 173,
+          "delta": 0.144,
+          "p": 7.139319451743937e-09
+        },
+        "vote": {
+          "wins": 31,
+          "losses": 14,
+          "changed": 67,
+          "delta": 0.034,
+          "p": 0.016094360031274846
+        }
+      },
+      "resource": {
+        "calls": 1500,
+        "mean_calls": 3.0,
+        "by_reader": {
+          "q3": 500,
+          "q7": 500,
+          "l8": 500
+        },
+        "active_s_estimate": 510.2196138997533,
+        "escalations": 0
+      },
+      "development": {
+        "accuracy": 0.744,
+        "macro_f1": 0.5195600525658205,
+        "mean_calls": 3.0,
+        "hits": [
+          372,
+          372,
+          372
+        ]
+      },
+      "gate": {
+        "threshold": 0.8,
+        "accepted": 0,
+        "correct": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "wilson": null,
+        "misses": 0,
+        "held": 500,
+        "yield_all": 0.0,
+        "by_truth": {
+          "yes": {
+            "correct": 0,
+            "retained": 0
+          },
+          "no": {
+            "correct": 0,
+            "retained": 0
+          },
+          "maybe": {
+            "correct": 0,
+            "retained": 0
+          }
+        }
+      },
+      "fit": {
+        "features": 1,
+        "C": 0.003,
+        "weighted": true,
+        "readers": [
+          "q3",
+          "q7",
+          "l8"
+        ]
+      }
+    },
+    "cascade": {
+      "n": 500,
+      "correct": 361,
+      "accuracy": 0.722,
+      "macro_f1": 0.5025210084033613,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 319,
+          "true_positive": 236,
+          "precision": 0.7398119122257053,
+          "recall": 0.855072463768116,
+          "f1": 0.7932773109243697
+        },
+        "no": {
+          "support": 169,
+          "predicted": 181,
+          "true_positive": 125,
+          "precision": 0.6906077348066298,
+          "recall": 0.7396449704142012,
+          "f1": 0.7142857142857143
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 0,
+          "true_positive": 0,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 236,
+          "no": 40,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 44,
+          "no": 125,
+          "maybe": 0,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 39,
+          "no": 16,
+          "maybe": 0,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6811514003636959,
+        0.7594633924713748
+      ],
+      "paired": {
+        "v5": {
+          "wins": 34,
+          "losses": 10,
+          "changed": 55,
+          "delta": 0.048,
+          "p": 0.00038813090293388086
+        },
+        "q3": {
+          "wins": 34,
+          "losses": 10,
+          "changed": 55,
+          "delta": 0.048,
+          "p": 0.00038813090293388086
+        },
+        "q7": {
+          "wins": 53,
+          "losses": 22,
+          "changed": 108,
+          "delta": 0.062,
+          "p": 0.0004496479716438124
+        },
+        "l8": {
+          "wins": 108,
+          "losses": 41,
+          "changed": 163,
+          "delta": 0.134,
+          "p": 3.818342534747487e-08
+        },
+        "vote": {
+          "wins": 25,
+          "losses": 13,
+          "changed": 58,
+          "delta": 0.024,
+          "p": 0.07295138851623051
+        }
+      },
+      "resource": {
+        "calls": 703,
+        "mean_calls": 1.406,
+        "by_reader": {
+          "q3": 500,
+          "q7": 203,
+          "l8": 0
+        },
+        "active_s_estimate": 176.76534939977864,
+        "escalations": 203
+      },
+      "development": {
+        "accuracy": 0.724,
+        "macro_f1": 0.502015138867951,
+        "mean_calls": 1.4453333333333334,
+        "hits": [
+          362,
+          362,
+          362
+        ]
+      }
+    },
+    "v5": {
+      "n": 500,
+      "correct": 337,
+      "accuracy": 0.674,
+      "macro_f1": 0.5030896505583861,
+      "invalid": 0,
+      "by_class": {
+        "yes": {
+          "support": 276,
+          "predicted": 268,
+          "true_positive": 206,
+          "precision": 0.7686567164179104,
+          "recall": 0.7463768115942029,
+          "f1": 0.7573529411764706
+        },
+        "no": {
+          "support": 169,
+          "predicted": 212,
+          "true_positive": 128,
+          "precision": 0.6037735849056604,
+          "recall": 0.757396449704142,
+          "f1": 0.6719160104986877
+        },
+        "maybe": {
+          "support": 55,
+          "predicted": 20,
+          "true_positive": 3,
+          "precision": 0.15,
+          "recall": 0.05454545454545454,
+          "f1": 0.08
+        }
+      },
+      "truth_by_prediction": {
+        "yes": {
+          "yes": 206,
+          "no": 61,
+          "maybe": 9,
+          "invalid": 0
+        },
+        "no": {
+          "yes": 33,
+          "no": 128,
+          "maybe": 8,
+          "invalid": 0
+        },
+        "maybe": {
+          "yes": 29,
+          "no": 23,
+          "maybe": 3,
+          "invalid": 0
+        }
+      },
+      "wilson": [
+        0.6317220455546272,
+        0.7136246839647526
+      ],
+      "paired": {
+        "v5": {
+          "wins": 0,
+          "losses": 0,
+          "changed": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "q3": {
+          "wins": 0,
+          "losses": 0,
+          "changed": 0,
+          "delta": 0.0,
+          "p": 1.0
+        },
+        "q7": {
+          "wins": 56,
+          "losses": 49,
+          "changed": 142,
+          "delta": 0.014,
+          "p": 0.5583942911655908
+        },
+        "l8": {
+          "wins": 113,
+          "losses": 70,
+          "changed": 211,
+          "delta": 0.086,
+          "p": 0.0018259086263285643
+        },
+        "vote": {
+          "wins": 27,
+          "losses": 39,
+          "changed": 90,
+          "delta": -0.024,
+          "p": 0.1752857944430353
+        }
+      },
+      "resource": {
+        "calls": 500,
+        "mean_calls": 1.0,
+        "active_s_estimate": null,
+        "escalations": 0
+      }
+    }
+  },
+  "development": {
+    "n": 500,
+    "labels": {
+      "no": 169,
+      "yes": 276,
+      "maybe": 55
+    },
+    "seeds": [
+      184287,
+      184288,
+      184289
+    ],
+    "folds": 5,
+    "heads": 336,
+    "fold_fits": 5040,
+    "candidate_count": 340,
+    "triage_options": 58
+  },
+  "same_question_count": 0,
+  "pregrade": {
+    "lock": "5ef739a47fb984a11714e345d875c29322a4429b7217ec15366e68d33fc9b50f",
+    "development": "918b259dc6d7b28522665d13b8786f9205e79c1d61f8c966065479018d8f4a37",
+    "test": "6416f365bce9b652bc85ca5742442f3d5746fb7c93fe9e7f31e20bbe78a06dda"
+  },
+  "official_sha256": "939fe566f09017d13b1ca64d2ddfee0bc2374b366048152997669cccedc44d51",
+  "v5_predictions_sha256": "d8d0f1d0dc2be9a8bc46a029793302b3127963480a156500874d31a536a3493c",
+  "caveat": "No model switching or cold starts are included. Active seconds sum recorded request times minus measured cooling. Each policy uses the same 500 test items."
+}

@@ -1,6 +1,24 @@
 /* Isolate current UX from the archived application and release logic. */
 (()=>{
 "use strict";
+// Keep historical search excerpts immutable. This companion panel reads only published aggregates.
+function related(id){
+  if(["energy","controller","cache"].includes(id))return ["v6_gpu","gpu"];
+  if(["reading","gpt4"].includes(id))return ["v6_gpu_pqa","reading"];
+  if(id==="routing")return ["v8_route","latest"];
+  return null;
+}
+function comparison(name,d){
+  if(name==="gpu"){
+    const {raw,both,rules}=d.models.q3.arms;
+    const report=x=>x.complete.median+"/"+d.cases+" tasks, "+x.calls.median+" calls, "+x.wh.median.toFixed(4)+" Wh";
+    return "RTX 3060 · Separate matched runs. Qwen 3B with access checks completed "+report(raw)+". With verification and reuse, "+report(both)+". Direct rules reached "+report(rules)+". Median GPU energy per pass. The rest of the laptop is excluded.";
+  }
+  if(name==="latest")return "On a separate set of "+d.n+" authored prompts the V8 classifier matched "+d.routing.learned+" labels. The full workflow passed "+d.models.v8.correct+" requests. The system declined "+d.stress.v8.correct+" of 100 mixed requests without a tissue read.";
+  const {q3,q7,l8}=d.models;
+  return "On the same "+q3.full.n+" official PubMedQA items, Qwen 3B matched "+q3.full.correct+" labels, Qwen 7B matched "+q7.full.correct+" and Llama 8B matched "+l8.full.correct+". The 3B run reproduced its earlier choices. Prompts differ across publications.";
+}
+if(typeof module!=="undefined"){module.exports={comparison,related};return;}
 window.addEventListener("DOMContentLoaded",()=>{
   const el=id=>document.getElementById(id),q=el("question"),form=el("ask-form"),box=el("response"),
     status=el("activity"),guide=el("selector-guide"),log=el("agent-links"),toolbox=el("tools-demo");
@@ -72,6 +90,19 @@ window.addEventListener("DOMContentLoaded",()=>{
         for(const [i,r] of data.references.entries()){
           const a=link((i+1)+"  "+r.title+" ↗",r.url);
           a.rel="noopener noreferrer";a.target="_blank";ref.append(a);
+        }
+        const supplement=related(data.references[0].id);
+        if(supplement){
+          const [report,anchor]=supplement;
+          const extra=node("div","","ref8");
+          extra.append(link("Follow-up experiment · measurements ↗","./bench.html#"+anchor));
+          box.append(extra);
+          fetch("./evidence/"+report+".json").then(r=>{
+            if(!r.ok)throw Error("Aggregate missing");
+            return r.json();
+          }).then(result=>{
+            if(extra.isConnected)extra.append(node("span",comparison(anchor,result)));
+          }).catch(()=>{}); // The link remains usable even if the aggregate is not cached.
         }
         box.append(ref);
       }

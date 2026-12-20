@@ -57,7 +57,19 @@ The [PubMedQA authors](https://github.com/pubmedqa/pubmedqa) published the curat
 
 The lock captures the [plan](v6_gpu_plan.md), prompts, inference scripts, model manifests and thermal monitor. One private GPU runner at a time received the same question-first instruction, constrained JSON strings, seed 173, temperature zero, 4,096-token context, a 12-token output ceiling and four CPU threads. Each model used its own native template and tokenizer. Equal settings do not imply equal token counts. No score-based reruns or prompt variations were allowed. This is the original V5 question-first prompt.
 
-The reader verified one SHA-256-pinned file with exactly two fields per record, question and contexts. It received no article identifiers, long answers, MeSH entries or answer labels. A Python audit hook disallowed ordinary file reads elsewhere in project data and blocked prior result files other than the experiment lock. Separate directories retained the response order and numeric measurements. Each stream was sealed before grading. This is a procedural safeguard against accidental leakage, with no independent proctor. The scorer verifies all three streams before opening the answer key. A separate development addendum addresses the other 500 articles for downstream work. It does not modify the locked forecasts.
+The reader verified one SHA-256-pinned file with exactly two fields per record, question and contexts. It received no article identifiers, long answers, MeSH entries or answer labels. A Python audit hook disallowed ordinary file reads elsewhere in project data and blocked prior result files other than the experiment lock. Separate directories retained the response order and numeric measurements. Each stream was sealed before grading. This is a procedural safeguard against accidental leakage, with no independent proctor. The scorer verifies all three streams before opening the answer key. A separate [development addendum](v6_gpu_dev_plan.md) addresses the other 500 articles for downstream work. It does not modify the locked forecasts.
+
+## Separate 500-question development split
+
+After sealing all official predictions, the same readers ran on the other 500 articles. The addendum lock, timing record and ordinal predictions preserve this separate run. The exported vectors follow the staged development order. No author labels, PMIDs or abstract text are included in them. These additional 1,500 calls are excluded from all official test costs above.
+
+| Reader in execution order | Calls | Elapsed s | Cooling s | GPU Wh | Maximum sampled °C |
+|---|---:|---:|---:|---:|---:|
+| Qwen 7B | 500 | 496.70 | 316.75 | 5.796 | 79 |
+| Llama 8B | 500 | 636.62 | 365.28 | 7.257 | 80 |
+| Qwen 3B | 500 | 278.97 | 173.34 | 3.264 | 79 |
+
+Each model released its GPU allocation before the next launch. The monitor logged no AC or sensor failures. The measurements depend on cooling history and other system activity. Subtracting cooling waits can describe time spent on active work but does not reconstruct a thermally unconstrained experiment.
 
 ## Measurement and reproduction
 
@@ -65,7 +77,7 @@ See the [controller report](v6_gpu.md) for model sources, terms, thermal setting
 
 The [results](v6_gpu_pqa.json) include full class metrics and cross-reader agreement. Predictions contain public PMIDs and output labels. No questions, abstract text or model weights are redistributed. The report and its checks can be used offline. If the authors' original answer file is already present, the verification command also recomputes the accuracy directly.
 
-For a fresh run prepare the [V5 label-free cache](v5_pqa.md) and [V6 local weights](v6_gpu.md). Preserve existing artifacts and use a clean working copy without generated output files. Readers resume only from their own matching checkpoints. Use the same interpreter throughout. The final three optional commands produce the non-test readings after the official streams have been sealed, using the staged development file.
+For a fresh run prepare the [V5 label-free cache](v5_pqa.md) and [V6 local weights](v6_gpu.md). Preserve existing artifacts and use a clean working copy without generated output files. Retain both protocol locks. Readers resume only from their own matching checkpoints. Use the same interpreter throughout. The optional development commands produce the non-test readings after the official streams have been sealed, using the staged development file.
 
 ~~~powershell
 python -B tests/v6_gpu_checks.py LockTests ReadingTests
@@ -76,4 +88,6 @@ python -B scripts/v6_gpu_score.py pqa
 python -B scripts/v6_gpu_dev.py --model q7
 python -B scripts/v6_gpu_dev.py --model l8
 python -B scripts/v6_gpu_dev.py --model q3
+python -B scripts/v6_gpu_dev_export.py --model all
+python -B tests/v6_gpu_checks.py
 ~~~

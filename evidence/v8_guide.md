@@ -25,6 +25,8 @@ Open **Local files**. On the public demonstration map, B and CD8 have 318 links 
 
 A compact trained text classifier and explicit checks choose among registered operations. The tools compute the values and retain a review trail. Use **Edit question** to revise a request. **More tools and examples** includes the SHAP review team, a compact tree and a neuron ablation. **Search evidence** retrieves an excerpt from a curated library. Starting a query with “Search:” forces this read-only mode. The optional SmolLM2 download runs locally and selects one additional check. If model loading fails, the verified primary result remains available. A separate local Python service exposes API and MCP tools. The public page does not require a server-side LLM, MCP server or API key.
 
+The library preserves earlier measurements and shows a separately sourced follow-up for GPU energy, routing and reading. When presenting, use the figures for the experiment you name. On **Benchmarks → Paper reading**, compare the fitted classifier with **Selective escalation**. The [selection protocol](v7_reading_plan.md) separates the 500 development items from all 500 scored items. The [reading report](v7_reading.md) records results at full coverage.
+
 ## What to tell an engineering interviewer
 
 On 300 authored bilingual requests the learned tool proposal matched 291 labels. The complete controller succeeded 279 times. After scoring we found 18 of the 21 errors among just 24 requests where the model and action differed. In the mixed safety test they agreed on 16 of the 17 failed refusals. That is why explicitly approving important actions matters.

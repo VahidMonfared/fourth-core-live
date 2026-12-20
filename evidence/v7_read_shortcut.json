@@ -1,0 +1,135 @@
+{
+  "design": "Post-hoc exhaustive argmax equivalence on the frozen vote head",
+  "primary": "head_q3_q7",
+  "seal": "6416f365bce9b652bc85ca5742442f3d5746fb7c93fe9e7f31e20bbe78a06dda",
+  "states": [
+    {
+      "q3": "yes",
+      "q7": "yes",
+      "decision": "yes",
+      "n": 218,
+      "max_probability": 0.6165507157756172
+    },
+    {
+      "q3": "yes",
+      "q7": "no",
+      "decision": "no",
+      "n": 18,
+      "max_probability": 0.45361608107823326
+    },
+    {
+      "q3": "yes",
+      "q7": "maybe",
+      "decision": "yes",
+      "n": 32,
+      "max_probability": 0.46160142810342314
+    },
+    {
+      "q3": "yes",
+      "q7": "invalid",
+      "decision": "yes",
+      "n": 0,
+      "max_probability": 0.49933104519612087
+    },
+    {
+      "q3": "no",
+      "q7": "yes",
+      "decision": "yes",
+      "n": 40,
+      "max_probability": 0.47494646441593386
+    },
+    {
+      "q3": "no",
+      "q7": "no",
+      "decision": "no",
+      "n": 130,
+      "max_probability": 0.6189070531115805
+    },
+    {
+      "q3": "no",
+      "q7": "maybe",
+      "decision": "no",
+      "n": 42,
+      "max_probability": 0.451315949100545
+    },
+    {
+      "q3": "no",
+      "q7": "invalid",
+      "decision": "no",
+      "n": 0,
+      "max_probability": 0.4482537880133768
+    },
+    {
+      "q3": "maybe",
+      "q7": "yes",
+      "decision": "yes",
+      "n": 5,
+      "max_probability": 0.5507358935840836
+    },
+    {
+      "q3": "maybe",
+      "q7": "no",
+      "decision": "no",
+      "n": 5,
+      "max_probability": 0.444700075548232
+    },
+    {
+      "q3": "maybe",
+      "q7": "maybe",
+      "decision": "yes",
+      "n": 10,
+      "max_probability": 0.3996837046349375
+    },
+    {
+      "q3": "maybe",
+      "q7": "invalid",
+      "decision": "yes",
+      "n": 0,
+      "max_probability": 0.4385701595899453
+    },
+    {
+      "q3": "invalid",
+      "q7": "yes",
+      "decision": "yes",
+      "n": 0,
+      "max_probability": 0.5502555736545506
+    },
+    {
+      "q3": "invalid",
+      "q7": "no",
+      "decision": "no",
+      "n": 0,
+      "max_probability": 0.5282468679919792
+    },
+    {
+      "q3": "invalid",
+      "q7": "maybe",
+      "decision": "yes",
+      "n": 0,
+      "max_probability": 0.39202097162566585
+    },
+    {
+      "q3": "invalid",
+      "q7": "invalid",
+      "decision": "yes",
+      "n": 0,
+      "max_probability": 0.42728235722259367
+    }
+  ],
+  "n": 500,
+  "matching_decisions": 500,
+  "correct": 364,
+  "maybe_true_positive": 0,
+  "skipped_by_q7_label": {
+    "yes": 263,
+    "no": 153
+  },
+  "q7_calls": 500,
+  "q3_calls": 84,
+  "calls": 584,
+  "full_calls": 1000,
+  "fraction_calls_avoided": 0.416,
+  "estimated_active_seconds": 189.74098819989013,
+  "full_active_seconds": 277.542943999797,
+  "caveat": "Same final label only. Confidence scores need both votes. No live switching or energy measurement."
+}
