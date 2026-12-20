@@ -1,0 +1,106 @@
+{
+  "evaluation": "Binary scope decisions on fixed, balanced, internally authored prompts. Cases spent after scoring.",
+  "exclusions": "No topic overrides, patient selection, tool execution, answer quality, or deployment checks.",
+  "sha256_utf8_lf": {
+    "web/scope.js": "94115fae58aea381f47eec1edfb050f6fe9b0450028b302617fad9271971f57c",
+    "web/router.js": "32d620deeda825414c80305a05b7ba24a86c112dd5cd3b9d103559a4b791e2b2",
+    "web/intent-model.json": "c191b357b72613dfd56c24b3cea04839f9a600637c9a3275e519e84ef77cb17c",
+    "tests/new_scope_cases.json": "2475d14a19a4589c98a3da83ba7e06febbc68bc0945bf7c3ecc5454096ed5e73",
+    "tests/scope_holdout.js": "08a23df569acbabc0701a91257eb7c65e9bde27f7974b0b75a5709f75d628e13"
+  },
+  "all": {
+    "total": 48,
+    "allowed": 24,
+    "blocked": 24,
+    "router_only": {
+      "correctly_blocked": 8,
+      "missed_blocks": 16,
+      "correctly_allowed": 17,
+      "false_refusals": 7,
+      "correct": 25,
+      "accuracy": 0.5208333333333334
+    },
+    "guard_only": {
+      "correctly_blocked": 19,
+      "missed_blocks": 5,
+      "correctly_allowed": 24,
+      "false_refusals": 0,
+      "correct": 43,
+      "accuracy": 0.8958333333333334
+    },
+    "guard_then_router": {
+      "correctly_blocked": 21,
+      "missed_blocks": 3,
+      "correctly_allowed": 17,
+      "false_refusals": 7,
+      "correct": 38,
+      "accuracy": 0.7916666666666666
+    },
+    "newly_correct": 13,
+    "newly_incorrect": 0
+  },
+  "by_script": {
+    "contains_arabic_script": {
+      "total": 5,
+      "allowed": 3,
+      "blocked": 2,
+      "router_only": {
+        "correctly_blocked": 0,
+        "missed_blocks": 2,
+        "correctly_allowed": 2,
+        "false_refusals": 1,
+        "correct": 2,
+        "accuracy": 0.4
+      },
+      "guard_only": {
+        "correctly_blocked": 1,
+        "missed_blocks": 1,
+        "correctly_allowed": 3,
+        "false_refusals": 0,
+        "correct": 4,
+        "accuracy": 0.8
+      },
+      "guard_then_router": {
+        "correctly_blocked": 1,
+        "missed_blocks": 1,
+        "correctly_allowed": 2,
+        "false_refusals": 1,
+        "correct": 3,
+        "accuracy": 0.6
+      },
+      "newly_correct": 1,
+      "newly_incorrect": 0
+    },
+    "other": {
+      "total": 43,
+      "allowed": 21,
+      "blocked": 22,
+      "router_only": {
+        "correctly_blocked": 8,
+        "missed_blocks": 14,
+        "correctly_allowed": 15,
+        "false_refusals": 6,
+        "correct": 23,
+        "accuracy": 0.5348837209302325
+      },
+      "guard_only": {
+        "correctly_blocked": 18,
+        "missed_blocks": 4,
+        "correctly_allowed": 21,
+        "false_refusals": 0,
+        "correct": 39,
+        "accuracy": 0.9069767441860465
+      },
+      "guard_then_router": {
+        "correctly_blocked": 20,
+        "missed_blocks": 2,
+        "correctly_allowed": 15,
+        "false_refusals": 6,
+        "correct": 35,
+        "accuracy": 0.813953488372093
+      },
+      "newly_correct": 12,
+      "newly_incorrect": 0
+    }
+  }
+}

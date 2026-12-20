@@ -1,0 +1,4075 @@
+{
+  "code": {
+    "docs/world_plan.md": "e286ed70b65b8ef9bd3e58cec4395a86e52dee988d4a90e6e563e1101da9f4de",
+    "scripts/world_models.py": "4067264ed5527cef5fbd922f390dd95cc0f5916d7b4cefb56989f6165f288d21",
+    "scripts/world_bench.py": "0eb6100e7c2e0b4321f72b22f3c650ca5f90d18e9b2ef3aabebf9878629f0716",
+    "scripts/world_graph.py": "29f921e2f6089874577276f121c39000a4a8a0d3f414cd874bb4078d5fc9df8d",
+    "scripts/third.py": "5def0da04c4323de99535172d1cbbfd9ddb3f2ae43feb3f2eb9b494342c0a685"
+  },
+  "seed": 184287,
+  "resamples": 10000,
+  "classes": [
+    "B",
+    "CD4",
+    "CD8",
+    "Tumor",
+    "Stroma"
+  ],
+  "pairs": [
+    "B_B",
+    "B_CD4",
+    "B_CD8",
+    "B_Tumor",
+    "B_Stroma",
+    "CD4_CD4",
+    "CD4_CD8",
+    "CD4_Tumor",
+    "CD4_Stroma",
+    "CD8_CD8",
+    "CD8_Tumor",
+    "CD8_Stroma",
+    "Tumor_Tumor",
+    "Tumor_Stroma",
+    "Stroma_Stroma"
+  ],
+  "datasets": {
+    "crc": {
+      "donors": 35,
+      "fields": 140,
+      "tasks": 2100,
+      "eligible": 1701,
+      "vote_correct": 1258,
+      "gate": {
+        "issued": 741,
+        "checked": 659,
+        "correct": 562,
+        "agreement": 0.8528072837632777,
+        "coverage": 0.38741916519694297
+      },
+      "all": {
+        "metrics": {
+          "direct": {
+            "issued": 1120,
+            "correct": 865,
+            "wrong": 116,
+            "uncheckable": 139,
+            "yield_all": 0.7723214285714286,
+            "agreement": 0.8817533129459735,
+            "coverage": 0.5767195767195767,
+            "stable_correct": 799,
+            "stable_yield": 0.7133928571428572,
+            "different_issued": 580,
+            "different_correct": 425,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7267857142857143,
+              0.8178571428571428
+            ]
+          },
+          "update": {
+            "issued": 1120,
+            "correct": 859,
+            "wrong": 123,
+            "uncheckable": 138,
+            "yield_all": 0.7669642857142858,
+            "agreement": 0.8747454175152749,
+            "coverage": 0.5773074661963551,
+            "stable_correct": 796,
+            "stable_yield": 0.7107142857142857,
+            "different_issued": 582,
+            "different_correct": 423,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7223214285714286,
+              0.8107142857142857
+            ]
+          },
+          "prior": {
+            "issued": 1120,
+            "correct": 850,
+            "wrong": 131,
+            "uncheckable": 139,
+            "yield_all": 0.7589285714285714,
+            "agreement": 0.8664627930682977,
+            "coverage": 0.5767195767195767,
+            "stable_correct": 789,
+            "stable_yield": 0.7044642857142858,
+            "different_issued": 560,
+            "different_correct": 400,
+            "pairs_seen": 9,
+            "ci95": [
+              0.71515625,
+              0.8009151785714282
+            ]
+          },
+          "dirichlet": {
+            "issued": 1120,
+            "correct": 858,
+            "wrong": 121,
+            "uncheckable": 141,
+            "yield_all": 0.7660714285714286,
+            "agreement": 0.8764044943820225,
+            "coverage": 0.5755437977660199,
+            "stable_correct": 794,
+            "stable_yield": 0.7089285714285715,
+            "different_issued": 582,
+            "different_correct": 422,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7205357142857143,
+              0.8107142857142857
+            ]
+          },
+          "corrected": {
+            "issued": 1120,
+            "correct": 869,
+            "wrong": 114,
+            "uncheckable": 137,
+            "yield_all": 0.7758928571428572,
+            "agreement": 0.884028484231943,
+            "coverage": 0.5778953556731334,
+            "stable_correct": 804,
+            "stable_yield": 0.7178571428571429,
+            "different_issued": 579,
+            "different_correct": 429,
+            "pairs_seen": 13,
+            "ci95": [
+              0.73125,
+              0.8205357142857143
+            ]
+          },
+          "logit3": {
+            "issued": 1120,
+            "correct": 859,
+            "wrong": 118,
+            "uncheckable": 143,
+            "yield_all": 0.7669642857142858,
+            "agreement": 0.8792221084953941,
+            "coverage": 0.5743680188124632,
+            "stable_correct": 795,
+            "stable_yield": 0.7098214285714286,
+            "different_issued": 581,
+            "different_correct": 425,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7240848214285714,
+              0.8107142857142857
+            ]
+          },
+          "extra": {
+            "issued": 1120,
+            "correct": 842,
+            "wrong": 126,
+            "uncheckable": 152,
+            "yield_all": 0.7517857142857143,
+            "agreement": 0.8698347107438017,
+            "coverage": 0.569077013521458,
+            "stable_correct": 783,
+            "stable_yield": 0.6991071428571428,
+            "different_issued": 575,
+            "different_correct": 408,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7035714285714286,
+              0.7991071428571429
+            ]
+          },
+          "xgb": {
+            "issued": 1120,
+            "correct": 850,
+            "wrong": 115,
+            "uncheckable": 155,
+            "yield_all": 0.7589285714285714,
+            "agreement": 0.8808290155440415,
+            "coverage": 0.5673133450911229,
+            "stable_correct": 790,
+            "stable_yield": 0.7053571428571429,
+            "different_issued": 580,
+            "different_correct": 424,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7125,
+              0.8035714285714286
+            ]
+          },
+          "joint": {
+            "issued": 1120,
+            "correct": 861,
+            "wrong": 117,
+            "uncheckable": 142,
+            "yield_all": 0.76875,
+            "agreement": 0.8803680981595092,
+            "coverage": 0.5749559082892416,
+            "stable_correct": 797,
+            "stable_yield": 0.7116071428571429,
+            "different_issued": 581,
+            "different_correct": 426,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7267857142857143,
+              0.8116071428571429
+            ]
+          },
+          "v2": {
+            "issued": 1120,
+            "correct": 862,
+            "wrong": 115,
+            "uncheckable": 143,
+            "yield_all": 0.7696428571428572,
+            "agreement": 0.8822927328556807,
+            "coverage": 0.5743680188124632,
+            "stable_correct": 796,
+            "stable_yield": 0.7107142857142857,
+            "different_issued": 570,
+            "different_correct": 418,
+            "pairs_seen": 13,
+            "ci95": [
+              0.7241071428571428,
+              0.8142857142857143
+            ]
+          },
+          "median": {
+            "issued": 1120,
+            "correct": 769,
+            "wrong": 134,
+            "uncheckable": 217,
+            "yield_all": 0.6866071428571429,
+            "agreement": 0.8516057585825028,
+            "coverage": 0.5308641975308642,
+            "stable_correct": 715,
+            "stable_yield": 0.6383928571428571,
+            "different_issued": 610,
+            "different_correct": 404,
+            "pairs_seen": 15,
+            "ci95": [
+              0.63125,
+              0.7384151785714282
+            ]
+          },
+          "weighted": {
+            "issued": 1120,
+            "correct": 743,
+            "wrong": 153,
+            "uncheckable": 224,
+            "yield_all": 0.6633928571428571,
+            "agreement": 0.8292410714285714,
+            "coverage": 0.5267489711934157,
+            "stable_correct": 693,
+            "stable_yield": 0.61875,
+            "different_issued": 612,
+            "different_correct": 394,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6098214285714286,
+              0.7142857142857143
+            ]
+          },
+          "pooled": {
+            "issued": 1120,
+            "correct": 743,
+            "wrong": 121,
+            "uncheckable": 256,
+            "yield_all": 0.6633928571428571,
+            "agreement": 0.8599537037037037,
+            "coverage": 0.5079365079365079,
+            "stable_correct": 689,
+            "stable_yield": 0.6151785714285715,
+            "different_issued": 597,
+            "different_correct": 393,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6080357142857142,
+              0.7151785714285714
+            ]
+          },
+          "z": {
+            "issued": 1120,
+            "correct": 809,
+            "wrong": 122,
+            "uncheckable": 189,
+            "yield_all": 0.7223214285714286,
+            "agreement": 0.8689581095596133,
+            "coverage": 0.5473251028806584,
+            "stable_correct": 752,
+            "stable_yield": 0.6714285714285714,
+            "different_issued": 584,
+            "different_correct": 413,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6732142857142858,
+              0.7696428571428572
+            ]
+          },
+          "cozi": {
+            "issued": 1120,
+            "correct": 735,
+            "wrong": 187,
+            "uncheckable": 198,
+            "yield_all": 0.65625,
+            "agreement": 0.797180043383948,
+            "coverage": 0.5420340975896532,
+            "stable_correct": 684,
+            "stable_yield": 0.6107142857142858,
+            "different_issued": 577,
+            "different_correct": 326,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6071428571428571,
+              0.7035714285714286
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": 0.005357142857142857,
+            "ci95": [
+              -0.0035714285714285713,
+              0.014285714285714285
+            ],
+            "better": 9,
+            "equal": 21,
+            "worse": 5,
+            "p": 0.33349609375,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.013392857142857142,
+            "ci95": [
+              -0.0017857142857142857,
+              0.029464285714285714
+            ],
+            "better": 16,
+            "equal": 9,
+            "worse": 10,
+            "p": 0.1345738172531128,
+            "holm_p": 1.0
+          },
+          "dirichlet": {
+            "delta": 0.00625,
+            "ci95": [
+              -0.0035714285714285713,
+              0.015178571428571428
+            ],
+            "better": 9,
+            "equal": 23,
+            "worse": 3,
+            "p": 0.27587890625,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": -0.0035714285714285713,
+            "ci95": [
+              -0.011607142857142858,
+              0.005357142857142857
+            ],
+            "better": 4,
+            "equal": 22,
+            "worse": 9,
+            "p": 0.5595703125,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.005357142857142857,
+            "ci95": [
+              -0.007142857142857143,
+              0.017857142857142856
+            ],
+            "better": 12,
+            "equal": 16,
+            "worse": 7,
+            "p": 0.48760223388671875,
+            "holm_p": 1.0
+          },
+          "extra": {
+            "delta": 0.020535714285714286,
+            "ci95": [
+              0.0008928571428571428,
+              0.04017857142857143
+            ],
+            "better": 22,
+            "equal": 5,
+            "worse": 8,
+            "p": 0.05668576993048191,
+            "holm_p": 0.5101719293743372
+          },
+          "xgb": {
+            "delta": 0.013392857142857142,
+            "ci95": [
+              -0.007142857142857143,
+              0.033928571428571426
+            ],
+            "better": 16,
+            "equal": 9,
+            "worse": 10,
+            "p": 0.23658668994903564,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": 0.0035714285714285713,
+            "ci95": [
+              -0.009821428571428571,
+              0.016964285714285713
+            ],
+            "better": 10,
+            "equal": 18,
+            "worse": 7,
+            "p": 0.699462890625,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": 0.0026785714285714286,
+            "ci95": [
+              -0.007142857142857143,
+              0.013392857142857142
+            ],
+            "better": 7,
+            "equal": 20,
+            "worse": 8,
+            "p": 0.7427978515625,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.08571428571428572,
+            "ci95": [
+              0.05178571428571429,
+              0.11964285714285715
+            ],
+            "better": 25,
+            "equal": 3,
+            "worse": 7,
+            "p": 4.947558045387268e-05,
+            "holm_p": 0.0005442313849925995
+          },
+          "weighted": {
+            "delta": 0.10892857142857143,
+            "ci95": [
+              0.07857142857142857,
+              0.13839285714285715
+            ],
+            "better": 29,
+            "equal": 2,
+            "worse": 4,
+            "p": 2.2025778889656067e-07,
+            "holm_p": 3.0836090445518494e-06
+          },
+          "pooled": {
+            "delta": 0.10892857142857143,
+            "ci95": [
+              0.06875,
+              0.14642857142857144
+            ],
+            "better": 29,
+            "equal": 0,
+            "worse": 6,
+            "p": 1.713173696771264e-05,
+            "holm_p": 0.0002055808436125517
+          },
+          "z": {
+            "delta": 0.05,
+            "ci95": [
+              0.025892857142857145,
+              0.07321428571428572
+            ],
+            "better": 26,
+            "equal": 5,
+            "worse": 4,
+            "p": 0.0004068240523338318,
+            "holm_p": 0.004068240523338318
+          },
+          "cozi": {
+            "delta": 0.11607142857142858,
+            "ci95": [
+              0.07857142857142857,
+              0.15267857142857144
+            ],
+            "better": 29,
+            "equal": 1,
+            "worse": 5,
+            "p": 1.435982994735241e-06,
+            "holm_p": 1.8667778931558132e-05
+          }
+        }
+      },
+      "different": {
+        "metrics": {
+          "direct": {
+            "issued": 1120,
+            "correct": 728,
+            "wrong": 260,
+            "uncheckable": 132,
+            "yield_all": 0.65,
+            "agreement": 0.7368421052631579,
+            "coverage": 0.8295549958018472,
+            "stable_correct": 642,
+            "stable_yield": 0.5732142857142857,
+            "different_issued": 1120,
+            "different_correct": 728,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6044642857142857,
+              0.6946428571428571
+            ]
+          },
+          "update": {
+            "issued": 1120,
+            "correct": 720,
+            "wrong": 268,
+            "uncheckable": 132,
+            "yield_all": 0.6428571428571429,
+            "agreement": 0.728744939271255,
+            "coverage": 0.8295549958018472,
+            "stable_correct": 633,
+            "stable_yield": 0.5651785714285714,
+            "different_issued": 1120,
+            "different_correct": 720,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5955357142857143,
+              0.6892857142857143
+            ]
+          },
+          "prior": {
+            "issued": 1120,
+            "correct": 710,
+            "wrong": 250,
+            "uncheckable": 160,
+            "yield_all": 0.6339285714285714,
+            "agreement": 0.7395833333333334,
+            "coverage": 0.8060453400503779,
+            "stable_correct": 630,
+            "stable_yield": 0.5625,
+            "different_issued": 1120,
+            "different_correct": 710,
+            "pairs_seen": 9,
+            "ci95": [
+              0.5875,
+              0.6794642857142857
+            ]
+          },
+          "dirichlet": {
+            "issued": 1120,
+            "correct": 721,
+            "wrong": 265,
+            "uncheckable": 134,
+            "yield_all": 0.64375,
+            "agreement": 0.731237322515213,
+            "coverage": 0.8278757346767422,
+            "stable_correct": 633,
+            "stable_yield": 0.5651785714285714,
+            "different_issued": 1120,
+            "different_correct": 721,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5964285714285714,
+              0.6910714285714286
+            ]
+          },
+          "corrected": {
+            "issued": 1120,
+            "correct": 743,
+            "wrong": 245,
+            "uncheckable": 132,
+            "yield_all": 0.6633928571428571,
+            "agreement": 0.7520242914979757,
+            "coverage": 0.8295549958018472,
+            "stable_correct": 651,
+            "stable_yield": 0.58125,
+            "different_issued": 1120,
+            "different_correct": 743,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6196428571428572,
+              0.705379464285714
+            ]
+          },
+          "logit3": {
+            "issued": 1120,
+            "correct": 720,
+            "wrong": 263,
+            "uncheckable": 137,
+            "yield_all": 0.6428571428571429,
+            "agreement": 0.7324516785350966,
+            "coverage": 0.8253568429890848,
+            "stable_correct": 634,
+            "stable_yield": 0.5660714285714286,
+            "different_issued": 1120,
+            "different_correct": 720,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5946428571428571,
+              0.6901785714285714
+            ]
+          },
+          "extra": {
+            "issued": 1120,
+            "correct": 720,
+            "wrong": 255,
+            "uncheckable": 145,
+            "yield_all": 0.6428571428571429,
+            "agreement": 0.7384615384615385,
+            "coverage": 0.818639798488665,
+            "stable_correct": 624,
+            "stable_yield": 0.5571428571428572,
+            "different_issued": 1120,
+            "different_correct": 720,
+            "pairs_seen": 10,
+            "ci95": [
+              0.59375,
+              0.6892857142857143
+            ]
+          },
+          "xgb": {
+            "issued": 1120,
+            "correct": 723,
+            "wrong": 257,
+            "uncheckable": 140,
+            "yield_all": 0.6455357142857143,
+            "agreement": 0.7377551020408163,
+            "coverage": 0.8228379513014273,
+            "stable_correct": 634,
+            "stable_yield": 0.5660714285714286,
+            "different_issued": 1120,
+            "different_correct": 723,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6008928571428571,
+              0.6892857142857143
+            ]
+          },
+          "joint": {
+            "issued": 1120,
+            "correct": 719,
+            "wrong": 257,
+            "uncheckable": 144,
+            "yield_all": 0.6419642857142858,
+            "agreement": 0.7366803278688525,
+            "coverage": 0.8194794290512175,
+            "stable_correct": 633,
+            "stable_yield": 0.5651785714285714,
+            "different_issued": 1120,
+            "different_correct": 719,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5928571428571429,
+              0.6910714285714286
+            ]
+          },
+          "v2": {
+            "issued": 1120,
+            "correct": 723,
+            "wrong": 264,
+            "uncheckable": 133,
+            "yield_all": 0.6455357142857143,
+            "agreement": 0.7325227963525835,
+            "coverage": 0.8287153652392947,
+            "stable_correct": 634,
+            "stable_yield": 0.5660714285714286,
+            "different_issued": 1120,
+            "different_correct": 723,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5964285714285714,
+              0.6919866071428568
+            ]
+          },
+          "median": {
+            "issued": 1120,
+            "correct": 669,
+            "wrong": 289,
+            "uncheckable": 162,
+            "yield_all": 0.5973214285714286,
+            "agreement": 0.6983298538622129,
+            "coverage": 0.8043660789252729,
+            "stable_correct": 588,
+            "stable_yield": 0.525,
+            "different_issued": 1120,
+            "different_correct": 669,
+            "pairs_seen": 10,
+            "ci95": [
+              0.54375,
+              0.65
+            ]
+          },
+          "weighted": {
+            "issued": 1120,
+            "correct": 690,
+            "wrong": 268,
+            "uncheckable": 162,
+            "yield_all": 0.6160714285714286,
+            "agreement": 0.7202505219206681,
+            "coverage": 0.8043660789252729,
+            "stable_correct": 606,
+            "stable_yield": 0.5410714285714285,
+            "different_issued": 1120,
+            "different_correct": 690,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5669642857142857,
+              0.6642857142857143
+            ]
+          },
+          "pooled": {
+            "issued": 1120,
+            "correct": 673,
+            "wrong": 271,
+            "uncheckable": 176,
+            "yield_all": 0.6008928571428571,
+            "agreement": 0.7129237288135594,
+            "coverage": 0.7926112510495382,
+            "stable_correct": 591,
+            "stable_yield": 0.5276785714285714,
+            "different_issued": 1120,
+            "different_correct": 673,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5491071428571429,
+              0.6535714285714286
+            ]
+          },
+          "z": {
+            "issued": 1120,
+            "correct": 706,
+            "wrong": 263,
+            "uncheckable": 151,
+            "yield_all": 0.6303571428571428,
+            "agreement": 0.7285861713106295,
+            "coverage": 0.8136020151133502,
+            "stable_correct": 622,
+            "stable_yield": 0.5553571428571429,
+            "different_issued": 1120,
+            "different_correct": 706,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5794642857142858,
+              0.6803571428571429
+            ]
+          },
+          "cozi": {
+            "issued": 1120,
+            "correct": 576,
+            "wrong": 383,
+            "uncheckable": 161,
+            "yield_all": 0.5142857142857142,
+            "agreement": 0.6006256517205423,
+            "coverage": 0.8052057094878253,
+            "stable_correct": 500,
+            "stable_yield": 0.44642857142857145,
+            "different_issued": 1120,
+            "different_correct": 576,
+            "pairs_seen": 10,
+            "ci95": [
+              0.4660714285714286,
+              0.5598214285714286
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": 0.007142857142857143,
+            "ci95": [
+              0.0,
+              0.015178571428571428
+            ],
+            "better": 8,
+            "equal": 24,
+            "worse": 3,
+            "p": 0.1171875,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.01607142857142857,
+            "ci95": [
+              -0.0125,
+              0.045535714285714284
+            ],
+            "better": 15,
+            "equal": 5,
+            "worse": 15,
+            "p": 0.32077333703637123,
+            "holm_p": 1.0
+          },
+          "dirichlet": {
+            "delta": 0.00625,
+            "ci95": [
+              -0.0008928571428571428,
+              0.014285714285714285
+            ],
+            "better": 7,
+            "equal": 26,
+            "worse": 2,
+            "p": 0.1953125,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": -0.013392857142857142,
+            "ci95": [
+              -0.025892857142857145,
+              -0.0026785714285714286
+            ],
+            "better": 4,
+            "equal": 20,
+            "worse": 11,
+            "p": 0.03472900390625,
+            "holm_p": 0.3472900390625
+          },
+          "logit3": {
+            "delta": 0.007142857142857143,
+            "ci95": [
+              -0.016964285714285713,
+              0.033928571428571426
+            ],
+            "better": 11,
+            "equal": 12,
+            "worse": 12,
+            "p": 0.6654901504516602,
+            "holm_p": 1.0
+          },
+          "extra": {
+            "delta": 0.007142857142857143,
+            "ci95": [
+              -0.023214285714285715,
+              0.03660714285714286
+            ],
+            "better": 16,
+            "equal": 7,
+            "worse": 12,
+            "p": 0.6900046542286873,
+            "holm_p": 1.0
+          },
+          "xgb": {
+            "delta": 0.004464285714285714,
+            "ci95": [
+              -0.02142857142857143,
+              0.030357142857142857
+            ],
+            "better": 13,
+            "equal": 9,
+            "worse": 13,
+            "p": 0.7961576282978058,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": 0.008035714285714285,
+            "ci95": [
+              -0.011607142857142858,
+              0.027678571428571427
+            ],
+            "better": 13,
+            "equal": 14,
+            "worse": 8,
+            "p": 0.5033493041992188,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": 0.004464285714285714,
+            "ci95": [
+              -0.010714285714285714,
+              0.02142857142857143
+            ],
+            "better": 8,
+            "equal": 19,
+            "worse": 8,
+            "p": 0.689788818359375,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.05267857142857143,
+            "ci95": [
+              0.024107142857142858,
+              0.08303571428571428
+            ],
+            "better": 20,
+            "equal": 7,
+            "worse": 8,
+            "p": 0.0018737390637397766,
+            "holm_p": 0.024358607828617096
+          },
+          "weighted": {
+            "delta": 0.033928571428571426,
+            "ci95": [
+              0.009821428571428571,
+              0.059821428571428574
+            ],
+            "better": 19,
+            "equal": 9,
+            "worse": 7,
+            "p": 0.0120086669921875,
+            "holm_p": 0.1320953369140625
+          },
+          "pooled": {
+            "delta": 0.049107142857142856,
+            "ci95": [
+              0.020535714285714286,
+              0.07857142857142857
+            ],
+            "better": 24,
+            "equal": 5,
+            "worse": 6,
+            "p": 0.002494480460882187,
+            "holm_p": 0.029933765530586243
+          },
+          "z": {
+            "delta": 0.019642857142857142,
+            "ci95": [
+              -0.004464285714285714,
+              0.045535714285714284
+            ],
+            "better": 17,
+            "equal": 8,
+            "worse": 10,
+            "p": 0.16115742921829224,
+            "holm_p": 1.0
+          },
+          "cozi": {
+            "delta": 0.1357142857142857,
+            "ci95": [
+              0.09196428571428572,
+              0.17946428571428572
+            ],
+            "better": 30,
+            "equal": 1,
+            "worse": 4,
+            "p": 1.3159587979316711e-06,
+            "holm_p": 1.8423423171043396e-05
+          }
+        }
+      },
+      "min4": {
+        "metrics": {
+          "direct": {
+            "issued": 1120,
+            "correct": 865,
+            "wrong": 116,
+            "uncheckable": 139,
+            "yield_all": 0.7723214285714286,
+            "agreement": 0.8817533129459735,
+            "coverage": 0.5767195767195767,
+            "stable_correct": 799,
+            "stable_yield": 0.7133928571428572,
+            "different_issued": 580,
+            "different_correct": 425,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7267857142857143,
+              0.8178571428571428
+            ]
+          },
+          "update": {
+            "issued": 1120,
+            "correct": 859,
+            "wrong": 123,
+            "uncheckable": 138,
+            "yield_all": 0.7669642857142858,
+            "agreement": 0.8747454175152749,
+            "coverage": 0.5773074661963551,
+            "stable_correct": 796,
+            "stable_yield": 0.7107142857142857,
+            "different_issued": 582,
+            "different_correct": 423,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7223214285714286,
+              0.8107142857142857
+            ]
+          },
+          "prior": {
+            "issued": 1120,
+            "correct": 850,
+            "wrong": 131,
+            "uncheckable": 139,
+            "yield_all": 0.7589285714285714,
+            "agreement": 0.8664627930682977,
+            "coverage": 0.5767195767195767,
+            "stable_correct": 789,
+            "stable_yield": 0.7044642857142858,
+            "different_issued": 560,
+            "different_correct": 400,
+            "pairs_seen": 9,
+            "ci95": [
+              0.71515625,
+              0.8009151785714282
+            ]
+          },
+          "dirichlet": {
+            "issued": 1120,
+            "correct": 858,
+            "wrong": 121,
+            "uncheckable": 141,
+            "yield_all": 0.7660714285714286,
+            "agreement": 0.8764044943820225,
+            "coverage": 0.5755437977660199,
+            "stable_correct": 794,
+            "stable_yield": 0.7089285714285715,
+            "different_issued": 582,
+            "different_correct": 422,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7205357142857143,
+              0.8107142857142857
+            ]
+          },
+          "corrected": {
+            "issued": 1120,
+            "correct": 869,
+            "wrong": 114,
+            "uncheckable": 137,
+            "yield_all": 0.7758928571428572,
+            "agreement": 0.884028484231943,
+            "coverage": 0.5778953556731334,
+            "stable_correct": 804,
+            "stable_yield": 0.7178571428571429,
+            "different_issued": 579,
+            "different_correct": 429,
+            "pairs_seen": 13,
+            "ci95": [
+              0.73125,
+              0.8205357142857143
+            ]
+          },
+          "logit3": {
+            "issued": 1120,
+            "correct": 859,
+            "wrong": 118,
+            "uncheckable": 143,
+            "yield_all": 0.7669642857142858,
+            "agreement": 0.8792221084953941,
+            "coverage": 0.5743680188124632,
+            "stable_correct": 795,
+            "stable_yield": 0.7098214285714286,
+            "different_issued": 583,
+            "different_correct": 425,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7240848214285714,
+              0.8107142857142857
+            ]
+          },
+          "extra": {
+            "issued": 1120,
+            "correct": 843,
+            "wrong": 128,
+            "uncheckable": 149,
+            "yield_all": 0.7526785714285714,
+            "agreement": 0.8681771369721936,
+            "coverage": 0.570840681951793,
+            "stable_correct": 784,
+            "stable_yield": 0.7,
+            "different_issued": 579,
+            "different_correct": 410,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7053571428571429,
+              0.8
+            ]
+          },
+          "xgb": {
+            "issued": 1120,
+            "correct": 849,
+            "wrong": 119,
+            "uncheckable": 152,
+            "yield_all": 0.7580357142857143,
+            "agreement": 0.8770661157024794,
+            "coverage": 0.569077013521458,
+            "stable_correct": 789,
+            "stable_yield": 0.7044642857142858,
+            "different_issued": 589,
+            "different_correct": 427,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7125,
+              0.8026785714285715
+            ]
+          },
+          "joint": {
+            "issued": 1120,
+            "correct": 860,
+            "wrong": 117,
+            "uncheckable": 143,
+            "yield_all": 0.7678571428571429,
+            "agreement": 0.8802456499488229,
+            "coverage": 0.5743680188124632,
+            "stable_correct": 796,
+            "stable_yield": 0.7107142857142857,
+            "different_issued": 583,
+            "different_correct": 426,
+            "pairs_seen": 15,
+            "ci95": [
+              0.725,
+              0.8107142857142857
+            ]
+          },
+          "v2": {
+            "issued": 1120,
+            "correct": 862,
+            "wrong": 115,
+            "uncheckable": 143,
+            "yield_all": 0.7696428571428572,
+            "agreement": 0.8822927328556807,
+            "coverage": 0.5743680188124632,
+            "stable_correct": 796,
+            "stable_yield": 0.7107142857142857,
+            "different_issued": 570,
+            "different_correct": 418,
+            "pairs_seen": 13,
+            "ci95": [
+              0.7241071428571428,
+              0.8142857142857143
+            ]
+          },
+          "median": {
+            "issued": 1120,
+            "correct": 762,
+            "wrong": 140,
+            "uncheckable": 218,
+            "yield_all": 0.6803571428571429,
+            "agreement": 0.844789356984479,
+            "coverage": 0.5302763080540859,
+            "stable_correct": 707,
+            "stable_yield": 0.63125,
+            "different_issued": 633,
+            "different_correct": 417,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6258928571428571,
+              0.7330357142857142
+            ]
+          },
+          "weighted": {
+            "issued": 1120,
+            "correct": 741,
+            "wrong": 157,
+            "uncheckable": 222,
+            "yield_all": 0.6616071428571428,
+            "agreement": 0.8251670378619154,
+            "coverage": 0.5279247501469724,
+            "stable_correct": 689,
+            "stable_yield": 0.6151785714285715,
+            "different_issued": 627,
+            "different_correct": 403,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6080357142857142,
+              0.7133928571428572
+            ]
+          },
+          "pooled": {
+            "issued": 1120,
+            "correct": 742,
+            "wrong": 126,
+            "uncheckable": 252,
+            "yield_all": 0.6625,
+            "agreement": 0.8548387096774194,
+            "coverage": 0.5102880658436214,
+            "stable_correct": 689,
+            "stable_yield": 0.6151785714285715,
+            "different_issued": 615,
+            "different_correct": 404,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6071428571428571,
+              0.7133928571428572
+            ]
+          },
+          "z": {
+            "issued": 1120,
+            "correct": 808,
+            "wrong": 126,
+            "uncheckable": 186,
+            "yield_all": 0.7214285714285714,
+            "agreement": 0.8650963597430407,
+            "coverage": 0.5490887713109935,
+            "stable_correct": 751,
+            "stable_yield": 0.6705357142857142,
+            "different_issued": 606,
+            "different_correct": 425,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6705357142857142,
+              0.7696428571428572
+            ]
+          },
+          "cozi": {
+            "issued": 1120,
+            "correct": 726,
+            "wrong": 195,
+            "uncheckable": 199,
+            "yield_all": 0.6482142857142857,
+            "agreement": 0.7882736156351792,
+            "coverage": 0.5414462081128748,
+            "stable_correct": 672,
+            "stable_yield": 0.6,
+            "different_issued": 601,
+            "different_correct": 337,
+            "pairs_seen": 15,
+            "ci95": [
+              0.5964285714285714,
+              0.6982142857142857
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": 0.005357142857142857,
+            "ci95": [
+              -0.0035714285714285713,
+              0.014285714285714285
+            ],
+            "better": 9,
+            "equal": 21,
+            "worse": 5,
+            "p": 0.33349609375,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.013392857142857142,
+            "ci95": [
+              -0.0017857142857142857,
+              0.029464285714285714
+            ],
+            "better": 16,
+            "equal": 9,
+            "worse": 10,
+            "p": 0.1345738172531128,
+            "holm_p": 1.0
+          },
+          "dirichlet": {
+            "delta": 0.00625,
+            "ci95": [
+              -0.0035714285714285713,
+              0.015178571428571428
+            ],
+            "better": 9,
+            "equal": 23,
+            "worse": 3,
+            "p": 0.27587890625,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": -0.0035714285714285713,
+            "ci95": [
+              -0.011607142857142858,
+              0.005357142857142857
+            ],
+            "better": 4,
+            "equal": 22,
+            "worse": 9,
+            "p": 0.5595703125,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.005357142857142857,
+            "ci95": [
+              -0.007142857142857143,
+              0.017857142857142856
+            ],
+            "better": 12,
+            "equal": 16,
+            "worse": 7,
+            "p": 0.48760223388671875,
+            "holm_p": 1.0
+          },
+          "extra": {
+            "delta": 0.019642857142857142,
+            "ci95": [
+              0.0,
+              0.038392857142857145
+            ],
+            "better": 22,
+            "equal": 5,
+            "worse": 8,
+            "p": 0.06631766073405743,
+            "holm_p": 0.5968589466065168
+          },
+          "xgb": {
+            "delta": 0.014285714285714285,
+            "ci95": [
+              -0.005357142857142857,
+              0.033928571428571426
+            ],
+            "better": 16,
+            "equal": 9,
+            "worse": 10,
+            "p": 0.1881069540977478,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": 0.004464285714285714,
+            "ci95": [
+              -0.008928571428571428,
+              0.01787946428571396
+            ],
+            "better": 10,
+            "equal": 18,
+            "worse": 7,
+            "p": 0.615142822265625,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": 0.0026785714285714286,
+            "ci95": [
+              -0.007142857142857143,
+              0.013392857142857142
+            ],
+            "better": 7,
+            "equal": 20,
+            "worse": 8,
+            "p": 0.7427978515625,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.09196428571428572,
+            "ci95": [
+              0.059821428571428574,
+              0.12410714285714286
+            ],
+            "better": 27,
+            "equal": 3,
+            "worse": 5,
+            "p": 9.751413017511368e-06,
+            "holm_p": 0.00010726554319262505
+          },
+          "weighted": {
+            "delta": 0.11071428571428571,
+            "ci95": [
+              0.08035714285714286,
+              0.14017857142857143
+            ],
+            "better": 30,
+            "equal": 1,
+            "worse": 4,
+            "p": 1.3387762010097504e-07,
+            "holm_p": 1.8742866814136505e-06
+          },
+          "pooled": {
+            "delta": 0.10982142857142857,
+            "ci95": [
+              0.07142857142857142,
+              0.14642857142857144
+            ],
+            "better": 29,
+            "equal": 1,
+            "worse": 5,
+            "p": 7.976661436259747e-06,
+            "holm_p": 9.571993723511696e-05
+          },
+          "z": {
+            "delta": 0.05089285714285714,
+            "ci95": [
+              0.025,
+              0.07589285714285714
+            ],
+            "better": 25,
+            "equal": 7,
+            "worse": 3,
+            "p": 0.0006945133209228516,
+            "holm_p": 0.006945133209228516
+          },
+          "cozi": {
+            "delta": 0.12410714285714286,
+            "ci95": [
+              0.08482142857142858,
+              0.16160714285714287
+            ],
+            "better": 29,
+            "equal": 2,
+            "worse": 4,
+            "p": 9.548384696245193e-07,
+            "holm_p": 1.2412900105118752e-05
+          }
+        }
+      }
+    },
+    "tonic": {
+      "donors": 37,
+      "fields": 148,
+      "tasks": 2220,
+      "eligible": 1726,
+      "vote_correct": 1472,
+      "gate": {
+        "issued": 1093,
+        "checked": 1036,
+        "correct": 974,
+        "agreement": 0.9401544401544402,
+        "coverage": 0.6002317497103129
+      },
+      "all": {
+        "metrics": {
+          "direct": {
+            "issued": 1184,
+            "correct": 1004,
+            "wrong": 48,
+            "uncheckable": 132,
+            "yield_all": 0.847972972972973,
+            "agreement": 0.9543726235741445,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 985,
+            "stable_yield": 0.8319256756756757,
+            "different_issued": 670,
+            "different_correct": 561,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8057432432432432,
+              0.8859797297297297
+            ]
+          },
+          "update": {
+            "issued": 1184,
+            "correct": 1012,
+            "wrong": 49,
+            "uncheckable": 123,
+            "yield_all": 0.8547297297297297,
+            "agreement": 0.9538171536286523,
+            "coverage": 0.6147161066048668,
+            "stable_correct": 992,
+            "stable_yield": 0.8378378378378378,
+            "different_issued": 671,
+            "different_correct": 568,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8133234797297297,
+              0.8910472972972973
+            ]
+          },
+          "prior": {
+            "issued": 1184,
+            "correct": 983,
+            "wrong": 31,
+            "uncheckable": 170,
+            "yield_all": 0.8302364864864865,
+            "agreement": 0.9694280078895463,
+            "coverage": 0.5874855156431055,
+            "stable_correct": 967,
+            "stable_yield": 0.816722972972973,
+            "different_issued": 592,
+            "different_correct": 510,
+            "pairs_seen": 8,
+            "ci95": [
+              0.7820945945945946,
+              0.8716427364864862
+            ]
+          },
+          "dirichlet": {
+            "issued": 1184,
+            "correct": 1014,
+            "wrong": 49,
+            "uncheckable": 121,
+            "yield_all": 0.856418918918919,
+            "agreement": 0.9539040451552211,
+            "coverage": 0.615874855156431,
+            "stable_correct": 995,
+            "stable_yield": 0.8403716216216216,
+            "different_issued": 675,
+            "different_correct": 573,
+            "pairs_seen": 13,
+            "ci95": [
+              0.8141891891891891,
+              0.8927364864864865
+            ]
+          },
+          "corrected": {
+            "issued": 1184,
+            "correct": 1004,
+            "wrong": 46,
+            "uncheckable": 134,
+            "yield_all": 0.847972972972973,
+            "agreement": 0.9561904761904761,
+            "coverage": 0.608342989571263,
+            "stable_correct": 983,
+            "stable_yield": 0.8302364864864865,
+            "different_issued": 674,
+            "different_correct": 563,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8032094594594594,
+              0.887668918918919
+            ]
+          },
+          "logit3": {
+            "issued": 1184,
+            "correct": 993,
+            "wrong": 59,
+            "uncheckable": 132,
+            "yield_all": 0.8386824324324325,
+            "agreement": 0.9439163498098859,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 973,
+            "stable_yield": 0.8217905405405406,
+            "different_issued": 687,
+            "different_correct": 560,
+            "pairs_seen": 14,
+            "ci95": [
+              0.793918918918919,
+              0.879222972972973
+            ]
+          },
+          "extra": {
+            "issued": 1184,
+            "correct": 1006,
+            "wrong": 61,
+            "uncheckable": 117,
+            "yield_all": 0.8496621621621622,
+            "agreement": 0.9428303655107779,
+            "coverage": 0.6181923522595597,
+            "stable_correct": 990,
+            "stable_yield": 0.8361486486486487,
+            "different_issued": 700,
+            "different_correct": 584,
+            "pairs_seen": 15,
+            "ci95": [
+              0.8074324324324325,
+              0.887668918918919
+            ]
+          },
+          "xgb": {
+            "issued": 1184,
+            "correct": 1009,
+            "wrong": 64,
+            "uncheckable": 111,
+            "yield_all": 0.8521959459459459,
+            "agreement": 0.940354147250699,
+            "coverage": 0.6216685979142526,
+            "stable_correct": 989,
+            "stable_yield": 0.8353040540540541,
+            "different_issued": 710,
+            "different_correct": 585,
+            "pairs_seen": 15,
+            "ci95": [
+              0.8125,
+              0.887668918918919
+            ]
+          },
+          "joint": {
+            "issued": 1184,
+            "correct": 996,
+            "wrong": 56,
+            "uncheckable": 132,
+            "yield_all": 0.8412162162162162,
+            "agreement": 0.9467680608365019,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 972,
+            "stable_yield": 0.8209459459459459,
+            "different_issued": 691,
+            "different_correct": 567,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7981418918918919,
+              0.879222972972973
+            ]
+          },
+          "v2": {
+            "issued": 1184,
+            "correct": 1008,
+            "wrong": 44,
+            "uncheckable": 132,
+            "yield_all": 0.8513513513513513,
+            "agreement": 0.9581749049429658,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 989,
+            "stable_yield": 0.8353040540540541,
+            "different_issued": 671,
+            "different_correct": 566,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8099451013513513,
+              0.887668918918919
+            ]
+          },
+          "median": {
+            "issued": 1184,
+            "correct": 864,
+            "wrong": 56,
+            "uncheckable": 264,
+            "yield_all": 0.7297297297297297,
+            "agreement": 0.9391304347826087,
+            "coverage": 0.5330243337195828,
+            "stable_correct": 834,
+            "stable_yield": 0.7043918918918919,
+            "different_issued": 672,
+            "different_correct": 503,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6790540540540541,
+              0.7795608108108109
+            ]
+          },
+          "weighted": {
+            "issued": 1184,
+            "correct": 857,
+            "wrong": 50,
+            "uncheckable": 277,
+            "yield_all": 0.7238175675675675,
+            "agreement": 0.9448732083792724,
+            "coverage": 0.5254924681344149,
+            "stable_correct": 836,
+            "stable_yield": 0.706081081081081,
+            "different_issued": 630,
+            "different_correct": 480,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6714527027027027,
+              0.7753378378378378
+            ]
+          },
+          "pooled": {
+            "issued": 1184,
+            "correct": 794,
+            "wrong": 58,
+            "uncheckable": 332,
+            "yield_all": 0.6706081081081081,
+            "agreement": 0.931924882629108,
+            "coverage": 0.4936268829663963,
+            "stable_correct": 770,
+            "stable_yield": 0.6503378378378378,
+            "different_issued": 673,
+            "different_correct": 475,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6030194256756757,
+              0.737331081081081
+            ]
+          },
+          "z": {
+            "issued": 1184,
+            "correct": 973,
+            "wrong": 45,
+            "uncheckable": 166,
+            "yield_all": 0.8217905405405406,
+            "agreement": 0.9557956777996071,
+            "coverage": 0.589803012746234,
+            "stable_correct": 958,
+            "stable_yield": 0.8091216216216216,
+            "different_issued": 591,
+            "different_correct": 510,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7795608108108109,
+              0.8597972972972973
+            ]
+          },
+          "cozi": {
+            "issued": 1184,
+            "correct": 854,
+            "wrong": 115,
+            "uncheckable": 215,
+            "yield_all": 0.7212837837837838,
+            "agreement": 0.8813209494324046,
+            "coverage": 0.5614136732329085,
+            "stable_correct": 813,
+            "stable_yield": 0.6866554054054054,
+            "different_issued": 591,
+            "different_correct": 391,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6722972972972973,
+              0.768581081081081
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": -0.006756756756756757,
+            "ci95": [
+              -0.016891891891891893,
+              0.0016891891891891893
+            ],
+            "better": 4,
+            "equal": 27,
+            "worse": 6,
+            "p": 0.2265625,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.017736486486486486,
+            "ci95": [
+              0.0033783783783783786,
+              0.03209459459459459
+            ],
+            "better": 14,
+            "equal": 16,
+            "worse": 7,
+            "p": 0.03137779235839844,
+            "holm_p": 0.28240013122558594
+          },
+          "dirichlet": {
+            "delta": -0.008445945945945946,
+            "ci95": [
+              -0.019425675675675675,
+              0.0016891891891891893
+            ],
+            "better": 4,
+            "equal": 28,
+            "worse": 5,
+            "p": 0.1953125,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": 0.0,
+            "ci95": [
+              -0.008445945945945946,
+              0.007601351351351352
+            ],
+            "better": 7,
+            "equal": 24,
+            "worse": 6,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.009290540540540541,
+            "ci95": [
+              0.0,
+              0.018581081081081082
+            ],
+            "better": 11,
+            "equal": 21,
+            "worse": 5,
+            "p": 0.08984375,
+            "holm_p": 0.71875
+          },
+          "extra": {
+            "delta": -0.0016891891891891893,
+            "ci95": [
+              -0.013513513513513514,
+              0.009290540540540541
+            ],
+            "better": 9,
+            "equal": 20,
+            "worse": 8,
+            "p": 0.88812255859375,
+            "holm_p": 1.0
+          },
+          "xgb": {
+            "delta": -0.004222972972972973,
+            "ci95": [
+              -0.016047297297297296,
+              0.007601351351351352
+            ],
+            "better": 12,
+            "equal": 10,
+            "worse": 15,
+            "p": 0.5878979861736298,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": 0.006756756756756757,
+            "ci95": [
+              -0.0008445945945945946,
+              0.014358108108108109
+            ],
+            "better": 11,
+            "equal": 21,
+            "worse": 5,
+            "p": 0.154571533203125,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": -0.0033783783783783786,
+            "ci95": [
+              -0.008445945945945946,
+              0.0016891891891891893
+            ],
+            "better": 3,
+            "equal": 27,
+            "worse": 7,
+            "p": 0.34375,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.11824324324324324,
+            "ci95": [
+              0.08699324324324324,
+              0.15118243243243243
+            ],
+            "better": 31,
+            "equal": 4,
+            "worse": 2,
+            "p": 5.587935447692871e-09,
+            "holm_p": 7.264316082000732e-08
+          },
+          "weighted": {
+            "delta": 0.1241554054054054,
+            "ci95": [
+              0.09375,
+              0.1554054054054054
+            ],
+            "better": 31,
+            "equal": 3,
+            "worse": 3,
+            "p": 7.101334631443024e-09,
+            "holm_p": 7.811468094587326e-08
+          },
+          "pooled": {
+            "delta": 0.17736486486486486,
+            "ci95": [
+              0.13344594594594594,
+              0.22214949324324293
+            ],
+            "better": 33,
+            "equal": 1,
+            "worse": 3,
+            "p": 6.2282197177410126e-09,
+            "holm_p": 7.473863661289215e-08
+          },
+          "z": {
+            "delta": 0.026182432432432432,
+            "ci95": [
+              0.010135135135135136,
+              0.04222972972972973
+            ],
+            "better": 22,
+            "equal": 8,
+            "worse": 7,
+            "p": 0.0036594048142433167,
+            "holm_p": 0.036594048142433167
+          },
+          "cozi": {
+            "delta": 0.1266891891891892,
+            "ci95": [
+              0.09797297297297297,
+              0.1554054054054054
+            ],
+            "better": 33,
+            "equal": 1,
+            "worse": 3,
+            "p": 3.4924596548080444e-09,
+            "holm_p": 4.889443516731262e-08
+          }
+        }
+      },
+      "different": {
+        "metrics": {
+          "direct": {
+            "issued": 1184,
+            "correct": 870,
+            "wrong": 151,
+            "uncheckable": 163,
+            "yield_all": 0.7347972972972973,
+            "agreement": 0.8521057786483839,
+            "coverage": 0.8466003316749585,
+            "stable_correct": 812,
+            "stable_yield": 0.6858108108108109,
+            "different_issued": 1184,
+            "different_correct": 870,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6841216216216216,
+              0.78125
+            ]
+          },
+          "update": {
+            "issued": 1184,
+            "correct": 876,
+            "wrong": 149,
+            "uncheckable": 159,
+            "yield_all": 0.7398648648648649,
+            "agreement": 0.8546341463414634,
+            "coverage": 0.8499170812603648,
+            "stable_correct": 816,
+            "stable_yield": 0.6891891891891891,
+            "different_issued": 1184,
+            "different_correct": 876,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6883445945945946,
+              0.7863175675675675
+            ]
+          },
+          "prior": {
+            "issued": 1184,
+            "correct": 820,
+            "wrong": 124,
+            "uncheckable": 240,
+            "yield_all": 0.6925675675675675,
+            "agreement": 0.8686440677966102,
+            "coverage": 0.7827529021558872,
+            "stable_correct": 772,
+            "stable_yield": 0.652027027027027,
+            "different_issued": 1184,
+            "different_correct": 820,
+            "pairs_seen": 8,
+            "ci95": [
+              0.6418918918918919,
+              0.7407094594594594
+            ]
+          },
+          "dirichlet": {
+            "issued": 1184,
+            "correct": 875,
+            "wrong": 160,
+            "uncheckable": 149,
+            "yield_all": 0.7390202702702703,
+            "agreement": 0.8454106280193237,
+            "coverage": 0.8582089552238806,
+            "stable_correct": 818,
+            "stable_yield": 0.6908783783783784,
+            "different_issued": 1184,
+            "different_correct": 875,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6883445945945946,
+              0.785472972972973
+            ]
+          },
+          "corrected": {
+            "issued": 1184,
+            "correct": 870,
+            "wrong": 150,
+            "uncheckable": 164,
+            "yield_all": 0.7347972972972973,
+            "agreement": 0.8529411764705882,
+            "coverage": 0.845771144278607,
+            "stable_correct": 815,
+            "stable_yield": 0.6883445945945946,
+            "different_issued": 1184,
+            "different_correct": 870,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6849662162162162,
+              0.7804054054054054
+            ]
+          },
+          "logit3": {
+            "issued": 1184,
+            "correct": 846,
+            "wrong": 180,
+            "uncheckable": 158,
+            "yield_all": 0.714527027027027,
+            "agreement": 0.8245614035087719,
+            "coverage": 0.8507462686567164,
+            "stable_correct": 795,
+            "stable_yield": 0.6714527027027027,
+            "different_issued": 1184,
+            "different_correct": 846,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6655405405405406,
+              0.7601351351351351
+            ]
+          },
+          "extra": {
+            "issued": 1184,
+            "correct": 877,
+            "wrong": 155,
+            "uncheckable": 152,
+            "yield_all": 0.7407094594594594,
+            "agreement": 0.8498062015503876,
+            "coverage": 0.8557213930348259,
+            "stable_correct": 812,
+            "stable_yield": 0.6858108108108109,
+            "different_issued": 1184,
+            "different_correct": 877,
+            "pairs_seen": 10,
+            "ci95": [
+              0.691722972972973,
+              0.7863175675675675
+            ]
+          },
+          "xgb": {
+            "issued": 1184,
+            "correct": 887,
+            "wrong": 154,
+            "uncheckable": 143,
+            "yield_all": 0.7491554054054054,
+            "agreement": 0.8520653218059558,
+            "coverage": 0.8631840796019901,
+            "stable_correct": 820,
+            "stable_yield": 0.6925675675675675,
+            "different_issued": 1184,
+            "different_correct": 887,
+            "pairs_seen": 10,
+            "ci95": [
+              0.7027027027027027,
+              0.7913851351351351
+            ]
+          },
+          "joint": {
+            "issued": 1184,
+            "correct": 857,
+            "wrong": 172,
+            "uncheckable": 155,
+            "yield_all": 0.7238175675675675,
+            "agreement": 0.8328474246841594,
+            "coverage": 0.8532338308457711,
+            "stable_correct": 807,
+            "stable_yield": 0.6815878378378378,
+            "different_issued": 1184,
+            "different_correct": 857,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6756756756756757,
+              0.7694256756756757
+            ]
+          },
+          "v2": {
+            "issued": 1184,
+            "correct": 882,
+            "wrong": 145,
+            "uncheckable": 157,
+            "yield_all": 0.7449324324324325,
+            "agreement": 0.8588120740019474,
+            "coverage": 0.851575456053068,
+            "stable_correct": 825,
+            "stable_yield": 0.6967905405405406,
+            "different_issued": 1184,
+            "different_correct": 882,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6951013513513513,
+              0.7896959459459459
+            ]
+          },
+          "median": {
+            "issued": 1184,
+            "correct": 815,
+            "wrong": 162,
+            "uncheckable": 207,
+            "yield_all": 0.6883445945945946,
+            "agreement": 0.834186284544524,
+            "coverage": 0.8101160862354893,
+            "stable_correct": 757,
+            "stable_yield": 0.6393581081081081,
+            "different_issued": 1184,
+            "different_correct": 815,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6334459459459459,
+              0.7398648648648649
+            ]
+          },
+          "weighted": {
+            "issued": 1184,
+            "correct": 834,
+            "wrong": 140,
+            "uncheckable": 210,
+            "yield_all": 0.7043918918918919,
+            "agreement": 0.8562628336755647,
+            "coverage": 0.8076285240464345,
+            "stable_correct": 779,
+            "stable_yield": 0.6579391891891891,
+            "different_issued": 1184,
+            "different_correct": 834,
+            "pairs_seen": 10,
+            "ci95": [
+              0.65625,
+              0.7508445945945946
+            ]
+          },
+          "pooled": {
+            "issued": 1184,
+            "correct": 803,
+            "wrong": 157,
+            "uncheckable": 224,
+            "yield_all": 0.6782094594594594,
+            "agreement": 0.8364583333333333,
+            "coverage": 0.7960199004975125,
+            "stable_correct": 748,
+            "stable_yield": 0.6317567567567568,
+            "different_issued": 1184,
+            "different_correct": 803,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6258445945945946,
+              0.7280405405405406
+            ]
+          },
+          "z": {
+            "issued": 1184,
+            "correct": 844,
+            "wrong": 150,
+            "uncheckable": 190,
+            "yield_all": 0.7128378378378378,
+            "agreement": 0.8490945674044266,
+            "coverage": 0.824212271973466,
+            "stable_correct": 787,
+            "stable_yield": 0.6646959459459459,
+            "different_issued": 1184,
+            "different_correct": 844,
+            "pairs_seen": 10,
+            "ci95": [
+              0.6630067567567568,
+              0.7601351351351351
+            ]
+          },
+          "cozi": {
+            "issued": 1184,
+            "correct": 707,
+            "wrong": 269,
+            "uncheckable": 208,
+            "yield_all": 0.5971283783783784,
+            "agreement": 0.7243852459016393,
+            "coverage": 0.8092868988391376,
+            "stable_correct": 634,
+            "stable_yield": 0.535472972972973,
+            "different_issued": 1184,
+            "different_correct": 707,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5523648648648649,
+              0.6402027027027027
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": -0.005067567567567568,
+            "ci95": [
+              -0.014358108108108109,
+              0.004222972972972973
+            ],
+            "better": 6,
+            "equal": 21,
+            "worse": 10,
+            "p": 0.39752197265625,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.04222972972972973,
+            "ci95": [
+              0.018581081081081082,
+              0.06756756756756757
+            ],
+            "better": 19,
+            "equal": 10,
+            "worse": 8,
+            "p": 0.002041563391685486,
+            "holm_p": 0.022457197308540344
+          },
+          "dirichlet": {
+            "delta": -0.004222972972972973,
+            "ci95": [
+              -0.014379222972972954,
+              0.006756756756756757
+            ],
+            "better": 8,
+            "equal": 18,
+            "worse": 11,
+            "p": 0.54718017578125,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": 0.0,
+            "ci95": [
+              -0.015202702702702704,
+              0.016047297297297296
+            ],
+            "better": 10,
+            "equal": 18,
+            "worse": 9,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.02027027027027027,
+            "ci95": [
+              -0.005067567567567568,
+              0.0472972972972973
+            ],
+            "better": 16,
+            "equal": 11,
+            "worse": 10,
+            "p": 0.15508538484573364,
+            "holm_p": 0.9305123090744019
+          },
+          "extra": {
+            "delta": -0.0059121621621621625,
+            "ci95": [
+              -0.02787162162162162,
+              0.016891891891891893
+            ],
+            "better": 10,
+            "equal": 11,
+            "worse": 16,
+            "p": 0.6640051007270813,
+            "holm_p": 1.0
+          },
+          "xgb": {
+            "delta": -0.014358108108108109,
+            "ci95": [
+              -0.03125,
+              0.002533783783783784
+            ],
+            "better": 12,
+            "equal": 6,
+            "worse": 19,
+            "p": 0.12962225545197725,
+            "holm_p": 0.9073557881638408
+          },
+          "joint": {
+            "delta": 0.01097972972972973,
+            "ci95": [
+              -0.009290540540540541,
+              0.03209459459459459
+            ],
+            "better": 16,
+            "equal": 8,
+            "worse": 13,
+            "p": 0.34815409407019615,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": -0.010135135135135136,
+            "ci95": [
+              -0.019425675675675675,
+              -0.0016891891891891893
+            ],
+            "better": 6,
+            "equal": 16,
+            "worse": 15,
+            "p": 0.047695159912109375,
+            "holm_p": 0.381561279296875
+          },
+          "median": {
+            "delta": 0.0464527027027027,
+            "ci95": [
+              0.02787162162162162,
+              0.06672297297297297
+            ],
+            "better": 27,
+            "equal": 5,
+            "worse": 5,
+            "p": 5.2031129598617554e-05,
+            "holm_p": 0.0006243735551834106
+          },
+          "weighted": {
+            "delta": 0.030405405405405407,
+            "ci95": [
+              0.011824324324324325,
+              0.04983108108108108
+            ],
+            "better": 23,
+            "equal": 6,
+            "worse": 8,
+            "p": 0.004620964638888836,
+            "holm_p": 0.04620964638888836
+          },
+          "pooled": {
+            "delta": 0.056587837837837836,
+            "ci95": [
+              0.03547297297297297,
+              0.0785472972972973
+            ],
+            "better": 25,
+            "equal": 7,
+            "worse": 5,
+            "p": 8.651986718177795e-06,
+            "holm_p": 0.00011247582733631134
+          },
+          "z": {
+            "delta": 0.02195945945945946,
+            "ci95": [
+              0.004222972972972973,
+              0.041385135135135136
+            ],
+            "better": 17,
+            "equal": 11,
+            "worse": 9,
+            "p": 0.03447970747947693,
+            "holm_p": 0.31031736731529236
+          },
+          "cozi": {
+            "delta": 0.13766891891891891,
+            "ci95": [
+              0.10557432432432433,
+              0.17060810810810811
+            ],
+            "better": 35,
+            "equal": 1,
+            "worse": 1,
+            "p": 4.0745362639427185e-10,
+            "holm_p": 5.704350769519806e-09
+          }
+        }
+      },
+      "min4": {
+        "metrics": {
+          "direct": {
+            "issued": 1184,
+            "correct": 1004,
+            "wrong": 48,
+            "uncheckable": 132,
+            "yield_all": 0.847972972972973,
+            "agreement": 0.9543726235741445,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 985,
+            "stable_yield": 0.8319256756756757,
+            "different_issued": 670,
+            "different_correct": 561,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8057432432432432,
+              0.8859797297297297
+            ]
+          },
+          "update": {
+            "issued": 1184,
+            "correct": 1012,
+            "wrong": 49,
+            "uncheckable": 123,
+            "yield_all": 0.8547297297297297,
+            "agreement": 0.9538171536286523,
+            "coverage": 0.6147161066048668,
+            "stable_correct": 992,
+            "stable_yield": 0.8378378378378378,
+            "different_issued": 671,
+            "different_correct": 568,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8133234797297297,
+              0.8910472972972973
+            ]
+          },
+          "prior": {
+            "issued": 1184,
+            "correct": 983,
+            "wrong": 31,
+            "uncheckable": 170,
+            "yield_all": 0.8302364864864865,
+            "agreement": 0.9694280078895463,
+            "coverage": 0.5874855156431055,
+            "stable_correct": 967,
+            "stable_yield": 0.816722972972973,
+            "different_issued": 592,
+            "different_correct": 510,
+            "pairs_seen": 8,
+            "ci95": [
+              0.7820945945945946,
+              0.8716427364864862
+            ]
+          },
+          "dirichlet": {
+            "issued": 1184,
+            "correct": 1014,
+            "wrong": 49,
+            "uncheckable": 121,
+            "yield_all": 0.856418918918919,
+            "agreement": 0.9539040451552211,
+            "coverage": 0.615874855156431,
+            "stable_correct": 995,
+            "stable_yield": 0.8403716216216216,
+            "different_issued": 675,
+            "different_correct": 573,
+            "pairs_seen": 13,
+            "ci95": [
+              0.8141891891891891,
+              0.8927364864864865
+            ]
+          },
+          "corrected": {
+            "issued": 1184,
+            "correct": 1004,
+            "wrong": 46,
+            "uncheckable": 134,
+            "yield_all": 0.847972972972973,
+            "agreement": 0.9561904761904761,
+            "coverage": 0.608342989571263,
+            "stable_correct": 983,
+            "stable_yield": 0.8302364864864865,
+            "different_issued": 674,
+            "different_correct": 563,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8032094594594594,
+              0.887668918918919
+            ]
+          },
+          "logit3": {
+            "issued": 1184,
+            "correct": 993,
+            "wrong": 59,
+            "uncheckable": 132,
+            "yield_all": 0.8386824324324325,
+            "agreement": 0.9439163498098859,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 973,
+            "stable_yield": 0.8217905405405406,
+            "different_issued": 687,
+            "different_correct": 560,
+            "pairs_seen": 14,
+            "ci95": [
+              0.793918918918919,
+              0.879222972972973
+            ]
+          },
+          "extra": {
+            "issued": 1184,
+            "correct": 1006,
+            "wrong": 61,
+            "uncheckable": 117,
+            "yield_all": 0.8496621621621622,
+            "agreement": 0.9428303655107779,
+            "coverage": 0.6181923522595597,
+            "stable_correct": 990,
+            "stable_yield": 0.8361486486486487,
+            "different_issued": 700,
+            "different_correct": 584,
+            "pairs_seen": 15,
+            "ci95": [
+              0.8074324324324325,
+              0.887668918918919
+            ]
+          },
+          "xgb": {
+            "issued": 1184,
+            "correct": 1008,
+            "wrong": 65,
+            "uncheckable": 111,
+            "yield_all": 0.8513513513513513,
+            "agreement": 0.9394221808014911,
+            "coverage": 0.6216685979142526,
+            "stable_correct": 988,
+            "stable_yield": 0.8344594594594594,
+            "different_issued": 712,
+            "different_correct": 586,
+            "pairs_seen": 15,
+            "ci95": [
+              0.8116554054054054,
+              0.8860008445945943
+            ]
+          },
+          "joint": {
+            "issued": 1184,
+            "correct": 996,
+            "wrong": 56,
+            "uncheckable": 132,
+            "yield_all": 0.8412162162162162,
+            "agreement": 0.9467680608365019,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 972,
+            "stable_yield": 0.8209459459459459,
+            "different_issued": 691,
+            "different_correct": 567,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7981418918918919,
+              0.879222972972973
+            ]
+          },
+          "v2": {
+            "issued": 1184,
+            "correct": 1008,
+            "wrong": 44,
+            "uncheckable": 132,
+            "yield_all": 0.8513513513513513,
+            "agreement": 0.9581749049429658,
+            "coverage": 0.6095017381228274,
+            "stable_correct": 989,
+            "stable_yield": 0.8353040540540541,
+            "different_issued": 671,
+            "different_correct": 566,
+            "pairs_seen": 12,
+            "ci95": [
+              0.8099451013513513,
+              0.887668918918919
+            ]
+          },
+          "median": {
+            "issued": 1184,
+            "correct": 863,
+            "wrong": 56,
+            "uncheckable": 265,
+            "yield_all": 0.7288851351351351,
+            "agreement": 0.9390642002176278,
+            "coverage": 0.5324449594438007,
+            "stable_correct": 833,
+            "stable_yield": 0.7035472972972973,
+            "different_issued": 681,
+            "different_correct": 511,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6782094594594594,
+              0.7787162162162162
+            ]
+          },
+          "weighted": {
+            "issued": 1184,
+            "correct": 858,
+            "wrong": 50,
+            "uncheckable": 276,
+            "yield_all": 0.7246621621621622,
+            "agreement": 0.9449339207048458,
+            "coverage": 0.526071842410197,
+            "stable_correct": 836,
+            "stable_yield": 0.706081081081081,
+            "different_issued": 651,
+            "different_correct": 501,
+            "pairs_seen": 15,
+            "ci95": [
+              0.673120777027027,
+              0.7761824324324325
+            ]
+          },
+          "pooled": {
+            "issued": 1184,
+            "correct": 792,
+            "wrong": 59,
+            "uncheckable": 333,
+            "yield_all": 0.668918918918919,
+            "agreement": 0.9306698002350177,
+            "coverage": 0.49304750869061414,
+            "stable_correct": 768,
+            "stable_yield": 0.6486486486486487,
+            "different_issued": 685,
+            "different_correct": 485,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6013513513513513,
+              0.7347972972972973
+            ]
+          },
+          "z": {
+            "issued": 1184,
+            "correct": 976,
+            "wrong": 47,
+            "uncheckable": 161,
+            "yield_all": 0.8243243243243243,
+            "agreement": 0.9540566959921799,
+            "coverage": 0.5926998841251448,
+            "stable_correct": 958,
+            "stable_yield": 0.8091216216216216,
+            "different_issued": 613,
+            "different_correct": 528,
+            "pairs_seen": 15,
+            "ci95": [
+              0.78125,
+              0.8631756756756757
+            ]
+          },
+          "cozi": {
+            "issued": 1184,
+            "correct": 850,
+            "wrong": 126,
+            "uncheckable": 208,
+            "yield_all": 0.7179054054054054,
+            "agreement": 0.8709016393442623,
+            "coverage": 0.5654692931633836,
+            "stable_correct": 805,
+            "stable_yield": 0.6798986486486487,
+            "different_issued": 635,
+            "different_correct": 409,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6697635135135135,
+              0.7643581081081081
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": -0.006756756756756757,
+            "ci95": [
+              -0.016891891891891893,
+              0.0016891891891891893
+            ],
+            "better": 4,
+            "equal": 27,
+            "worse": 6,
+            "p": 0.2265625,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.017736486486486486,
+            "ci95": [
+              0.0033783783783783786,
+              0.03209459459459459
+            ],
+            "better": 14,
+            "equal": 16,
+            "worse": 7,
+            "p": 0.03137779235839844,
+            "holm_p": 0.28240013122558594
+          },
+          "dirichlet": {
+            "delta": -0.008445945945945946,
+            "ci95": [
+              -0.019425675675675675,
+              0.0016891891891891893
+            ],
+            "better": 4,
+            "equal": 28,
+            "worse": 5,
+            "p": 0.1953125,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": 0.0,
+            "ci95": [
+              -0.008445945945945946,
+              0.007601351351351352
+            ],
+            "better": 7,
+            "equal": 24,
+            "worse": 6,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.009290540540540541,
+            "ci95": [
+              0.0,
+              0.018581081081081082
+            ],
+            "better": 11,
+            "equal": 21,
+            "worse": 5,
+            "p": 0.08984375,
+            "holm_p": 0.71875
+          },
+          "extra": {
+            "delta": -0.0016891891891891893,
+            "ci95": [
+              -0.013513513513513514,
+              0.009290540540540541
+            ],
+            "better": 9,
+            "equal": 20,
+            "worse": 8,
+            "p": 0.88812255859375,
+            "holm_p": 1.0
+          },
+          "xgb": {
+            "delta": -0.0033783783783783786,
+            "ci95": [
+              -0.015202702702702704,
+              0.008445945945945946
+            ],
+            "better": 12,
+            "equal": 11,
+            "worse": 14,
+            "p": 0.6819944679737091,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": 0.006756756756756757,
+            "ci95": [
+              -0.0008445945945945946,
+              0.014358108108108109
+            ],
+            "better": 11,
+            "equal": 21,
+            "worse": 5,
+            "p": 0.154571533203125,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": -0.0033783783783783786,
+            "ci95": [
+              -0.008445945945945946,
+              0.0016891891891891893
+            ],
+            "better": 3,
+            "equal": 27,
+            "worse": 7,
+            "p": 0.34375,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.11908783783783784,
+            "ci95": [
+              0.08868243243243243,
+              0.15202702702702703
+            ],
+            "better": 31,
+            "equal": 5,
+            "worse": 1,
+            "p": 2.3283064365386963e-09,
+            "holm_p": 3.239256329834461e-08
+          },
+          "weighted": {
+            "delta": 0.12331081081081081,
+            "ci95": [
+              0.0929054054054054,
+              0.1545608108108108
+            ],
+            "better": 31,
+            "equal": 3,
+            "worse": 3,
+            "p": 7.101334631443024e-09,
+            "holm_p": 7.811468094587326e-08
+          },
+          "pooled": {
+            "delta": 0.17905405405405406,
+            "ci95": [
+              0.13513513513513514,
+              0.22381756756756757
+            ],
+            "better": 33,
+            "equal": 2,
+            "worse": 2,
+            "p": 3.6670826375484467e-09,
+            "holm_p": 4.400499165058136e-08
+          },
+          "z": {
+            "delta": 0.02364864864864865,
+            "ci95": [
+              0.006756756756756757,
+              0.04054054054054054
+            ],
+            "better": 20,
+            "equal": 9,
+            "worse": 8,
+            "p": 0.010988816618919373,
+            "holm_p": 0.10988816618919373
+          },
+          "cozi": {
+            "delta": 0.13006756756756757,
+            "ci95": [
+              0.09966216216216216,
+              0.16047297297297297
+            ],
+            "better": 34,
+            "equal": 0,
+            "worse": 3,
+            "p": 2.3137545213103294e-09,
+            "holm_p": 3.239256329834461e-08
+          }
+        }
+      }
+    },
+    "puch": {
+      "donors": 18,
+      "fields": 72,
+      "tasks": 1080,
+      "eligible": 810,
+      "vote_correct": 633,
+      "gate": {
+        "issued": 431,
+        "checked": 411,
+        "correct": 368,
+        "agreement": 0.8953771289537713,
+        "coverage": 0.5074074074074074
+      },
+      "all": {
+        "metrics": {
+          "direct": {
+            "issued": 576,
+            "correct": 452,
+            "wrong": 55,
+            "uncheckable": 69,
+            "yield_all": 0.7847222222222222,
+            "agreement": 0.8915187376725838,
+            "coverage": 0.6259259259259259,
+            "stable_correct": 423,
+            "stable_yield": 0.734375,
+            "different_issued": 328,
+            "different_correct": 243,
+            "pairs_seen": 12,
+            "ci95": [
+              0.7239583333333334,
+              0.8454861111111112
+            ]
+          },
+          "update": {
+            "issued": 576,
+            "correct": 451,
+            "wrong": 59,
+            "uncheckable": 66,
+            "yield_all": 0.7829861111111112,
+            "agreement": 0.884313725490196,
+            "coverage": 0.6296296296296297,
+            "stable_correct": 422,
+            "stable_yield": 0.7326388888888888,
+            "different_issued": 330,
+            "different_correct": 242,
+            "pairs_seen": 13,
+            "ci95": [
+              0.7170138888888888,
+              0.8472222222222222
+            ]
+          },
+          "prior": {
+            "issued": 576,
+            "correct": 429,
+            "wrong": 48,
+            "uncheckable": 99,
+            "yield_all": 0.7447916666666666,
+            "agreement": 0.89937106918239,
+            "coverage": 0.5888888888888889,
+            "stable_correct": 408,
+            "stable_yield": 0.7083333333333334,
+            "different_issued": 288,
+            "different_correct": 208,
+            "pairs_seen": 8,
+            "ci95": [
+              0.6736111111111112,
+              0.8125
+            ]
+          },
+          "dirichlet": {
+            "issued": 576,
+            "correct": 452,
+            "wrong": 60,
+            "uncheckable": 64,
+            "yield_all": 0.7847222222222222,
+            "agreement": 0.8828125,
+            "coverage": 0.6320987654320988,
+            "stable_correct": 424,
+            "stable_yield": 0.7361111111111112,
+            "different_issued": 332,
+            "different_correct": 244,
+            "pairs_seen": 14,
+            "ci95": [
+              0.71875,
+              0.8506944444444444
+            ]
+          },
+          "corrected": {
+            "issued": 576,
+            "correct": 452,
+            "wrong": 59,
+            "uncheckable": 65,
+            "yield_all": 0.7847222222222222,
+            "agreement": 0.8845401174168297,
+            "coverage": 0.6308641975308642,
+            "stable_correct": 420,
+            "stable_yield": 0.7291666666666666,
+            "different_issued": 330,
+            "different_correct": 243,
+            "pairs_seen": 13,
+            "ci95": [
+              0.7239583333333334,
+              0.8454861111111112
+            ]
+          },
+          "logit3": {
+            "issued": 576,
+            "correct": 438,
+            "wrong": 65,
+            "uncheckable": 73,
+            "yield_all": 0.7604166666666666,
+            "agreement": 0.8707753479125249,
+            "coverage": 0.6209876543209877,
+            "stable_correct": 405,
+            "stable_yield": 0.703125,
+            "different_issued": 332,
+            "different_correct": 227,
+            "pairs_seen": 15,
+            "ci95": [
+              0.703125,
+              0.8177083333333334
+            ]
+          },
+          "extra": {
+            "issued": 576,
+            "correct": 436,
+            "wrong": 82,
+            "uncheckable": 58,
+            "yield_all": 0.7569444444444444,
+            "agreement": 0.8416988416988417,
+            "coverage": 0.6395061728395062,
+            "stable_correct": 407,
+            "stable_yield": 0.7065972222222222,
+            "different_issued": 341,
+            "different_correct": 231,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6805555555555556,
+              0.8298611111111112
+            ]
+          },
+          "xgb": {
+            "issued": 576,
+            "correct": 442,
+            "wrong": 72,
+            "uncheckable": 62,
+            "yield_all": 0.7673611111111112,
+            "agreement": 0.8599221789883269,
+            "coverage": 0.6345679012345679,
+            "stable_correct": 408,
+            "stable_yield": 0.7083333333333334,
+            "different_issued": 340,
+            "different_correct": 235,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7013888888888888,
+              0.828125
+            ]
+          },
+          "joint": {
+            "issued": 576,
+            "correct": 456,
+            "wrong": 63,
+            "uncheckable": 57,
+            "yield_all": 0.7916666666666666,
+            "agreement": 0.8786127167630058,
+            "coverage": 0.6407407407407407,
+            "stable_correct": 420,
+            "stable_yield": 0.7291666666666666,
+            "different_issued": 337,
+            "different_correct": 246,
+            "pairs_seen": 15,
+            "ci95": [
+              0.7309027777777778,
+              0.8489583333333334
+            ]
+          },
+          "v2": {
+            "issued": 576,
+            "correct": 448,
+            "wrong": 48,
+            "uncheckable": 80,
+            "yield_all": 0.7777777777777778,
+            "agreement": 0.9032258064516129,
+            "coverage": 0.6123456790123457,
+            "stable_correct": 419,
+            "stable_yield": 0.7274305555555556,
+            "different_issued": 322,
+            "different_correct": 238,
+            "pairs_seen": 12,
+            "ci95": [
+              0.7083333333333334,
+              0.84375
+            ]
+          },
+          "median": {
+            "issued": 576,
+            "correct": 370,
+            "wrong": 56,
+            "uncheckable": 150,
+            "yield_all": 0.6423611111111112,
+            "agreement": 0.8685446009389671,
+            "coverage": 0.5259259259259259,
+            "stable_correct": 343,
+            "stable_yield": 0.5954861111111112,
+            "different_issued": 323,
+            "different_correct": 192,
+            "pairs_seen": 15,
+            "ci95": [
+              0.5677083333333334,
+              0.71875
+            ]
+          },
+          "weighted": {
+            "issued": 576,
+            "correct": 339,
+            "wrong": 57,
+            "uncheckable": 180,
+            "yield_all": 0.5885416666666666,
+            "agreement": 0.8560606060606061,
+            "coverage": 0.4888888888888889,
+            "stable_correct": 318,
+            "stable_yield": 0.5520833333333334,
+            "different_issued": 309,
+            "different_correct": 165,
+            "pairs_seen": 15,
+            "ci95": [
+              0.5017361111111112,
+              0.6770833333333334
+            ]
+          },
+          "pooled": {
+            "issued": 576,
+            "correct": 324,
+            "wrong": 40,
+            "uncheckable": 212,
+            "yield_all": 0.5625,
+            "agreement": 0.8901098901098901,
+            "coverage": 0.44938271604938274,
+            "stable_correct": 304,
+            "stable_yield": 0.5277777777777778,
+            "different_issued": 306,
+            "different_correct": 163,
+            "pairs_seen": 15,
+            "ci95": [
+              0.4618055555555556,
+              0.6649305555555556
+            ]
+          },
+          "z": {
+            "issued": 576,
+            "correct": 419,
+            "wrong": 54,
+            "uncheckable": 103,
+            "yield_all": 0.7274305555555556,
+            "agreement": 0.8858350951374208,
+            "coverage": 0.5839506172839506,
+            "stable_correct": 395,
+            "stable_yield": 0.6857638888888888,
+            "different_issued": 287,
+            "different_correct": 196,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6510416666666666,
+              0.796875
+            ]
+          },
+          "cozi": {
+            "issued": 576,
+            "correct": 382,
+            "wrong": 97,
+            "uncheckable": 97,
+            "yield_all": 0.6631944444444444,
+            "agreement": 0.7974947807933194,
+            "coverage": 0.591358024691358,
+            "stable_correct": 344,
+            "stable_yield": 0.5972222222222222,
+            "different_issued": 305,
+            "different_correct": 166,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6145833333333334,
+              0.7118055555555556
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": 0.001736111111111111,
+            "ci95": [
+              -0.012152777777777778,
+              0.013888888888888888
+            ],
+            "better": 6,
+            "equal": 9,
+            "worse": 3,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.03993055555555555,
+            "ci95": [
+              0.006944444444444444,
+              0.078125
+            ],
+            "better": 10,
+            "equal": 4,
+            "worse": 4,
+            "p": 0.0611572265625,
+            "holm_p": 0.5504150390625
+          },
+          "dirichlet": {
+            "delta": 0.0,
+            "ci95": [
+              -0.013888888888888888,
+              0.012152777777777778
+            ],
+            "better": 5,
+            "equal": 10,
+            "worse": 3,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": 0.0,
+            "ci95": [
+              -0.010416666666666666,
+              0.010460069444443812
+            ],
+            "better": 3,
+            "equal": 11,
+            "worse": 4,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.024305555555555556,
+            "ci95": [
+              -0.001736111111111111,
+              0.052083333333333336
+            ],
+            "better": 8,
+            "equal": 6,
+            "worse": 4,
+            "p": 0.12890625,
+            "holm_p": 0.90234375
+          },
+          "extra": {
+            "delta": 0.027777777777777776,
+            "ci95": [
+              0.001736111111111111,
+              0.05555555555555555
+            ],
+            "better": 11,
+            "equal": 4,
+            "worse": 3,
+            "p": 0.0889892578125,
+            "holm_p": 0.7119140625
+          },
+          "xgb": {
+            "delta": 0.017361111111111112,
+            "ci95": [
+              -0.008680555555555556,
+              0.04513888888888889
+            ],
+            "better": 9,
+            "equal": 3,
+            "worse": 6,
+            "p": 0.27703857421875,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": -0.006944444444444444,
+            "ci95": [
+              -0.03298611111111111,
+              0.017361111111111112
+            ],
+            "better": 6,
+            "equal": 7,
+            "worse": 5,
+            "p": 0.7158203125,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": 0.006944444444444444,
+            "ci95": [
+              -0.013888888888888888,
+              0.034722222222222224
+            ],
+            "better": 3,
+            "equal": 9,
+            "worse": 6,
+            "p": 0.75,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.1423611111111111,
+            "ci95": [
+              0.0954861111111111,
+              0.1892361111111111
+            ],
+            "better": 15,
+            "equal": 2,
+            "worse": 1,
+            "p": 9.1552734375e-05,
+            "holm_p": 0.001007080078125
+          },
+          "weighted": {
+            "delta": 0.19618055555555555,
+            "ci95": [
+              0.1388888888888889,
+              0.2569444444444444
+            ],
+            "better": 17,
+            "equal": 1,
+            "worse": 0,
+            "p": 1.52587890625e-05,
+            "holm_p": 0.000213623046875
+          },
+          "pooled": {
+            "delta": 0.2222222222222222,
+            "ci95": [
+              0.14930555555555555,
+              0.296875
+            ],
+            "better": 17,
+            "equal": 0,
+            "worse": 1,
+            "p": 3.814697265625e-05,
+            "holm_p": 0.00049591064453125
+          },
+          "z": {
+            "delta": 0.057291666666666664,
+            "ci95": [
+              0.024305555555555556,
+              0.0920138888888889
+            ],
+            "better": 15,
+            "equal": 0,
+            "worse": 3,
+            "p": 0.00592041015625,
+            "holm_p": 0.0592041015625
+          },
+          "cozi": {
+            "delta": 0.12152777777777778,
+            "ci95": [
+              0.08333333333333333,
+              0.16319444444444445
+            ],
+            "better": 16,
+            "equal": 1,
+            "worse": 1,
+            "p": 4.57763671875e-05,
+            "holm_p": 0.00054931640625
+          }
+        }
+      },
+      "different": {
+        "metrics": {
+          "direct": {
+            "issued": 576,
+            "correct": 367,
+            "wrong": 117,
+            "uncheckable": 92,
+            "yield_all": 0.6371527777777778,
+            "agreement": 0.7582644628099173,
+            "coverage": 0.8476357267950964,
+            "stable_correct": 317,
+            "stable_yield": 0.5503472222222222,
+            "different_issued": 576,
+            "different_correct": 367,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5677083333333334,
+              0.7083333333333334
+            ]
+          },
+          "update": {
+            "issued": 576,
+            "correct": 368,
+            "wrong": 120,
+            "uncheckable": 88,
+            "yield_all": 0.6388888888888888,
+            "agreement": 0.7540983606557377,
+            "coverage": 0.8546409807355516,
+            "stable_correct": 318,
+            "stable_yield": 0.5520833333333334,
+            "different_issued": 576,
+            "different_correct": 368,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5642361111111112,
+              0.7083333333333334
+            ]
+          },
+          "prior": {
+            "issued": 576,
+            "correct": 334,
+            "wrong": 113,
+            "uncheckable": 129,
+            "yield_all": 0.5798611111111112,
+            "agreement": 0.7472035794183445,
+            "coverage": 0.7828371278458844,
+            "stable_correct": 288,
+            "stable_yield": 0.5,
+            "different_issued": 576,
+            "different_correct": 334,
+            "pairs_seen": 8,
+            "ci95": [
+              0.5104166666666666,
+              0.6458333333333334
+            ]
+          },
+          "dirichlet": {
+            "issued": 576,
+            "correct": 369,
+            "wrong": 117,
+            "uncheckable": 90,
+            "yield_all": 0.640625,
+            "agreement": 0.7592592592592593,
+            "coverage": 0.851138353765324,
+            "stable_correct": 319,
+            "stable_yield": 0.5538194444444444,
+            "different_issued": 576,
+            "different_correct": 369,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5659722222222222,
+              0.7118055555555556
+            ]
+          },
+          "corrected": {
+            "issued": 576,
+            "correct": 359,
+            "wrong": 122,
+            "uncheckable": 95,
+            "yield_all": 0.6232638888888888,
+            "agreement": 0.7463617463617463,
+            "coverage": 0.8423817863397548,
+            "stable_correct": 309,
+            "stable_yield": 0.5364583333333334,
+            "different_issued": 576,
+            "different_correct": 359,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5503472222222222,
+              0.6944444444444444
+            ]
+          },
+          "logit3": {
+            "issued": 576,
+            "correct": 357,
+            "wrong": 123,
+            "uncheckable": 96,
+            "yield_all": 0.6197916666666666,
+            "agreement": 0.74375,
+            "coverage": 0.840630472854641,
+            "stable_correct": 307,
+            "stable_yield": 0.5329861111111112,
+            "different_issued": 576,
+            "different_correct": 357,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5520833333333334,
+              0.6892361111111112
+            ]
+          },
+          "extra": {
+            "issued": 576,
+            "correct": 344,
+            "wrong": 149,
+            "uncheckable": 83,
+            "yield_all": 0.5972222222222222,
+            "agreement": 0.6977687626774848,
+            "coverage": 0.8633975481611208,
+            "stable_correct": 294,
+            "stable_yield": 0.5104166666666666,
+            "different_issued": 576,
+            "different_correct": 344,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5173611111111112,
+              0.671875
+            ]
+          },
+          "xgb": {
+            "issued": 576,
+            "correct": 361,
+            "wrong": 135,
+            "uncheckable": 80,
+            "yield_all": 0.6267361111111112,
+            "agreement": 0.7278225806451613,
+            "coverage": 0.8686514886164624,
+            "stable_correct": 305,
+            "stable_yield": 0.5295138888888888,
+            "different_issued": 576,
+            "different_correct": 361,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5538194444444444,
+              0.6979166666666666
+            ]
+          },
+          "joint": {
+            "issued": 576,
+            "correct": 365,
+            "wrong": 126,
+            "uncheckable": 85,
+            "yield_all": 0.6336805555555556,
+            "agreement": 0.7433808553971487,
+            "coverage": 0.8598949211908932,
+            "stable_correct": 310,
+            "stable_yield": 0.5381944444444444,
+            "different_issued": 576,
+            "different_correct": 365,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5659722222222222,
+              0.7013888888888888
+            ]
+          },
+          "v2": {
+            "issued": 576,
+            "correct": 362,
+            "wrong": 122,
+            "uncheckable": 92,
+            "yield_all": 0.6284722222222222,
+            "agreement": 0.7479338842975206,
+            "coverage": 0.8476357267950964,
+            "stable_correct": 312,
+            "stable_yield": 0.5416666666666666,
+            "different_issued": 576,
+            "different_correct": 362,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5590277777777778,
+              0.6944444444444444
+            ]
+          },
+          "median": {
+            "issued": 576,
+            "correct": 331,
+            "wrong": 129,
+            "uncheckable": 116,
+            "yield_all": 0.5746527777777778,
+            "agreement": 0.7195652173913043,
+            "coverage": 0.8056042031523643,
+            "stable_correct": 281,
+            "stable_yield": 0.4878472222222222,
+            "different_issued": 576,
+            "different_correct": 331,
+            "pairs_seen": 10,
+            "ci95": [
+              0.4878472222222222,
+              0.6614583333333334
+            ]
+          },
+          "weighted": {
+            "issued": 576,
+            "correct": 329,
+            "wrong": 122,
+            "uncheckable": 125,
+            "yield_all": 0.5711805555555556,
+            "agreement": 0.729490022172949,
+            "coverage": 0.7898423817863398,
+            "stable_correct": 283,
+            "stable_yield": 0.4913194444444444,
+            "different_issued": 576,
+            "different_correct": 329,
+            "pairs_seen": 10,
+            "ci95": [
+              0.4809027777777778,
+              0.6527777777777778
+            ]
+          },
+          "pooled": {
+            "issued": 576,
+            "correct": 333,
+            "wrong": 113,
+            "uncheckable": 130,
+            "yield_all": 0.578125,
+            "agreement": 0.7466367713004485,
+            "coverage": 0.7810858143607706,
+            "stable_correct": 288,
+            "stable_yield": 0.5,
+            "different_issued": 576,
+            "different_correct": 333,
+            "pairs_seen": 10,
+            "ci95": [
+              0.4861111111111111,
+              0.6666666666666666
+            ]
+          },
+          "z": {
+            "issued": 576,
+            "correct": 352,
+            "wrong": 120,
+            "uncheckable": 104,
+            "yield_all": 0.6111111111111112,
+            "agreement": 0.7457627118644068,
+            "coverage": 0.8266199649737302,
+            "stable_correct": 304,
+            "stable_yield": 0.5277777777777778,
+            "different_issued": 576,
+            "different_correct": 352,
+            "pairs_seen": 10,
+            "ci95": [
+              0.5190972222222222,
+              0.6944444444444444
+            ]
+          },
+          "cozi": {
+            "issued": 576,
+            "correct": 279,
+            "wrong": 191,
+            "uncheckable": 106,
+            "yield_all": 0.484375,
+            "agreement": 0.5936170212765958,
+            "coverage": 0.8231173380035026,
+            "stable_correct": 224,
+            "stable_yield": 0.3888888888888889,
+            "different_issued": 576,
+            "different_correct": 279,
+            "pairs_seen": 10,
+            "ci95": [
+              0.4427083333333333,
+              0.5277777777777778
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": -0.001736111111111111,
+            "ci95": [
+              -0.024305555555555556,
+              0.020833333333333332
+            ],
+            "better": 4,
+            "equal": 10,
+            "worse": 4,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.057291666666666664,
+            "ci95": [
+              0.022569444444444444,
+              0.08854166666666667
+            ],
+            "better": 13,
+            "equal": 3,
+            "worse": 2,
+            "p": 0.006591796875,
+            "holm_p": 0.085693359375
+          },
+          "dirichlet": {
+            "delta": -0.003472222222222222,
+            "ci95": [
+              -0.020833333333333332,
+              0.013888888888888888
+            ],
+            "better": 3,
+            "equal": 12,
+            "worse": 3,
+            "p": 0.84375,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": 0.013888888888888888,
+            "ci95": [
+              0.0,
+              0.029513888888888888
+            ],
+            "better": 7,
+            "equal": 8,
+            "worse": 3,
+            "p": 0.13671875,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.017361111111111112,
+            "ci95": [
+              -0.013888888888888888,
+              0.052083333333333336
+            ],
+            "better": 6,
+            "equal": 6,
+            "worse": 6,
+            "p": 0.3935546875,
+            "holm_p": 1.0
+          },
+          "extra": {
+            "delta": 0.03993055555555555,
+            "ci95": [
+              0.006944444444444444,
+              0.07465277777777778
+            ],
+            "better": 11,
+            "equal": 1,
+            "worse": 6,
+            "p": 0.049407958984375,
+            "holm_p": 0.444671630859375
+          },
+          "xgb": {
+            "delta": 0.010416666666666666,
+            "ci95": [
+              -0.012152777777777778,
+              0.03125
+            ],
+            "better": 9,
+            "equal": 3,
+            "worse": 6,
+            "p": 0.45947265625,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": 0.003472222222222222,
+            "ci95": [
+              -0.015625,
+              0.026041666666666668
+            ],
+            "better": 5,
+            "equal": 6,
+            "worse": 7,
+            "p": 0.87939453125,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": 0.008680555555555556,
+            "ci95": [
+              -0.012152777777777778,
+              0.027777777777777776
+            ],
+            "better": 6,
+            "equal": 9,
+            "worse": 3,
+            "p": 0.52734375,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.0625,
+            "ci95": [
+              0.022569444444444444,
+              0.10590277777777778
+            ],
+            "better": 11,
+            "equal": 3,
+            "worse": 4,
+            "p": 0.01275634765625,
+            "holm_p": 0.14031982421875
+          },
+          "weighted": {
+            "delta": 0.06597222222222222,
+            "ci95": [
+              0.024305555555555556,
+              0.1076388888888889
+            ],
+            "better": 13,
+            "equal": 1,
+            "worse": 4,
+            "p": 0.00994873046875,
+            "holm_p": 0.119384765625
+          },
+          "pooled": {
+            "delta": 0.059027777777777776,
+            "ci95": [
+              0.017361111111111112,
+              0.10243055555555555
+            ],
+            "better": 12,
+            "equal": 2,
+            "worse": 4,
+            "p": 0.021209716796875,
+            "holm_p": 0.21209716796875
+          },
+          "z": {
+            "delta": 0.026041666666666668,
+            "ci95": [
+              -0.013888888888888888,
+              0.06944444444444445
+            ],
+            "better": 9,
+            "equal": 3,
+            "worse": 6,
+            "p": 0.2884521484375,
+            "holm_p": 1.0
+          },
+          "cozi": {
+            "delta": 0.1527777777777778,
+            "ci95": [
+              0.10412326388888893,
+              0.2065972222222222
+            ],
+            "better": 17,
+            "equal": 0,
+            "worse": 1,
+            "p": 2.288818359375e-05,
+            "holm_p": 0.0003204345703125
+          }
+        }
+      },
+      "min4": {
+        "metrics": {
+          "direct": {
+            "issued": 576,
+            "correct": 452,
+            "wrong": 55,
+            "uncheckable": 69,
+            "yield_all": 0.7847222222222222,
+            "agreement": 0.8915187376725838,
+            "coverage": 0.6259259259259259,
+            "stable_correct": 423,
+            "stable_yield": 0.734375,
+            "different_issued": 328,
+            "different_correct": 243,
+            "pairs_seen": 12,
+            "ci95": [
+              0.7239583333333334,
+              0.8454861111111112
+            ]
+          },
+          "update": {
+            "issued": 576,
+            "correct": 451,
+            "wrong": 59,
+            "uncheckable": 66,
+            "yield_all": 0.7829861111111112,
+            "agreement": 0.884313725490196,
+            "coverage": 0.6296296296296297,
+            "stable_correct": 422,
+            "stable_yield": 0.7326388888888888,
+            "different_issued": 330,
+            "different_correct": 242,
+            "pairs_seen": 13,
+            "ci95": [
+              0.7170138888888888,
+              0.8472222222222222
+            ]
+          },
+          "prior": {
+            "issued": 576,
+            "correct": 429,
+            "wrong": 48,
+            "uncheckable": 99,
+            "yield_all": 0.7447916666666666,
+            "agreement": 0.89937106918239,
+            "coverage": 0.5888888888888889,
+            "stable_correct": 408,
+            "stable_yield": 0.7083333333333334,
+            "different_issued": 288,
+            "different_correct": 208,
+            "pairs_seen": 8,
+            "ci95": [
+              0.6736111111111112,
+              0.8125
+            ]
+          },
+          "dirichlet": {
+            "issued": 576,
+            "correct": 452,
+            "wrong": 60,
+            "uncheckable": 64,
+            "yield_all": 0.7847222222222222,
+            "agreement": 0.8828125,
+            "coverage": 0.6320987654320988,
+            "stable_correct": 424,
+            "stable_yield": 0.7361111111111112,
+            "different_issued": 332,
+            "different_correct": 244,
+            "pairs_seen": 14,
+            "ci95": [
+              0.71875,
+              0.8506944444444444
+            ]
+          },
+          "corrected": {
+            "issued": 576,
+            "correct": 452,
+            "wrong": 59,
+            "uncheckable": 65,
+            "yield_all": 0.7847222222222222,
+            "agreement": 0.8845401174168297,
+            "coverage": 0.6308641975308642,
+            "stable_correct": 420,
+            "stable_yield": 0.7291666666666666,
+            "different_issued": 330,
+            "different_correct": 243,
+            "pairs_seen": 13,
+            "ci95": [
+              0.7239583333333334,
+              0.8454861111111112
+            ]
+          },
+          "logit3": {
+            "issued": 576,
+            "correct": 438,
+            "wrong": 65,
+            "uncheckable": 73,
+            "yield_all": 0.7604166666666666,
+            "agreement": 0.8707753479125249,
+            "coverage": 0.6209876543209877,
+            "stable_correct": 405,
+            "stable_yield": 0.703125,
+            "different_issued": 333,
+            "different_correct": 228,
+            "pairs_seen": 14,
+            "ci95": [
+              0.703125,
+              0.8177083333333334
+            ]
+          },
+          "extra": {
+            "issued": 576,
+            "correct": 437,
+            "wrong": 82,
+            "uncheckable": 57,
+            "yield_all": 0.7586805555555556,
+            "agreement": 0.8420038535645472,
+            "coverage": 0.6407407407407407,
+            "stable_correct": 408,
+            "stable_yield": 0.7083333333333334,
+            "different_issued": 345,
+            "different_correct": 235,
+            "pairs_seen": 14,
+            "ci95": [
+              0.6822916666666666,
+              0.8298611111111112
+            ]
+          },
+          "xgb": {
+            "issued": 576,
+            "correct": 442,
+            "wrong": 72,
+            "uncheckable": 62,
+            "yield_all": 0.7673611111111112,
+            "agreement": 0.8599221789883269,
+            "coverage": 0.6345679012345679,
+            "stable_correct": 406,
+            "stable_yield": 0.7048611111111112,
+            "different_issued": 343,
+            "different_correct": 238,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7013888888888888,
+              0.828125
+            ]
+          },
+          "joint": {
+            "issued": 576,
+            "correct": 456,
+            "wrong": 63,
+            "uncheckable": 57,
+            "yield_all": 0.7916666666666666,
+            "agreement": 0.8786127167630058,
+            "coverage": 0.6407407407407407,
+            "stable_correct": 420,
+            "stable_yield": 0.7291666666666666,
+            "different_issued": 338,
+            "different_correct": 247,
+            "pairs_seen": 14,
+            "ci95": [
+              0.7309027777777778,
+              0.8489583333333334
+            ]
+          },
+          "v2": {
+            "issued": 576,
+            "correct": 448,
+            "wrong": 48,
+            "uncheckable": 80,
+            "yield_all": 0.7777777777777778,
+            "agreement": 0.9032258064516129,
+            "coverage": 0.6123456790123457,
+            "stable_correct": 419,
+            "stable_yield": 0.7274305555555556,
+            "different_issued": 322,
+            "different_correct": 238,
+            "pairs_seen": 12,
+            "ci95": [
+              0.7083333333333334,
+              0.84375
+            ]
+          },
+          "median": {
+            "issued": 576,
+            "correct": 368,
+            "wrong": 58,
+            "uncheckable": 150,
+            "yield_all": 0.6388888888888888,
+            "agreement": 0.863849765258216,
+            "coverage": 0.5259259259259259,
+            "stable_correct": 339,
+            "stable_yield": 0.5885416666666666,
+            "different_issued": 330,
+            "different_correct": 197,
+            "pairs_seen": 15,
+            "ci95": [
+              0.5659722222222222,
+              0.7135416666666666
+            ]
+          },
+          "weighted": {
+            "issued": 576,
+            "correct": 330,
+            "wrong": 65,
+            "uncheckable": 181,
+            "yield_all": 0.5729166666666666,
+            "agreement": 0.8354430379746836,
+            "coverage": 0.4876543209876543,
+            "stable_correct": 309,
+            "stable_yield": 0.5364583333333334,
+            "different_issued": 323,
+            "different_correct": 170,
+            "pairs_seen": 15,
+            "ci95": [
+              0.4947916666666667,
+              0.6510416666666666
+            ]
+          },
+          "pooled": {
+            "issued": 576,
+            "correct": 321,
+            "wrong": 41,
+            "uncheckable": 214,
+            "yield_all": 0.5572916666666666,
+            "agreement": 0.8867403314917127,
+            "coverage": 0.4469135802469136,
+            "stable_correct": 300,
+            "stable_yield": 0.5208333333333334,
+            "different_issued": 318,
+            "different_correct": 172,
+            "pairs_seen": 15,
+            "ci95": [
+              0.4565972222222222,
+              0.6579861111111112
+            ]
+          },
+          "z": {
+            "issued": 576,
+            "correct": 416,
+            "wrong": 57,
+            "uncheckable": 103,
+            "yield_all": 0.7222222222222222,
+            "agreement": 0.879492600422833,
+            "coverage": 0.5839506172839506,
+            "stable_correct": 391,
+            "stable_yield": 0.6788194444444444,
+            "different_issued": 302,
+            "different_correct": 205,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6475694444444444,
+              0.7899305555555556
+            ]
+          },
+          "cozi": {
+            "issued": 576,
+            "correct": 380,
+            "wrong": 101,
+            "uncheckable": 95,
+            "yield_all": 0.6597222222222222,
+            "agreement": 0.7900207900207901,
+            "coverage": 0.5938271604938271,
+            "stable_correct": 342,
+            "stable_yield": 0.59375,
+            "different_issued": 314,
+            "different_correct": 171,
+            "pairs_seen": 15,
+            "ci95": [
+              0.6128472222222222,
+              0.7065972222222222
+            ]
+          }
+        },
+        "contrasts": {
+          "update": {
+            "delta": 0.001736111111111111,
+            "ci95": [
+              -0.012152777777777778,
+              0.013888888888888888
+            ],
+            "better": 6,
+            "equal": 9,
+            "worse": 3,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "prior": {
+            "delta": 0.03993055555555555,
+            "ci95": [
+              0.006944444444444444,
+              0.078125
+            ],
+            "better": 10,
+            "equal": 4,
+            "worse": 4,
+            "p": 0.0611572265625,
+            "holm_p": 0.5504150390625
+          },
+          "dirichlet": {
+            "delta": 0.0,
+            "ci95": [
+              -0.013888888888888888,
+              0.012152777777777778
+            ],
+            "better": 5,
+            "equal": 10,
+            "worse": 3,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "corrected": {
+            "delta": 0.0,
+            "ci95": [
+              -0.010416666666666666,
+              0.010460069444443812
+            ],
+            "better": 3,
+            "equal": 11,
+            "worse": 4,
+            "p": 1.0,
+            "holm_p": 1.0
+          },
+          "logit3": {
+            "delta": 0.024305555555555556,
+            "ci95": [
+              -0.001736111111111111,
+              0.052083333333333336
+            ],
+            "better": 8,
+            "equal": 6,
+            "worse": 4,
+            "p": 0.12890625,
+            "holm_p": 0.90234375
+          },
+          "extra": {
+            "delta": 0.026041666666666668,
+            "ci95": [
+              0.0,
+              0.05381944444444445
+            ],
+            "better": 10,
+            "equal": 5,
+            "worse": 3,
+            "p": 0.112548828125,
+            "holm_p": 0.900390625
+          },
+          "xgb": {
+            "delta": 0.017361111111111112,
+            "ci95": [
+              -0.008680555555555556,
+              0.04513888888888889
+            ],
+            "better": 9,
+            "equal": 3,
+            "worse": 6,
+            "p": 0.27703857421875,
+            "holm_p": 1.0
+          },
+          "joint": {
+            "delta": -0.006944444444444444,
+            "ci95": [
+              -0.03298611111111111,
+              0.017361111111111112
+            ],
+            "better": 6,
+            "equal": 7,
+            "worse": 5,
+            "p": 0.7158203125,
+            "holm_p": 1.0
+          },
+          "v2": {
+            "delta": 0.006944444444444444,
+            "ci95": [
+              -0.013888888888888888,
+              0.034722222222222224
+            ],
+            "better": 3,
+            "equal": 9,
+            "worse": 6,
+            "p": 0.75,
+            "holm_p": 1.0
+          },
+          "median": {
+            "delta": 0.14583333333333334,
+            "ci95": [
+              0.09895833333333333,
+              0.19101562499999936
+            ],
+            "better": 15,
+            "equal": 2,
+            "worse": 1,
+            "p": 6.103515625e-05,
+            "holm_p": 0.00067138671875
+          },
+          "weighted": {
+            "delta": 0.21180555555555555,
+            "ci95": [
+              0.1597222222222222,
+              0.2673611111111111
+            ],
+            "better": 17,
+            "equal": 1,
+            "worse": 0,
+            "p": 1.52587890625e-05,
+            "holm_p": 0.000213623046875
+          },
+          "pooled": {
+            "delta": 0.22743055555555555,
+            "ci95": [
+              0.15625,
+              0.3003472222222222
+            ],
+            "better": 17,
+            "equal": 0,
+            "worse": 1,
+            "p": 3.814697265625e-05,
+            "holm_p": 0.00049591064453125
+          },
+          "z": {
+            "delta": 0.0625,
+            "ci95": [
+              0.027777777777777776,
+              0.09722222222222222
+            ],
+            "better": 15,
+            "equal": 0,
+            "worse": 3,
+            "p": 0.00383758544921875,
+            "holm_p": 0.0383758544921875
+          },
+          "cozi": {
+            "delta": 0.125,
+            "ci95": [
+              0.08506944444444445,
+              0.16493055555555555
+            ],
+            "better": 16,
+            "equal": 1,
+            "worse": 1,
+            "p": 4.57763671875e-05,
+            "holm_p": 0.00054931640625
+          }
+        }
+      }
+    }
+  }
+}

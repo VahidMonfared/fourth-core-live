@@ -1,0 +1,31 @@
+#challenge {background:var(--white); border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,2.4rem);margin:1.5rem 0 2rem;scroll-margin-top:1rem}
+#challenge h2{font:normal clamp(1.8rem,3.5vw,2.8rem)/1.1 var(--serif);margin:.55rem 0 .85rem}
+#challenge p{font-size:.93rem;line-height:1.55;color:var(--sub);max-width:98ch;margin:.65rem 0}
+#challenge .links{margin-top:1rem;gap:1.2rem;flex-wrap:wrap}
+.ch-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1.25rem 0}
+.ch-controls label{color:var(--teal);font-size:.78rem;font-weight:650}
+.ch-controls select{display:block;width:100%;margin-top:.35rem;font-size:.92rem;min-height:2.6rem}
+.ch-hero{display:grid;grid-template-columns:1fr 2fr;background:var(--midnight);color:var(--white);border-radius:.7rem;gap:1.6rem;align-items:center;padding:1.25rem 1.6rem}
+.ch-hero strong{display:block;font:normal clamp(2.7rem,5vw,4.2rem)/1 var(--serif);margin-bottom:.5rem;color:#a6ecda;letter-spacing:-.045em}
+.ch-hero span{display:block;font-size:.82rem}
+#challenge .ch-hero p{margin:.3rem 0 0;color:#d2e7e4}
+#ch-key{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.2rem 0 .55rem;font-size:.78rem;color:var(--sub)}
+#ch-key span:before{content:"";display:inline-block;width:.72rem;height:.72rem;margin-right:.4rem;border-radius:.16rem}
+#ch-key span:first-child:before,.ch-correct{background:var(--teal)}
+#ch-key span:nth-child(2):before,.ch-wrong{background:#c25736}
+#ch-key span:last-child:before,.ch-uncheckable{background:repeating-linear-gradient(125deg,#c5d0ce 0px 3px,#dae1dc 3px 6px)}
+.ch-row{display:grid;grid-template-columns:11rem 1fr 4rem 10.5rem;gap:1rem;align-items:center;padding:.34rem .58rem;font-size:.84rem;border-bottom:1px solid #e7eae6}
+.ch-row b,.ch-values{text-align:right;font-variant-numeric:tabular-nums}
+.ch-values{font:.8rem var(--mono);color:var(--sub)}
+.ch-row.direct{background:var(--sea);font-weight:650}
+.ch-row.update{background:#f5efdf;font-weight:650}
+.ch-bar{height:.87rem;display:flex;border-radius:.18rem;overflow:hidden}
+#challenge details{margin:.9rem 0}
+#challenge summary{color:var(--teal);font-weight:600;cursor:pointer}
+@media(max-width:800px){
+ .ch-controls,.ch-hero{grid-template-columns:1fr;gap:.8rem}
+ .ch-row{grid-template-columns:1fr auto;gap:.28rem .5rem;padding:.5rem;font-size:.79rem}
+ .ch-row b{grid-row:1;grid-column:2}
+ .ch-values{font-size:.7rem}
+ .ch-hero{padding:1rem}
+}

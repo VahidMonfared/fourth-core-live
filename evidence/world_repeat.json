@@ -1,0 +1,12 @@
+{
+  "input": "Cached spatial graph statistics and prepared study tables, same machine",
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "peak_torch_mib": 34.05126953125,
+  "seconds": 134.5,
+  "sha256_lf": {
+    "world.json": "d8cfc13c8fc0dd4b0e191fcaf89ba54892cb2c2bbbc03528a08209cbfbcdc8e5",
+    "world_table.csv": "c833b1a29374b827bec6fa060da65ef8ab18c213605341eb8b5689eaeb211851",
+    "world_limits.json": "02b00ac9973087419193bcb3a3147316f9332d55ccece06a512be727ea8a6931"
+  }
+}

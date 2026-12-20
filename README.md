@@ -4,6 +4,12 @@
 
 Can a cell neighborhood pattern seen in three regions of a tumor be verified in a fourth? Explore 251,028 cells in 140 colorectal tissue cores. This research demonstration uses public annotated coordinates. It measures spatial proximity. It cannot diagnose disease, establish signaling or predict treatment response.
 
+## [Compare 15 methods in three studies](https://vahidmonfared.github.io/fourth-core-live/?case=challenge)
+
+The common panel covers 1,014,499 cells in 360 regions from 90 people. On the new PUCH melanoma study, the three-state model returned 452 correct forecasts in 576 slots, versus 451 for the simple update. The difference is inconclusive. The highest observed count was 456. [Analysis and limits](evidence/world_results.md) · [All 135 rows](evidence/world_table.csv) · [Scope detection](evidence/agent_holdout.md) · [Separate phenotype comparison](evidence/phenotype_world.md)
+
+Ask **How did the models perform on PUCH?** or **PUCH different types only**. Open **Explore all 15 methods**, switch cohorts and expand **Try the 45-count model** to change visible observations and recompute a shortlist. This calculator demonstrates the transparent counts-only alternative. Its editable example is in-sample.
+
 ## Try a two-minute audit
 
 Jump to [a sign reversal](https://vahidmonfared.github.io/fourth-core-live/?case=reversal), [a failed forecast](https://vahidmonfared.github.io/fourth-core-live/?case=miss), [the shortlist](https://vahidmonfared.github.io/fourth-core-live/?case=rank), [the budget experiment](https://vahidmonfared.github.io/fourth-core-live/?case=budget) or [external evidence](https://vahidmonfared.github.io/fourth-core-live/?case=transfer).
@@ -43,5 +49,7 @@ Additional checks include [keeping every original call](evidence/preserve.md), [
 Clone or download this public repository. In its root run `python -m http.server 8080 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:8080/). Use a current browser with JavaScript, Web Crypto and WebAssembly. HTTPS or localhost is required. Training and raw image files are outside this static demo.
 
 ## Data attribution
+
+Xiao et al., [melanoma imaging mass cytometry](https://doi.org/10.1038/s43856-022-00197-2), [PUCH study data](https://doi.org/10.5281/zenodo.6838169) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We adapted the cell labels and selected four fields per eligible person. Only aggregate PUCH results are served.
 
 Schürch et al., [Mendeley Data v1](https://doi.org/10.17632/mpjzbtfgfr.1), [Cell](https://doi.org/10.1016/j.cell.2020.07.005). The adapted coordinates, grouped labels and computed summaries exclude debris and use study aliases. Greenwald, Nederlof et al., [TONIC v1](https://doi.org/10.5281/zenodo.14112853). The external summaries aggregate harmonized labels across selected primary tumor fields. Both releases use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This independent demonstration has no institutional endorsement.

@@ -7,10 +7,15 @@
   <meta name="referrer" content="no-referrer">
   <title>Fourth Core · Spatial evidence agent</title>
   <link rel="stylesheet" href="./style.css?v=cb0ff949fc">
+  <link rel="stylesheet" href="./challenge.css?v=cdae043160">
+  <link rel="stylesheet" href="./pocket.css?v=6ef1a1424a">
   <script defer src="./browser-study.js?v=b6206da9e7"></script>
   <script defer src="./router.js?v=32d620deed"></script>
-  <script defer src="./browser-agent.js?v=78ffdd3481"></script>
-  <script src="./app.js?v=d682e91ca6" defer></script>
+  <script defer src="./scope.js?v=94115fae58"></script>
+  <script defer src="./challenge.js?v=a999baca61"></script>
+  <script defer src="./pocket.js?v=b38f5b5a94"></script>
+  <script defer src="./browser-agent.js?v=8568a0eaff"></script>
+  <script src="./app.js?v=6ae685f5bb" defer></script>
 </head>
 <body>
   <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -159,6 +164,25 @@
         </div>
       </div>
       <dl id="metrics"></dl>
+      <section id="challenge" hidden aria-labelledby="challenge-title">
+        <div class="eyebrow">Cross-study benchmark · 90 people · 360 regions · 1,014,499 cells</div>
+        <h2 id="challenge-title">Which eight forecasts deserve review?</h2>
+        <p>Three visible regions, one unseen. Each method chooses eight signs of cell proximity per field. A wrong sign and an unverifiable forecast each cost one slot. All models trained on colorectal data. Only PUCH was new when this comparison was fixed.</p>
+        <div class="ch-controls">
+          <label>Study<select id="ch-data"><option value="puch">Melanoma · PUCH · IMC</option><option value="tonic">Breast · TONIC · MIBI</option><option value="crc">Colorectal · CODEX</option></select></label>
+          <label>Eligible pairs<select id="ch-rule"><option value="all">All 15 common pairs</option><option value="min4">At least 4 different-type pairs</option><option value="different">Different types only · 10 pairs</option></select></label>
+        </div>
+        <div id="ch-score" aria-live="polite"></div>
+        <div id="pocket"></div>
+        <div id="ch-key"><span>Correct</span><span>Wrong</span><span>Uncheckable</span></div>
+        <div id="ch-rows"></div>
+        <p id="ch-note"></p>
+        <details><summary>How should I read this comparison?</summary>
+          <p>Rows are sorted by correct calls. The preselected three-state model and simple update are highlighted. Intervals resample whole people 10,000 times. Different-type constraints and a second, local background are secondary tests. The local check credits correct signs that remain verifiable in the same direction within a tile-conditioned reference.</p>
+          <p>All studies share five cell classes. Macrophages lack a direct match in PUCH. V2 keeps its original input layout with that class absent in PUCH. COZIpy and the other spatial statistics are adapted for forecasting here. The comparison does not establish a global ranking or clinical utility.</p>
+        </details>
+        <div class="links"><a href="evidence/world_table.csv" download>All 135 results ↓</a><a href="evidence/world.png" target="_blank" rel="noopener">Full figure ↗</a><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/world_results.md" target="_blank" rel="noopener">Methods &amp; limitations ↗</a></div>
+      </section>
       <section id="capacity" hidden>
         <div class="eyebrow">Interactive replay · Colorectal tissue</div>
         <h2>What would you spend a review slot on?</h2>
@@ -185,7 +209,7 @@
           <div class="links"><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/transfer_upgrade.md" target="_blank" rel="noopener">Read the transfer analysis ↗</a></div>
         </details>
         <details><summary>How reliable is the question router?</summary>
-          <p>The router chose the intended tool family for 81 of 100 separately authored test questions. It misrouted three of 20 unsupported questions to study tools. This internal test measures routing only. The optional language model selects a follow-up check after routing. Its suggestions have no independent accuracy rating.</p>
+          <p>The router chose the intended tool family on 81 of 100 internal prompts. In a separate test of whether to refuse a request, adding the scope check improved decisions from 25 to 38 of 48. Three unsupported requests still passed and seven allowed questions were refused. Neither test rates the optional language model or answer quality.</p>
           <div class="links"><a href="evidence/routing.json" target="_blank" rel="noopener">Review the test results ↗</a><a href="evidence/external.json" target="_blank" rel="noopener">TONIC results ↗</a></div>
         </details>
         <details><summary>Can the analysis be reproduced?</summary>

@@ -1,0 +1,152 @@
+{
+  "crc": {
+    "all": {
+      "fields_by_max_correct": [
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        2,
+        5,
+        127
+      ],
+      "max_correct": 1083,
+      "structural_loss": 37,
+      "short_fields": 13
+    },
+    "min4": {
+      "fields_by_max_correct": [
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        2,
+        5,
+        127
+      ],
+      "max_correct": 1083,
+      "structural_loss": 37,
+      "short_fields": 13
+    },
+    "different": {
+      "fields_by_max_correct": [
+        0,
+        2,
+        1,
+        2,
+        2,
+        6,
+        15,
+        14,
+        98
+      ],
+      "max_correct": 1020,
+      "structural_loss": 100,
+      "short_fields": 42
+    }
+  },
+  "tonic": {
+    "all": {
+      "fields_by_max_correct": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        3,
+        13,
+        126
+      ],
+      "max_correct": 1143,
+      "structural_loss": 41,
+      "short_fields": 22
+    },
+    "min4": {
+      "fields_by_max_correct": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        3,
+        13,
+        126
+      ],
+      "max_correct": 1143,
+      "structural_loss": 41,
+      "short_fields": 22
+    },
+    "different": {
+      "fields_by_max_correct": [
+        0,
+        0,
+        2,
+        4,
+        3,
+        13,
+        5,
+        25,
+        96
+      ],
+      "max_correct": 1066,
+      "structural_loss": 118,
+      "short_fields": 52
+    }
+  },
+  "puch": {
+    "all": {
+      "fields_by_max_correct": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        5,
+        63
+      ],
+      "max_correct": 557,
+      "structural_loss": 19,
+      "short_fields": 9
+    },
+    "min4": {
+      "fields_by_max_correct": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        5,
+        63
+      ],
+      "max_correct": 557,
+      "structural_loss": 19,
+      "short_fields": 9
+    },
+    "different": {
+      "fields_by_max_correct": [
+        0,
+        1,
+        0,
+        3,
+        0,
+        6,
+        7,
+        13,
+        42
+      ],
+      "max_correct": 509,
+      "structural_loss": 67,
+      "short_fields": 30
+    }
+  }
+}

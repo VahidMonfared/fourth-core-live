@@ -12,6 +12,7 @@ const questions = {
   budget: "Compare model yield at a fixed budget",
   external:"Does this rule transfer to the TONIC breast cancer cohort?",
   stack:"How does the nested ensemble handle the cost of errors?",
+  world:"How did the models perform on PUCH?",
   grid:"What changes under a local background?",
   features:"Which features drove this estimate?",
   neuron:"What happened when neurons were switched off?",
@@ -23,6 +24,7 @@ const intents = {
   audit: "Spatial audit", compare: "Model comparison", explain: "Decision tree",
   sources: "Provenance", refuse: "Outside scope", rank: "Pair ranking", budget: "Fixed budget",
   external:"External test", stack:"V2 ensemble", grid:"Local check", features:"Features",
+  world:"Three studies",
   support:"Link counts", phenotype:"Sampling", neuron:"Ablation", runtime:"Hardware"
 };
 const historyList = [];
@@ -640,6 +642,7 @@ function renderAnswer(entry) {
   }));
   $("provenance").hidden = !trace.length;
   $("agent-links").replaceChildren(exportLink(entry), button("Study figures", () => showTab("study")));
+  if(topic==="world") $("agent-links").prepend(button("Explore all 15 methods",()=>openChallenge(data.panel)));
   renderReview();
 }
 
@@ -701,7 +704,16 @@ function renderCapacity() {
   const first=rows[0], second=rows[1];
   $("cost-story").textContent="At this budget, increasing the cost of errors in V2 yields "+change(second[2],first[2])+" wrong calls and "+change(second[3],first[3])+" uncheckable calls. The forecasts stay fixed. Only the priority order changes.";
 }
+function openChallenge(panel){
+  showTab("study");
+  if(panel) FourthChallenge.select(panel);
+  $("challenge").scrollIntoView({block:"start"});
+}
 function renderStudy() {
+  if(publicLab) {
+    FourthChallenge.mount(publicLab.world());
+    FourthPocket.mount($("pocket"));
+  }
   if(publicLab){$("capacity").hidden=false;renderCapacity();}
   const total = catalog.patients.reduce((sum, p) => sum + p.cores.length, 0);
   $("cohort").textContent = [fmt(catalog.patients.length) + " patients", fmt(total) + " tissue cores",
@@ -804,7 +816,7 @@ function wireEvents() {
       $("question").value="P18, B cells and CD8, hold out 35_A. Check the local background.";
       $("question").focus();
     });
-    for(const key of ["external","stack","features","neuron","support","grid","phenotype","runtime"]){
+    for(const key of ["world","external","stack","features","neuron","support","grid","phenotype","runtime"]){
       const item=element("button","",intents[key]);item.type="button";item.dataset.intent=key;
       $("prompts").append(item);
     }
@@ -882,7 +894,9 @@ async function init() {
     renderStudy();
     $("workspace").hidden = false;
     await ask(example==="reversal"?questions.grid:example==="rank"?questions.rank:questions.audit, true);
-    if (example==="transfer") {
+    if (example==="challenge") {
+      openChallenge();
+    } else if (example==="transfer") {
       showTab("study");
       $("validation").scrollIntoView({block:"start"});
     } else if (example==="budget") {
