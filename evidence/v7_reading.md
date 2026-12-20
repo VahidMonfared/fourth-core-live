@@ -125,6 +125,8 @@ The [selection plan](v7_reading_plan.md) and [development protocol](v6_gpu_dev_p
 
 Run `python -B tests/v7_read_checks.py` in the private source package to verify selection, enumerate all 16 vote states, replay the vote and cascade, and check the reported metrics. An exact item-level replay also requires the original sealed reader streams, development data and official key. With those inputs, run `python -B scripts/v7_read_fit.py` and `python -B scripts/v7_read_score.py` in the original environment. A fresh hardware run changes the timing hashes. Use a separate clean checkout with the frozen protocol, new measurement streams and no existing output seals for that experiment. Use `--save` on the scorer only for a new result.
 
+Repeating the full single-thread fit on the original six measurement streams reproduced both the development and prediction files byte for byte. This checks the downstream fit on fixed reader outputs. A second GPU generation run could still change reader outputs or timing.
+
 | SHA-256 seal | Value |
 |---|---|
 | lock | `5ef739a47fb984a11714e345d875c29322a4429b7217ec15366e68d33fc9b50f` |
