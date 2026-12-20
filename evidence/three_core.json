@@ -1,0 +1,318 @@
+{
+  "exploratory": true,
+  "source_sha256": "416cc3926a7a900ce3b22a33be699535ca35ae85fca4585a8ba5dad6d7f3c677",
+  "bootstrap_people": 35,
+  "resamples": 5000,
+  "seed": 184287,
+  "exact_parity": {
+    "four_predictions": 175,
+    "two_predictions": 1050,
+    "max_difference": 0
+  },
+  "four": {
+    "models": {
+      "B_only": {
+        "roc_auc": 0.7450980392156863,
+        "roc_auc_ci95": [
+          0.5522058823529412,
+          0.9084967320261438
+        ],
+        "balanced_accuracy": 0.7957516339869282,
+        "brier": 0.21755823264694746
+      },
+      "composition": {
+        "roc_auc": 0.9313725490196079,
+        "roc_auc_ci95": [
+          0.8333333333333334,
+          0.9934640522875817
+        ],
+        "balanced_accuracy": 0.8562091503267973,
+        "brier": 0.11294679267993209
+      },
+      "composition_trees": {
+        "roc_auc": 0.8856209150326797,
+        "roc_auc_ci95": [
+          0.7450980392156863,
+          0.9836601307189542
+        ],
+        "balanced_accuracy": 0.826797385620915,
+        "brier": 0.16463623612272735
+      },
+      "contacts": {
+        "roc_auc": 0.8921568627450981,
+        "roc_auc_ci95": [
+          0.7679738562091504,
+          0.9738562091503268
+        ],
+        "balanced_accuracy": 0.7712418300653594,
+        "brier": 0.13938425134356225
+      },
+      "combined": {
+        "roc_auc": 0.9477124183006536,
+        "roc_auc_ci95": [
+          0.8529411764705882,
+          1.0
+        ],
+        "balanced_accuracy": 0.8839869281045751,
+        "brier": 0.10182021121331764
+      }
+    },
+    "combined_minus_composition": {
+      "roc_auc_delta": 0.016339869281045694,
+      "ci95": [
+        -0.019607843137254943,
+        0.06535947712418311
+      ]
+    }
+  },
+  "two": {
+    "models": {
+      "B_only": {
+        "roc_auc": 0.6506899055918665,
+        "roc_auc_ci95": [
+          0.49499364560639075,
+          0.791031227305737
+        ],
+        "balanced_accuracy": 0.667483660130719,
+        "brier": 0.2238278830396185,
+        "patients_with_discordant_subsets": 19,
+        "discordant_fraction": 0.5428571428571428
+      },
+      "composition": {
+        "roc_auc": 0.8450435729847495,
+        "roc_auc_ci95": [
+          0.7498116376180101,
+          0.921207788671024
+        ],
+        "balanced_accuracy": 0.7519063180827887,
+        "brier": 0.1758865056787457,
+        "patients_with_discordant_subsets": 19,
+        "discordant_fraction": 0.5428571428571428
+      },
+      "composition_trees": {
+        "roc_auc": 0.7839506172839505,
+        "roc_auc_ci95": [
+          0.6642111474219315,
+          0.8838984204793028
+        ],
+        "balanced_accuracy": 0.6979847494553377,
+        "brier": 0.20419019891215914,
+        "patients_with_discordant_subsets": 19,
+        "discordant_fraction": 0.5428571428571428
+      },
+      "contacts": {
+        "roc_auc": 0.7588053740014524,
+        "roc_auc_ci95": [
+          0.6596677559912855,
+          0.8447735112563544
+        ],
+        "balanced_accuracy": 0.6658496732026145,
+        "brier": 0.21494348217517026,
+        "patients_with_discordant_subsets": 22,
+        "discordant_fraction": 0.6285714285714286
+      },
+      "combined": {
+        "roc_auc": 0.8402323892519971,
+        "roc_auc_ci95": [
+          0.7474537037037037,
+          0.9137618010167029
+        ],
+        "balanced_accuracy": 0.7709694989106755,
+        "brier": 0.17488911479935054,
+        "patients_with_discordant_subsets": 13,
+        "discordant_fraction": 0.37142857142857144
+      }
+    },
+    "combined_minus_composition": {
+      "roc_auc_delta": -0.0048111837327524665,
+      "ci95": [
+        -0.05619326434277419,
+        0.044117647058823484
+      ]
+    }
+  },
+  "three": {
+    "models": {
+      "B_only": {
+        "roc_auc": 0.7095588235294118,
+        "roc_auc_ci95": [
+          0.5375765931372549,
+          0.8553921568627451
+        ],
+        "balanced_accuracy": 0.7181372549019608,
+        "brier": 0.21965309615731726,
+        "patients_with_discordant_subsets": 15,
+        "discordant_fraction": 0.42857142857142855
+      },
+      "composition": {
+        "roc_auc": 0.8952205882352942,
+        "roc_auc_ci95": [
+          0.7922743055555556,
+          0.970394199346405
+        ],
+        "balanced_accuracy": 0.8333333333333333,
+        "brier": 0.13078730888843118,
+        "patients_with_discordant_subsets": 11,
+        "discordant_fraction": 0.3142857142857143
+      },
+      "composition_trees": {
+        "roc_auc": 0.8390522875816994,
+        "roc_auc_ci95": [
+          0.7021956699346404,
+          0.9419985702614379
+        ],
+        "balanced_accuracy": 0.7830882352941176,
+        "brier": 0.17822954923616535,
+        "patients_with_discordant_subsets": 12,
+        "discordant_fraction": 0.34285714285714286
+      },
+      "contacts": {
+        "roc_auc": 0.8390522875816994,
+        "roc_auc_ci95": [
+          0.7361060049019609,
+          0.9195312499999999
+        ],
+        "balanced_accuracy": 0.7622549019607843,
+        "brier": 0.16557316759691573,
+        "patients_with_discordant_subsets": 17,
+        "discordant_fraction": 0.4857142857142857
+      },
+      "combined": {
+        "roc_auc": 0.9044117647058824,
+        "roc_auc_ci95": [
+          0.8133067810457516,
+          0.9695669934640523
+        ],
+        "balanced_accuracy": 0.8398692810457516,
+        "brier": 0.12667933829308783,
+        "patients_with_discordant_subsets": 9,
+        "discordant_fraction": 0.2571428571428571
+      }
+    },
+    "combined_minus_composition": {
+      "roc_auc_delta": 0.009191176470588203,
+      "ci95": [
+        -0.03064236111111111,
+        0.0553513071895424
+      ]
+    }
+  },
+  "comparisons": {
+    "three_minus_two": {
+      "auc_delta": 0.0641793754538853,
+      "ci95": [
+        0.042548338779956354,
+        0.09161673928830794
+      ]
+    },
+    "three_minus_four": {
+      "auc_delta": -0.0433006535947712,
+      "ci95": [
+        -0.07885008169934646,
+        -0.01572712418300648
+      ]
+    }
+  },
+  "changes": {
+    "B_only": {
+      "two": {
+        "patients_any_change": 19,
+        "changed_subsets": 45,
+        "changed_from_correct": 36,
+        "changed_from_wrong": 9,
+        "changes_in_CLR": 12,
+        "changes_in_DII": 7,
+        "mean_abs_score_shift": 0.04918246084868464
+      },
+      "three": {
+        "patients_any_change": 15,
+        "changed_subsets": 19,
+        "changed_from_correct": 15,
+        "changed_from_wrong": 4,
+        "changes_in_CLR": 10,
+        "changes_in_DII": 5,
+        "mean_abs_score_shift": 0.02844586113313623
+      }
+    },
+    "composition": {
+      "two": {
+        "patients_any_change": 19,
+        "changed_subsets": 39,
+        "changed_from_correct": 30,
+        "changed_from_wrong": 9,
+        "changes_in_CLR": 14,
+        "changes_in_DII": 5,
+        "mean_abs_score_shift": 0.1689277581386407
+      },
+      "three": {
+        "patients_any_change": 11,
+        "changed_subsets": 13,
+        "changed_from_correct": 8,
+        "changed_from_wrong": 5,
+        "changes_in_CLR": 8,
+        "changes_in_DII": 3,
+        "mean_abs_score_shift": 0.08397054605366538
+      }
+    },
+    "composition_trees": {
+      "two": {
+        "patients_any_change": 19,
+        "changed_subsets": 46,
+        "changed_from_correct": 36,
+        "changed_from_wrong": 10,
+        "changes_in_CLR": 15,
+        "changes_in_DII": 4,
+        "mean_abs_score_shift": 0.10686997965724965
+      },
+      "three": {
+        "patients_any_change": 12,
+        "changed_subsets": 16,
+        "changed_from_correct": 11,
+        "changed_from_wrong": 5,
+        "changes_in_CLR": 9,
+        "changes_in_DII": 3,
+        "mean_abs_score_shift": 0.05607130592472293
+      }
+    },
+    "contacts": {
+      "two": {
+        "patients_any_change": 22,
+        "changed_subsets": 57,
+        "changed_from_correct": 39,
+        "changed_from_wrong": 18,
+        "changes_in_CLR": 13,
+        "changes_in_DII": 9,
+        "mean_abs_score_shift": 0.18134322107239761
+      },
+      "three": {
+        "patients_any_change": 17,
+        "changed_subsets": 23,
+        "changed_from_correct": 12,
+        "changed_from_wrong": 11,
+        "changes_in_CLR": 10,
+        "changes_in_DII": 7,
+        "mean_abs_score_shift": 0.09644411617844159
+      }
+    },
+    "combined": {
+      "two": {
+        "patients_any_change": 13,
+        "changed_subsets": 31,
+        "changed_from_correct": 27,
+        "changed_from_wrong": 4,
+        "changes_in_CLR": 10,
+        "changes_in_DII": 3,
+        "mean_abs_score_shift": 0.1719047812298372
+      },
+      "three": {
+        "patients_any_change": 9,
+        "changed_subsets": 12,
+        "changed_from_correct": 9,
+        "changed_from_wrong": 3,
+        "changes_in_CLR": 7,
+        "changes_in_DII": 2,
+        "mean_abs_score_shift": 0.09247182526441067
+      }
+    }
+  }
+}

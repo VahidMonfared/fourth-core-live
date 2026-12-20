@@ -34,6 +34,8 @@ On TONIC the [exploratory transfer of the ensemble](evidence/transfer_upgrade.md
 
 ## Local copy of this web demo
 
+Additional checks include [keeping every original call](evidence/preserve.md), [a supplemental review candidate](https://vahidmonfared.github.io/fourth-core-live/?case=extra), [removing one sample](evidence/three_core.md) and [testing graph throughput across CPU threads](evidence/scaling.md).
+
 Clone or download this public repository. In its root run `python -m http.server 8080 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:8080/). Use a current browser with JavaScript, Web Crypto and WebAssembly. HTTPS or localhost is required. Training and raw image files are outside this static demo.
 
 ## Data attribution

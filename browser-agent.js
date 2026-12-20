@@ -19,10 +19,14 @@ async function get(file) {
 async function catalog(){
   [study,model,v2,tonic,routing]=await Promise.all([FourthStudy.catalog(),get("intent-model.json"),get("replay.json"),get("evidence/external.json"),get("evidence/routing.json")]);
   study.edge=true;
+  study.examples.push({title:"Extra review candidate",patient:"P01",pair:"CD4_CD8",hidden:"1_B"});
   study.figures.unshift(
     {title:"Does the rule travel?",url:"evidence/external.png",detail:"Independent TONIC transfer · 37 donors with primary breast tumor imaging. Agreement is conditional on which forecasts can be verified. The 69 uncheckable reports still count against yield."},
     {title:"What changes when a wrong call costs more?",url:"evidence/upgrade.png",detail:"A nested ensemble on the original 35 patients. At eight slots, prioritizing fewer errors reduced mistakes from 110 to 89 and increased uncheckable requests from 100 to 122. Simple pair models remain competitive."}
   );
+  study.figures.splice(2,0,
+    {title:"Can one region tip a prediction?",url:"evidence/three_core.png",detail:"Omitting a single region changed the predicted immune phenotype in 9 of 35 people. Recalculating all 1,225 earlier two- and four-core scores produced exactly the same values."},
+    {title:"How fast can we rebuild the graphs?",url:"evidence/scaling.png",detail:"60 timed batches, 8 to 140 real regions, one to four CPU threads. All 796,950 numeric checks matched. This measures warm graph computation on a single laptop."});
   study.sources.push({title:"Greenwald, Nederlof et al. · TONIC, archived data v1",url:tonic.archive},
     {title:"Study methods, reproducibility and code",url:repo},
     {title:"SmolLM2 · open model card",url:"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct"});
@@ -89,9 +93,20 @@ async function ask(request,preset,progress,preview) {
     if(topic==="external" && /eight|slots|budget|rank|ensemble|v2|ظرفیت|بودجه/i.test(request.question)) data.answer=transferBudget()+"\n\n"+data.answer;
     data.trace[1]={tool:about[topic],detail:topic==="stack"?"Archived nested patient-excluded scores.":"Aggregate only · independent TONIC archive · 5,000 donor resamples."};
   }
+  if(topic==="phenotype"){
+    data.answer+="\n\nWith three cores, AUROC was "+v2.three.roc_auc.toFixed(3)+". Omitting one region could change the classification of 9 of 35 people.";
+  }
+  if(topic==="runtime"){
+    const [one,,four]=v2.scaling;
+    data.answer+="\n\nSeparate graph benchmark · 251,028 cells. One CPU thread took "+one.median_s.toFixed(3)+" s and four took "+four.median_s.toFixed(3)+" s (medians of five warm runs). Peak sampled process memory with four threads was "+four.max_sampled_mib.toFixed(1)+" MiB. Training and network time excluded.";
+  }
   if(data.audit) {
     const [probability,qc,joint,rank8,averse]=v2.folds[request.hidden][request.pair];
     data.audit.second.v2={probability,qc,joint,rank8,averse};
+    if(data.audit.decision==="defer" && qc>=.80 && Math.max(probability,1-probability)>=.80){
+      data.audit.supplemental={direction:probability>=.5?"enriched":"depleted",qc,confidence:Math.max(probability,1-probability)};
+      data.trace.splice(-1,0,{tool:"Flag for additional review",detail:"Both V2 estimates reached 80%. The original deferral stands."});
+    }
     data.trace.splice(-1,0,{tool:"Replay the nested ensemble",detail:"Archived with "+request.patient+" excluded. Review priority "+rank8+"/21, or "+averse+"/21 with a higher error penalty."});
   }
   if(request.use_llm && topic!=="refuse"){

@@ -1,0 +1,7 @@
+# Can an extra review queue preserve every existing report?
+
+Exploratory follow-up after the main results from both datasets were known. This record precedes calculation of these combined queues. It is not independent confirmation.
+
+Keep all original gate reports and their directions exactly, including their errors. No new model or tuning. Among the deferred questions, offer a separate human-review queue only when the previously fitted ensemble predicts high checkability q and high sign confidence c. The extra proposals follow the ensemble. Evaluate matched thresholds of 0.80 (primary, mirroring the original fusion cutoff) and 0.90 (sensitivity) with no top-eight cap. An extra proposal does not override a gate deferral in the original output.
+
+For both CRC patient-excluded predictions and frozen CRC-to-TONIC transfer, tabulate all extra slots, correct, wrong, uncheckable, directional agreement among the checked and coverage of all scorable cases. Include the same-number-of-extra-slots comparison per hidden region using the highest absolute visible median sign statistic on deferred pairs only. Resolve ties by original pair order. Also compare the same rule using updated pair rates instead of the ensemble, with their own counts. Preserve all outcomes, including worse ones. Estimate paired 95% intervals over 5,000 whole-person resamples of fixed predictions. Do not tune or combine cohorts. Extra reviews consume extra capacity.

@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="./style.css?v=cb0ff949fc">
   <script defer src="./browser-study.js?v=b6206da9e7"></script>
   <script defer src="./router.js?v=32d620deed"></script>
-  <script defer src="./browser-agent.js?v=8eeea4d628"></script>
-  <script src="./app.js?v=09e6951bd2" defer></script>
+  <script defer src="./browser-agent.js?v=78ffdd3481"></script>
+  <script src="./app.js?v=d682e91ca6" defer></script>
 </head>
 <body>
   <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -176,6 +176,10 @@
         <div class="e-totals"><p><strong>1,358</strong> correct</p><p><strong>103</strong> wrong</p><p><strong>69</strong> uncheckable</p></div>
         <div class="ribbon" aria-hidden="true"></div>
         <p>Among 1,530 reports in an independent archive, 88.76% were correct and verifiable. Agreement was 92.95% among scorable reports, covering 58.70% of eligible tasks. This test measures spatial replication in a selected sample of 37 donors.</p>
+        <details><summary>What if every original report must stay?</summary>
+          <p>We kept every decision and flagged additional deferred cases for review when both estimates reached 80%. In TONIC this added 106 correct, 8 wrong and 21 uncheckable calls. Coverage rose to 63.28%. Agreement stayed near 92.95%, while correct yield per issued slot fell from 88.76% to 87.93%. All 135 extra reviews cost time.</p>
+          <div class="links"><a href="?case=extra">Try an additional review ↗</a><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/preserve.md" target="_blank" rel="noopener">See matched controls ↗</a></div>
+        </details>
         <details><summary>What if each field gets eight review slots?</summary>
           <p>The ensemble trained on colorectal tissue returned 1,072 correct, 46 wrong and 66 uncheckable calls in 1,184 slots. A simple formula that updated prior rates with three visible fields returned 1,079 correct. The difference in yield was −0.59 percentage points, with a 95% paired interval from −1.69 to +0.42. Neither model has a clear advantage.</p>
           <div class="links"><a href="https://github.com/VahidMonfared/fourth-core-live/blob/main/evidence/transfer_upgrade.md" target="_blank" rel="noopener">Read the transfer analysis ↗</a></div>

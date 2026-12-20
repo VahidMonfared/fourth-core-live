@@ -536,6 +536,15 @@ function renderReview() {
   $("review-status").className = "label " + audit.decision;
   $("review-status").textContent = audit.decision === "report" ? "Report · " + audit.direction : "Defer to review";
   $("decision").textContent = audit.reason;
+  $("extra-candidate")?.remove();
+  const candidate=audit.supplemental;
+  if(candidate){
+    const advisory=element("div","follow");
+    advisory.append(element("strong","","Extra review candidate · exploratory"),
+      element("p","","The original rule defers. V2 suggests "+candidate.direction+" proximity, with "+(candidate.confidence*100).toFixed(1)+"% sign confidence and "+(candidate.qc*100).toFixed(1)+"% estimated checkability. The reviewer decides whether to inspect this additional case."));
+    $("decision").after(advisory);
+    advisory.id="extra-candidate";
+  }
   const cores=audit.cores;
   const allSigns=cores.every(c=>c.score>0)||cores.every(c=>c.score<0);
   const alternate=["L5","L20"].every(k=>cores.filter(c=>audit.direction==="enriched"?c[k]>0:c[k]<0).length>=2);
@@ -546,6 +555,10 @@ function renderReview() {
   $("note").value = activeAudit.draft || "";
   $("review-form").hidden = Boolean(review);
   $("review-response").textContent = review?.answer || "";
+  if(candidate && review?.core && review.core.E>=5 && review.core.score!==0) {
+    const same=(review.core.score>0)===(candidate.direction==="enriched");
+    $("review-response").append(element("p","","The separate V2 suggestion "+(same?"agreed":"disagreed")+" with this observation."));
+  }
   renderCheck(activeAudit);
   $("review-links").replaceChildren();
   if (activeAudit !== responseEntry) {
@@ -858,7 +871,7 @@ async function init() {
     $("example").prepend(custom);
     $("example-menu").hidden = !catalog.examples.length;
     const example=publicLab ? new URLSearchParams(location.search).get("case"):"";
-    const demoIndex=example==="reversal"?4:example==="miss"?2:example==="mixed"?1:0;
+    const demoIndex=example==="extra"?5:example==="reversal"?4:example==="miss"?2:example==="mixed"?1:0;
     if (catalog.examples.length) loadCase(catalog.examples[demoIndex]||catalog.examples[0]);
     else updateCores();
     $("model").checked = !publicLab && Boolean(catalog.edge);
