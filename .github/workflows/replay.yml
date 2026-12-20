@@ -22,7 +22,11 @@ jobs:
       - name: Verify and recompute each cohort without an answer key
         run: |
           set -eu
+          # Source filenames and SHA-256 values are pinned in the predictor.
           for source in nt crc spain stanford; do
-            .env/bin/python -u scripts/v5_fetch.py "$source"
+            rec=14290163
+            if [ "$source" = crc ]; then rec=13901180; fi
+            name=$(.env/bin/python -B -c 'from scripts.v5_replica import FILES; import sys; print(FILES[sys.argv[1]][0])' "$source")
+            curl -fsSL --retry 3 --max-time 950 "https://zenodo.org/records/$rec/files/$name?download=1" -o "data/v5/$name"
             .env/bin/python -B -u scripts/v5_replica.py "$source"
           done
