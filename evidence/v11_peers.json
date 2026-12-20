@@ -1,0 +1,238 @@
+{
+  "adjustment": "Two-sided exact McNemar. Holm across 20 tests. Wins favor local policy.",
+  "archive_sha256": "41426a0ebbe547edb1d0c2b8a23e9074dcf78434abb3adc82f6bf4c4045d4dc1",
+  "grader_sha256": "9aef79e8810b7a18bc770ac8f36126b7380eaf324d9c6d663b222b268811b4cf",
+  "local_predictions_sha256": "c26ec51a63a0674bbe767dfca860dd285b19b18bea95ab11cb87f3e0f751b5ce",
+  "matched_ids_per_model": 500,
+  "models": {
+    "baseline": {
+      "accuracy": 0.808,
+      "comparisons": {
+        "DeepSeek V4 Flash": {
+          "both_correct": 357,
+          "difference_pp": 3.0,
+          "losses": 32,
+          "neither_correct": 64,
+          "net": 15,
+          "p_exact": 0.11466035574580126,
+          "p_holm": 1.0,
+          "wins": 47
+        },
+        "DeepSeek V4 Pro": {
+          "both_correct": 351,
+          "difference_pp": 4.8,
+          "losses": 29,
+          "neither_correct": 67,
+          "net": 24,
+          "p_exact": 0.01063748787814772,
+          "p_holm": 0.19147478180665897,
+          "wins": 53
+        },
+        "GPT-5.6 Luna": {
+          "both_correct": 365,
+          "difference_pp": 2.8,
+          "losses": 25,
+          "neither_correct": 71,
+          "net": 14,
+          "p_exact": 0.10342187831608089,
+          "p_holm": 1.0,
+          "wins": 39
+        },
+        "GPT-OSS 20B": {
+          "both_correct": 345,
+          "difference_pp": 5.8,
+          "losses": 30,
+          "neither_correct": 66,
+          "net": 29,
+          "p_exact": 0.0027852689963042145,
+          "p_holm": 0.05570537992608429,
+          "wins": 59
+        },
+        "Llama 3.1 8B": {
+          "both_correct": 359,
+          "difference_pp": 3.0,
+          "losses": 30,
+          "neither_correct": 66,
+          "net": 15,
+          "p_exact": 0.10534226887460488,
+          "p_holm": 1.0,
+          "wins": 45
+        },
+        "Llama 4 Maverick": {
+          "both_correct": 377,
+          "difference_pp": 0.0,
+          "losses": 27,
+          "neither_correct": 69,
+          "net": 0,
+          "p_exact": 1.0,
+          "p_holm": 1.0,
+          "wins": 27
+        },
+        "Ministral 8B": {
+          "both_correct": 354,
+          "difference_pp": 3.8,
+          "losses": 31,
+          "neither_correct": 65,
+          "net": 19,
+          "p_exact": 0.04482852238579866,
+          "p_holm": 0.7172563581727786,
+          "wins": 50
+        },
+        "Mistral Large 3": {
+          "both_correct": 351,
+          "difference_pp": 3.4,
+          "losses": 36,
+          "neither_correct": 60,
+          "net": 17,
+          "p_exact": 0.08932073673118934,
+          "p_holm": 1.0,
+          "wins": 53
+        },
+        "Qwen 3.5 9B": {
+          "both_correct": 378,
+          "difference_pp": 0.0,
+          "losses": 26,
+          "neither_correct": 70,
+          "net": 0,
+          "p_exact": 1.0,
+          "p_holm": 1.0,
+          "wins": 26
+        },
+        "Qwen 3.7 Plus": {
+          "both_correct": 377,
+          "difference_pp": -0.8,
+          "losses": 31,
+          "neither_correct": 65,
+          "net": -4,
+          "p_exact": 0.6940040940761316,
+          "p_holm": 1.0,
+          "wins": 27
+        }
+      },
+      "correct": 404
+    },
+    "primary": {
+      "accuracy": 0.802,
+      "comparisons": {
+        "DeepSeek V4 Flash": {
+          "both_correct": 357,
+          "difference_pp": 2.4,
+          "losses": 32,
+          "neither_correct": 67,
+          "net": 12,
+          "p_exact": 0.20673684180839233,
+          "p_holm": 1.0,
+          "wins": 44
+        },
+        "DeepSeek V4 Pro": {
+          "both_correct": 351,
+          "difference_pp": 4.2,
+          "losses": 29,
+          "neither_correct": 70,
+          "net": 21,
+          "p_exact": 0.023819792858001267,
+          "p_holm": 0.40493647858602155,
+          "wins": 50
+        },
+        "GPT-5.6 Luna": {
+          "both_correct": 364,
+          "difference_pp": 2.2,
+          "losses": 26,
+          "neither_correct": 73,
+          "net": 11,
+          "p_exact": 0.20736789985685422,
+          "p_holm": 1.0,
+          "wins": 37
+        },
+        "GPT-OSS 20B": {
+          "both_correct": 344,
+          "difference_pp": 5.2,
+          "losses": 31,
+          "neither_correct": 68,
+          "net": 26,
+          "p_exact": 0.0073434087237081265,
+          "p_holm": 0.13952476575045442,
+          "wins": 57
+        },
+        "Llama 3.1 8B": {
+          "both_correct": 361,
+          "difference_pp": 2.4,
+          "losses": 28,
+          "neither_correct": 71,
+          "net": 12,
+          "p_exact": 0.18181005453559343,
+          "p_holm": 1.0,
+          "wins": 40
+        },
+        "Llama 4 Maverick": {
+          "both_correct": 379,
+          "difference_pp": -0.6,
+          "losses": 25,
+          "neither_correct": 74,
+          "net": -3,
+          "p_exact": 0.7708669945730264,
+          "p_holm": 1.0,
+          "wins": 22
+        },
+        "Ministral 8B": {
+          "both_correct": 356,
+          "difference_pp": 3.2,
+          "losses": 29,
+          "neither_correct": 70,
+          "net": 16,
+          "p_exact": 0.08050685743008212,
+          "p_holm": 1.0,
+          "wins": 45
+        },
+        "Mistral Large 3": {
+          "both_correct": 353,
+          "difference_pp": 2.8,
+          "losses": 34,
+          "neither_correct": 65,
+          "net": 14,
+          "p_exact": 0.15067520762630382,
+          "p_holm": 1.0,
+          "wins": 48
+        },
+        "Qwen 3.5 9B": {
+          "both_correct": 377,
+          "difference_pp": -0.6,
+          "losses": 27,
+          "neither_correct": 72,
+          "net": -3,
+          "p_exact": 0.7797679305530743,
+          "p_holm": 1.0,
+          "wins": 24
+        },
+        "Qwen 3.7 Plus": {
+          "both_correct": 377,
+          "difference_pp": -1.4,
+          "losses": 31,
+          "neither_correct": 68,
+          "net": -7,
+          "p_exact": 0.41875418826901556,
+          "p_holm": 1.0,
+          "wins": 24
+        }
+      },
+      "correct": 401
+    }
+  },
+  "n": 500,
+  "official_sha256": "939fe566f09017d13b1ca64d2ddfee0bc2374b366048152997669cccedc44d51",
+  "reference_correct": {
+    "DeepSeek V4 Flash": 389,
+    "DeepSeek V4 Pro": 380,
+    "GPT-5.6 Luna": 390,
+    "GPT-OSS 20B": 375,
+    "Llama 3.1 8B": 389,
+    "Llama 4 Maverick": 404,
+    "Ministral 8B": 385,
+    "Mistral Large 3": 387,
+    "Qwen 3.5 9B": 404,
+    "Qwen 3.7 Plus": 408
+  },
+  "repository": "https://github.com/navapatn/medical-qa-llm-evaluation/tree/e135bcbf12f1ee1caeef72aff52649bf440976e4",
+  "scope": "Archived multiple-choice correctness, paired by PubMed ID. Different protocols. Exploratory.",
+  "source": "https://doi.org/10.5281/zenodo.21736710"
+}

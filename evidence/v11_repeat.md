@@ -1,0 +1,10 @@
+# Replication on the remaining BioASQ questions
+
+This is a follow-up to study 11. We already saw 440/500 for standalone Fiorillo with full evidence, the highest observed transfer score in the initial panel. The choice of reader is exploratory on that panel. Before measuring another panel, fix the following design.
+
+* Continue the published [selection rule](v11_external.md) through the rest of the ordered BioASQ 11b training archive. Include every remaining eligible yes/no question after overlap filtering. Exclude previously scored items, shared articles, matching normalized questions, identical evidence and shared 12-word windows. Keep the existing cap of 300 words. Never select by label, predicted class or confidence.
+* Run only the frozen full-context Fiorillo specialist, with the same V9 tokenizer, model, calibration, batch logic and three allowed answers. No tuning. Preserve every case, including any clipped inputs. A “maybe” is wrong. Hash the predictions before accessing the reference answers.
+* The primary endpoint is accuracy on the entire new panel, with a two-sided 95% Wilson interval. Compare the point estimate and interval separately with the 85% goal. Report the majority class, precision and recall, macro F1 across the two reference classes, and performance among the scores at or above the earlier 0.80 threshold, including coverage. No abstentions count as successes. Report the share flagged and accuracy on the remainder as diagnostics.
+* A second panel from the same public training archive tests stability within that source. The panels do not share articles according to the source fields. They may share topics, and pretraining exposure is unknown. Supplied snippets may state the answer. This cannot replace a fresh expert test, the BioASQ competition or PubMedQA.
+
+Run `python -B scripts/v11_repeat.py stage`, then `python -B scripts/v11_repeat_gpu.py`. Preserve the receipt in `results/v11_repeat_seal.json` before using `python -B scripts/v11_repeat.py score`. Run `verify` on the prepared machine and `portable` for the aggregate-only checks.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore paired PubMedQA predictions, replication on BioASQ and last-layer readout interventions from Fourth Core.">
+<title>Fourth Core · Where do readers disagree?</title>
+<link rel="stylesheet" href="./v11.css?v=9d03285dec">
+<script defer src="./v11.js?v=da4dd051f4"></script>
+</head>
+<body>
+<header><a href="./index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Fourth Core</a>
+<nav><a href="./index.html#question">Spatial agent</a><a href="./v10.html">Review simulator</a><a href="#transfer">Transfer</a><a href="#inside">Intervention</a><a href="#files">Downloads</a></nav></header>
+<main>
+<div class="intro"><div class="kicker">Study 11 &nbsp; / &nbsp; Biomedical reading</div>
+<h1>Where do the readers disagree?</h1>
+<p>Compare answers to the same 500 PubMedQA questions. Each reader chose <em>yes</em>, <em>no</em> or <em>maybe</em> from an abstract with its conclusion withheld. These scores measure reading accuracy, separate from the spatial agent.</p></div>
+<p id="loading" role="status">Loading verified study tables…</p>
+<div id="report" hidden>
+<section class="card" aria-label="Paired results">
+<div class="picks">
+<label>Local decision rule<select id="local"><option value="primary">V11 · Learned correction</option><option value="baseline">V9 · Cost-sensitive rule</option></select></label>
+<label>Archived model<select id="peer"></select></label>
+<div class="gap"><span>Local minus archived</span><strong id="delta"></strong></div>
+</div>
+<div class="comparison">
+<div class="plot">
+<div class="plothead"><span>500 matched questions</span><span>1 dot = 1 question</span></div>
+<svg viewBox="0 0 500 252" role="img" id="dots" aria-label="Questions grouped by which reader was correct"></svg>
+<div id="legend"></div>
+</div>
+<div class="verdict" aria-live="polite">
+<div id="scores"></div>
+<h2 id="headline"></h2>
+<p id="pairdetail"></p>
+<p class="fine" id="targets"></p>
+</div></div>
+</section>
+<p class="note">Dots are grouped counts. Personal identifiers and individual answers are absent. The <a href="https://doi.org/10.5281/zenodo.21736710">ten archived runs</a> match all 500 IDs. Prompts and training differ. <a href="https://arxiv.org/pdf/2311.16452#page=12">GPT-4 Medprompt</a> is an aggregate reference only. Holm correction covers 20 paired tests.</p>
+<section id="review">
+<div class="kicker">01 &nbsp; / &nbsp; Review strategy</div>
+<h2>What can a second reader catch?</h2>
+<p>Flag any disagreement between the two local rules and the two full-context specialists. The bars group questions by how many archived models got them right. This grouping requires an answer key and is only used for analysis.</p>
+<div class="duo">
+<div class="paper"><h3>Shared difficulty</h3><div id="difficulty"></div><div class="key"><span>Questions by number of correct archived runs, 0–10</span><span>Both local rules wrong</span></div><p id="shared"></p></div>
+<div class="paper"><h3>A queue for human review</h3><div id="queue"></div><p class="fine">The queue targets mistakes by the V9 rule. No reviewer took part. A flag earns no credit.</p><div id="bound"></div></div>
+</div></section>
+<section id="transfer">
+<div class="kicker">02 &nbsp; / &nbsp; Transfer and ablation</div><h2>Does the correction travel?</h2>
+<p>The same decision rules were frozen before grading either panel. The additional 500 BioASQ questions come from public training material with supplied snippets. They have two reference classes. A “maybe” counts as an error unless the decoder is explicitly restricted to yes and no.</p>
+<div class="paper"><h3>Replication on the remaining questions</h3><p id="repeat"></p><p class="fine">This follow-up used the full-context Fiorillo reader alone. It was selected after seeing the first transfer scores. We then kept all eligible questions from the same archive with different article IDs. <a href="./evidence/v11_repeat.md">Protocol</a> · <a href="./evidence/v11_repeat.json">Replication scores</a></p></div>
+<div class="paper"><h3>What is a missed “no” worth?</h3>
+<p>On the 472 follow-up questions, changing the “no” cutoff from 0.50 to 0.16 recovered 40 negative answers but lost 42 positive ones. Set a hypothetical penalty for missing a “no”. A missed “yes” costs one point.</p>
+<label class="choice">Penalty per missed “no” &nbsp; <output id="penalty">1.00</output><input type="range" id="weight" min="0.5" max="4" step="0.05" value="1"></label>
+<div class="duo" id="costs"></div><p id="trade" aria-live="polite"></p>
+<p class="fine">Exploratory sensitivity analysis. The 0.16 cutoff came from the first 500 BioASQ cases after we saw the replication summary. The slider changes the penalty only. No clinical costs are assumed. <a href="./evidence/v11_balance.md">Analysis design</a> · <a href="./evidence/v11_balance.json">Threshold results</a> · <a href="./evidence/v11_repeat.pdf">Replication figure</a> · <a href="./evidence/v11_repeat.svg">SVG</a></p></div>
+<label class="choice">Evaluation panel<select id="panel"><option value="test">PubMedQA · 3 choices</option><option value="transfer">BioASQ · 3 choices</option><option value="binary">BioASQ · Yes or no only</option></select></label>
+<div class="paper"><p id="panelinfo" aria-live="polite"></p>
+<div class="scroll" tabindex="0" aria-label="Scrollable model comparison"><table><thead><tr><th>Decision rule</th><th>Correct</th><th>Accuracy</th><th>Macro F1</th><th>Fixed</th><th>Lost</th><th>Log loss</th></tr></thead><tbody id="models"></tbody></table></div>
+<p class="fine">Fixed and lost counts compare each rule with V9 on the selected panel. Macro F1 weights each reference class equally. Lower log loss indicates better probability assignments. Only the first row was the prespecified main challenger.</p></div>
+</section>
+<section id="inside">
+<div class="kicker">03 &nbsp; / &nbsp; Inside BioGPT</div>
+<h2>What happens when evidence is removed?</h2>
+<p>Keep the question. Replace selected coordinates at the last layer with values from the same question without its evidence. Compare the most responsive coordinates on development data with 200 random selections of equal size.</p>
+<label class="choice">Coordinates replaced<select id="size"><option value="16">16 of 1,600 · 1%</option><option value="64">64 of 1,600 · 4%</option><option value="256">256 of 1,600 · 16%</option></select></label>
+<div class="duo" id="patch" aria-live="polite"></div>
+<p class="note">Both panels use three possible answers. The ranges describe the central 95% of random coordinate selections on these questions. This probes the final readout. It does not establish biological causation or identify individual reasoning neurons.</p>
+</section>
+<section id="files"><div class="kicker">04 &nbsp; / &nbsp; Evidence archive</div><h2>Inspect the study</h2>
+<div class="duo">
+<figure><a href="./evidence/v11_compare.pdf"><img loading="lazy" src="./evidence/v11_compare.png" alt="Accuracy intervals and paired comparisons across ten archived runs"></a><figcaption>Matched questions &nbsp; <a href="./evidence/v11_compare.pdf">PDF</a> &nbsp; <a href="./evidence/v11_compare.svg">SVG</a></figcaption></figure>
+<figure><a href="./evidence/v11_patch.pdf"><img loading="lazy" src="./evidence/v11_patch.png" alt="Ranked and random readout interventions on both panels"></a><figcaption>Readout intervention &nbsp; <a href="./evidence/v11_patch.pdf">PDF</a> &nbsp; <a href="./evidence/v11_patch.svg">SVG</a></figcaption></figure>
+</div>
+</section></div>
+<footer><nav><a href="./evidence/v11_results.md">Findings</a><a href="./evidence/v11_plan.md">Protocol</a><a href="./evidence/v11_sources.md">Source audit</a><a href="./evidence/v11_external.md">BioASQ selection</a><a href="./evidence/v11_audit.md">Switching limits</a><a href="./evidence/v11_patch.md">Intervention design</a><a lang="fa" dir="rtl" href="./evidence/v11_fa.md">راهنمای فارسی</a></nav>
+<nav><a href="./evidence/v11.json">Score tables</a><a href="./evidence/v11_peers.json">Paired tests</a><a href="./evidence/v11_patch.json">Interventions</a><a href="./evidence/v11_audit.json">Review counts</a></nav><p>Exploratory research on public data. This analysis reuses an established test set. It cannot establish clinical safety or a global ranking.</p></footer>
+</main>
+</body></html>

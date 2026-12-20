@@ -1,0 +1,19 @@
+# A fresh 500-question BioASQ transfer panel
+
+This exploratory panel tests transfer to published yes/no questions with provided evidence. The source is [BioASQ 11b](https://zenodo.org/records/7655130), the public training archive used in V9. The questions are new to this project's evaluation relative to V9 BioASQ and PQA-L. Prior exposure in upstream model training remains possible. Snippets are supplied by the dataset and can state the answer directly. This exercise assesses reading with supplied evidence, without a test of retrieval.
+
+## Selection before scoring
+
+1. Verify the pinned archive digest. Index fields in the pretty-printed source by byte offset. For staging, decode only the type, question ID, question body, document URLs and snippets. Neither answer field is decoded during selection. Retain all 1,271 questions of type yesno.
+2. Rank using V9's SHA-256 order of the literal string `FourthCore-184287/bioasq/` followed by the source ID. Reconstruct the first 180 IDs and their selected articles. Check the order digest and the exact question and evidence bytes against the V9 lock. Exclude all 180.
+3. Scan the remaining ranked questions once. Preserve the original wording, punctuation, polarity and article order. Normalize whitespace within each snippet and remove exact duplicate snippets. Supply up to 300 whitespace-separated words, allowing a partial final snippet. Use one context named ABSTRACT in the V9 input schema. This field may combine several publications.
+4. Compare each prospective row with both blind PQA-L halves, the 180 previously evaluated BioASQ questions and all earlier acceptances. Compare numeric PubMed IDs from every declared document and every snippet, including unused snippets. For PQA-L, obtain the 1,000 numeric top-level keys via a read-only byte pattern against the hash-pinned archive. No PQA-L record values are deserialized. All comparison text comes from the existing blind input files.
+5. Reject empty inputs, explicit answer or label markers, evidence beginning with a punctuated yes/no/maybe answer, and any shared article ID, normalized question, normalized context or consecutive 12-word window. Normalize by Unicode NFKC, case folding and word runs. Windows cover the question, the supplied evidence and the question-to-evidence boundary. A quote of the question within its own evidence is counted separately. Only the first rejection reason is recorded. Stop at 500 eligible rows.
+6. Freeze SHA-256 digests of the ordered IDs, supplied publications and input bytes. Only the anonymous question and evidence file and aggregate metadata are written. No answer key is exported. Exact exclusions do not rule out paraphrases or semantic overlap. Greedy exclusion can favor topics with fewer shared publications.
+
+## Running and grading
+
+From the project root, run `python -B scripts/v11_external.py stage` to populate the blind input and aggregate lock, then `python -B scripts/v11_external.py verify` to recompute them without reading any answers. Both commands use only the original local archives and existing blind inputs. The blind reader should have access to `data/v11/inputs/transfer.json` and the input digest in `results/v11_external_lock.json`. Keep the source archive outside the reader's access boundary.
+
+Only the grading process may import `gold()` after checking the model predictions and their seal against this panel's digest. The function revalidates the panel and returns exact yes/no reference strings in locked order. Preserve polarity even when a question is negative. A maybe or invalid output from a three-class reader counts as an error for all-item binary accuracy. If a separate two-class forced choice is planned, report it separately. Use the full 500-question denominator for the main metric. Refrain from using these labels to choose a model, prompt or threshold.
+

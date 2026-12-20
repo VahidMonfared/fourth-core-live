@@ -1,0 +1,9 @@
+# Which wrong answers can rerouting possibly fix?
+
+This supplement was specified after development fitting and before V11 scoring. It only audits sealed predictions. It does not change the registered models, select one on the test set, or introduce an extra benchmark submission.
+
+1. Start with the earlier cost-sensitive answer. Compare the set consisting of this answer and the primary V11 correction. Then expand it to include the two standalone full-context specialists. Also report all 13 available evidence-using methods together, excluding the empty-context control. A question can be fixed by switching among a set of outputs only if one of them contains the reference answer. Count such questions using the key, including ties. These are unattainable oracle bounds for pure switching. They say nothing about changing logits or retraining.
+2. Flag a question for review if the four full-evidence decisions disagree. Count flagged errors of the cost-sensitive policy, unflagged errors, review precision and error recall, and expected errors for a uniform random queue of the same size. Do this on both three-output panels. This is a review proposal. No reviewer participated and no deferred case counts as fixed.
+3. On PubMedQA, bin questions by the number of correct responses among ten archived runs. Report all 11 bins. The bins depend on external correctness and cannot be used when choosing an answer. Count correct local answers when at most five external runs were right. Report how many items both local policies and all ten archived runs missed. Compare those failures with the disagreement flag. An archive flag describes the original authors’ grading. Always interpret a shared miss as a lead for independent review, without changing the key.
+
+To reproduce the aggregates after both grading steps, run `python -B scripts/v11_audit.py score`. Portable verification checks margins and arithmetic with `python -B scripts/v11_audit.py portable`.

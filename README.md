@@ -1,5 +1,9 @@
 # Fourth Core
 
+## [Study 11 · Compare readers on the same 500 questions](https://vahidmonfared.github.io/fourth-core-live/v11.html)
+
+Compare ten archived runs, inspect last-layer interventions and experiment with the cost of a missed “no”. The V11 correction scored 401/500 on PubMedQA. The earlier rule retained 404/500. In a separate test on public BioASQ training material, standalone Fiorillo scored 440/500 and then 409/472 on a screened same-source follow-up. The confidence gate flagged 48 of 63 errors in that follow-up. No human adjudication or clinical use is implied.
+
 ## [Explore study 10 and set a review budget](https://vahidmonfared.github.io/fourth-core-live/v10.html)
 
 How many errors can we catch if a reviewer can inspect 100 answers? Select one of five ways to rank cases. The new main reader got 403/500 on PubMedQA. The best full-coverage score remains 404/500. A separate test asks whether we can skip evidence views while preserving the same decision. Inspect the GPU measurements and the proof that fixed class weights alone cannot reach 90% on these scores.

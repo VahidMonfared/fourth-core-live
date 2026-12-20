@@ -1,0 +1,53 @@
+{
+  "answer_markers": 0,
+  "archive": "BioASQ 11b public training set, yesno subset",
+  "at_word_limit": 186,
+  "code_sha256": "ad2ab3e93a57c2d2c1fc2637fb1dc9f2d33255c9678d5d4d450dd9b8256ec6d5",
+  "eligible": 1271,
+  "id_order_sha256": "f3301fd94b3cf895c705b77b582449886b1b56fd53ed9669aff8302056a58601",
+  "max_words": 300,
+  "min_words": 10,
+  "n": 500,
+  "order": "Increasing SHA256(FourthCore-184287/bioasq/<source ID>), strict continuation after V9",
+  "pqa_archive_sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d",
+  "pqa_blind_sha256": {
+    "dev": "c9094c1c7440fbc13d9b4bf3d095dda71dfceab7bb61918fa5a9ff3acb2cb3d9",
+    "test": "617f309c5c71cc9e94ae98b3e3c75dfcf1f55fdbea1f4fd38528885f40a06537"
+  },
+  "protocol_sha256": "d3cd0d3c612625bd73660aed11cb91198458481c3ec319de1f890d1114b33c75",
+  "query_quoted": 0,
+  "rejected_first_reason": {
+    "v9_article": 27,
+    "v9_window12": 1,
+    "within_article": 20
+  },
+  "remaining": 1091,
+  "scanned_after_prior": 548,
+  "sha256": "82bd618330449ac8f3f84e7c1e5d853048d59e50ad72165b1b962354a9aef5e1",
+  "shared_with_pqa_or_v9": {
+    "normalized_context": 0,
+    "normalized_question": 0,
+    "pmid": 0,
+    "windows12": 0
+  },
+  "shown_order_sha256": "8fcbc9dc40e741b9e8b3134fa42bafc7edf2cf30d55ea13c692ef5a64d879404",
+  "source_sha256": "6df656862ca860efc355c7805d07ddca700d64ecc3785c519a49afccaaeeac98",
+  "source_url": "https://zenodo.org/api/records/7655130/files/training11b.json/content",
+  "unique_pmids": {
+    "pqa": 1000,
+    "transfer_full": 4177,
+    "transfer_shown": 2412,
+    "v9_full": 1568
+  },
+  "uniqueness": {
+    "article_clusters": 500,
+    "contexts": 500,
+    "questions": 500
+  },
+  "v9_bioasq_sha256": "f3a4d74aab067b459ebedd8de6a194da74f8d4f23f2ae016e068d4cb07431a4d",
+  "v9_helpers_sha256": "77e9e52b174df8caac9c1594ffe7a89e249cbf0fcd5a1db06b0e997d84c73134",
+  "v9_index_sha256": "d1fe18b89876527ce5dfdd8482a4a5aa383c9d05ff09fb0ca14a24d7abc9e477",
+  "v9_prior": 180,
+  "word_limit": 300,
+  "yes_no_prefixes": 0
+}
