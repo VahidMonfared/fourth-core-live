@@ -21,7 +21,7 @@ jobs:
       - name: Pinned CPU runtime, localhost only
         run: |
           docker run --name fc-ollama -d -p 127.0.0.1:11434:11434 -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_MAX_LOADED_MODELS=1 ollama/ollama@sha256:4be1eaabf0dd0152bfbb780347e2888b5fe86ec25d0faa3eb4b1a956173736fb
-          curl -fsS --retry 6 --retry-connrefused http://127.0.0.1:11434/api/version
+          curl -fsS --retry 6 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
       - name: Test research routing with Qwen 2.5 3B
         run: |
           docker exec fc-ollama ollama pull qwen2.5:3b > /tmp/fcpull3 2>&1 || (tail -c 600 /tmp/fcpull3 && exit 1)

@@ -43,7 +43,10 @@ def run(k):
         return labels.index(y),ms
     _,startup=single("Will this spatial pattern repeat in the hidden core?")
     active=api('ps')['models'][0]
-    assert active['digest']==expected and active['size_vram']==0
+    print('Loaded model',active,flush=True)
+    assert active['name'].removesuffix(':latest')==name and active['size_vram']==0
+    # /api/tags identifies the manifest, /api/ps may expose the local engine's identifier.
+    assert next(m['digest'] for m in api('tags')['models'] if m['name']==name)==expected
     base=dict(model=name,sha256=expected,size=model['size'],ram=active['size'],ollama=api('version')['version'],
               start_ms=startup,fixture=sha,cores=os.cpu_count(),arch=platform.machine(),
               run=os.environ.get('GITHUB_RUN_ID'),revision=os.environ.get('GITHUB_SHA'))
