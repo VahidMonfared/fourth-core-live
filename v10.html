@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Fourth Core, 500 official PubMedQA questions, a limited human review budget and tests of evidence sensitivity on one laptop.">
+  <title>Which answers deserve a second look? · Fourth Core</title>
+  <link rel="stylesheet" href="./v10.css?v=e1f8cd6ad1">
+  <script defer src="./v10.js?v=1d03d6953d"></script>
+</head>
+<body>
+<header>
+ <nav class="wrap top" aria-label="Fourth Core">
+  <a class="wordmark" href="./index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Fourth Core</a>
+  <div><a href="./index.html#question">Ask the agent</a><a href="./v9.html">V9 study</a><a href="./private.html#question">Offline mode</a></div>
+ </nav>
+</header>
+<main class="wrap">
+ <div class="hero">
+  <div><p class="kicker">Study 10 &nbsp; / &nbsp; Reading biomedical evidence</p>
+    <h1>Which answers deserve <br>a second look?</h1>
+    <p class="intro">A pair of local models missed 96 of 500 PubMedQA questions. If a reviewer can check only a fraction, how many mistakes can we find?</p>
+  </div>
+  <aside><p class="kicker">Starting point &nbsp; / &nbsp; V9</p><strong>404<span> / 500</span></strong><p>80.8% overall &nbsp; · &nbsp; 46 short of 90%</p></aside>
+ </div>
+ <p id="loading" role="status">Loading recorded measurements…</p>
+ <div id="study" hidden>
+  <section class="interactive" aria-labelledby="queue">
+   <form id="choose">
+    <p class="kicker">01 &nbsp; / &nbsp; Review simulation</p>
+    <h2 id="queue">Set a review budget</h2>
+    <fieldset><legend>Questions to check</legend><div class="pills">
+     <label><input type="radio" name="budget" value="25"><span>25</span></label>
+     <label><input type="radio" name="budget" value="50"><span>50</span></label>
+     <label><input type="radio" name="budget" value="100" checked><span>100</span></label>
+     <label><input type="radio" name="budget" value="150"><span>150</span></label>
+    </div></fieldset>
+    <label for="route">Prioritize by</label>
+    <select id="route" name="route">
+     <option value="mean_entropy">Uncertainty across three readings</option>
+     <option value="confidence">Low two-model confidence</option>
+     <option value="ambiguity">High “maybe” score</option>
+     <option value="dispersion">Differences in probabilities</option>
+     <option value="disagreement_first">Different top answers first</option>
+    </select>
+    <p class="small" id="method"></p>
+    <p id="advantage"></p>
+   </form>
+   <div class="flow" aria-live="polite" aria-atomic="true">
+    <div class="flowHead"><div><p class="kicker">Errors in the review queue</p><strong id="found"></strong></div><div><p class="kicker">Share of all errors found</p><strong id="recall"></strong></div></div>
+    <svg role="img" id="ribbon" viewBox="0 0 610 224" aria-label="How the original answers split between automatic acceptance and human review"></svg>
+    <div class="key"><span>Correct answer</span><span>Wrong answer</span></div>
+    <p id="remainder"></p>
+   </div>
+   <div class="bottom"><div><strong>What would it take to reach 90%?</strong><p class="small" id="whatif"></p></div>
+    <div><b id="ideal"></b><span>Ceiling if review is perfect</span></div>
+    <div><b id="keep"></b><span>Accuracy on unchecked items</span></div>
+   </div>
+  </section>
+  <p class="small note">The queue uses model scores alone. Error counts are revealed afterwards using the official answers. No human corrections were observed. Changing the queue leaves the original accuracy at 404/500.</p>
+  <section class="chapter">
+    <div class="split">
+      <div><p class="kicker">02 &nbsp; / &nbsp; Evidence sensitivity</p><h2>How often does the answer change?</h2>
+       <p>We gave the same frozen reader the full abstract without its conclusion, the same text without section headings, and the results sections alone when available.</p>
+       <p id="flips"></p><p id="stability"></p>
+       <a href="./evidence/v10_views.pdf">Download the evidence figure ↗</a>
+      </div>
+      <div class="panel">
+       <h3>Errors in the original two-model answers</h3>
+       <p class="small">Grouped by what changed the single reader’s answer. Bars show the error rate within each group.</p>
+       <div id="strata"></div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter">
+   <p class="kicker">03 &nbsp; / &nbsp; Full coverage</p><h2>Compare all 500 answers</h2>
+   <p class="intro">Every row scores all 500 questions, including all 55 with an inconclusive reference answer. In the final column, a higher number means the model identified more of them. Check precision alongside recall.</p>
+   <div class="scroll" tabindex="0" aria-label="Reader comparison">
+    <table><thead><tr><th scope="col">Decision rule</th><th scope="col">Correct</th><th scope="col">Accuracy</th><th scope="col">Macro F1</th><th scope="col">“Maybe” precision</th><th scope="col">“Maybe” found</th></tr></thead><tbody id="allReaders"></tbody></table>
+   </div>
+   <p id="comparison"></p>
+   <p>In a later exploratory test we added the archived Qwen 3B, Qwen 7B and Llama 8B votes to the V9 rule with a higher weight for “maybe”. The fitted correction changed none of the 500 top answers. <a href="./evidence/v10_residual.json">Inspect the follow-up ↗</a></p>
+   <div class="bound"><h3>Can changing class weights alone reach 90%?</h3>
+    <p id="ceiling"></p><p class="small">A retrospective calculation gives the reference answer every tie. These upper bounds use the answer key and cannot be reported as achieved accuracy. <a href="./evidence/v10_ceiling.md">See the proof ↗</a></p>
+   </div>
+   <p class="small note">The new main rule combines three readings, a second specialist and a discount for predictions made from the question alone. All follow-ups reuse a known evaluation set. <a href="./evidence/v10_plan.md">Study protocol</a> · <a href="./evidence/v10_pool.json">Paired results</a></p>
+  </section>
+  <section class="chapter split">
+    <div><p class="kicker">04 &nbsp; / &nbsp; Selective accuracy</p><h2>Does a 90% target transfer?</h2>
+     <p>We selected a cutoff on 500 separate development questions using a lower confidence bound. The reader may have seen those questions during training. Each policy here uses the mean of three readings.</p>
+     <p id="riskstory"></p>
+     <p id="riskerror"></p>
+     <a href="./evidence/v10_risk.md">How we set the cutoff ↗</a>
+    </div>
+    <div class="panel"><h3>Accuracy versus coverage</h3><p class="small">Equal weights on the three abstract readings. Both learned rules selected the same cutoff.</p><div id="riskrows"></div>
+     <p class="small">A deferred question contributes no correct answer. The 90% target on the full set requires 450 correct.</p></div>
+  </section>
+  <section class="chapter">
+   <p class="kicker">05 &nbsp; / &nbsp; Conditional computation</p>
+   <h2>When is another reading unnecessary?</h2>
+   <p class="intro">The reader can stop when the runner-up has no way to overtake the current winner. We tested that shortcut on the five-input rule, with actual GPU runs for the remaining questions.</p>
+   <div class="split route">
+    <div><h3 id="matches"></h3>
+      <p id="requests"></p>
+      <p id="saving"></p>
+      <p class="small">The bound applies to fixed scores. Different GPU batches changed one intermediate choice and no final choices. For exact probabilities or uncertainty, run every view.</p>
+      <a href="./evidence/v10_skip.md">How the bound works ↗</a>
+    </div>
+    <a href="./evidence/v10_efficiency.pdf"><img loading="lazy" src="./evidence/v10_efficiency.png" alt="Conditional GPU requests, the final label check and the cost of each strategy. Open the PDF."></a>
+   </div>
+   <div class="scroll" tabindex="0" aria-label="Conditional execution costs">
+    <table><thead><tr><th>On AC power</th><th>Item evaluations</th><th>GPU time window</th><th>Cooling included</th><th>GPU board energy</th></tr></thead><tbody id="early"></tbody></table>
+   </div>
+   <p class="small">The simpler three-pass V9 rule used 9.44 Wh in the same AC comparison and got one more answer right. These totals sum the measured inference loops. Both strategies share the same measured full-text, question-only and BioGPT passes. Their two follow-up readings ran separately. The measurements exclude CPU routing, preparation, server costs and end-to-end user latency.</p>
+  </section>
+  <section class="chapter">
+   <p class="kicker">06 &nbsp; / &nbsp; Reproducibility</p><h2>Same laptop, different power supply</h2>
+   <p class="intro">We repeated three passes using the same RTX 3060 Laptop GPU on AC power. All measurements include cooling pauses. The two power conditions were run at different times.</p>
+   <div class="scroll" tabindex="0" aria-label="Power measurements">
+    <table><thead><tr><th>Pass</th><th>Same label</th><th>Battery time</th><th>AC time</th><th>Battery Wh</th><th>AC Wh</th><th>AC peak</th></tr></thead><tbody id="energy"></tbody></table>
+   </div>
+   <p id="energyNote"></p><p class="small">The GPU board counter includes background board activity. Whole-device electricity and commercial cloud usage were not measured. BioGPT loading is separate. Fiorillo streams layers inside its measured run.</p>
+   <p id="decode"></p>
+  </section>
+  <section class="chapter split">
+   <div><p class="kicker">07 &nbsp; / &nbsp; Evidence files</p><h2>Inspect the numbers</h2>
+   <p>This page replays aggregate measurements. The interactive spatial agent and the paper readers solve separate tasks. No user text or health data are needed here.</p>
+   <div class="links"><a href="./evidence/v10_results.md">Technical report</a><a href="./evidence/v10_fa.md" lang="fa" dir="rtl">راهنمای فارسی</a><a href="./evidence/v10_triage.json">Review queues</a><a href="./evidence/v9_full.json">Reader data</a><a href="./evidence/v10_risk.json">Selective policies</a><a href="./evidence/v10_bio.md">BioGPT audit</a><a href="./evidence/v10_timing.json">Power data</a><a href="./evidence/v10_active.json">Conditional runs</a><a href="./evidence/v10_skip.json">Six reading orders</a><a href="./evidence/v10_ceiling.json">Weight bounds</a></div>
+   </div>
+   <a href="./evidence/v10_views.png"><img loading="lazy" src="./evidence/v10_views.png" alt="Measured changes in accuracy, decision stability and uncertain labels across three reading conditions"></a>
+  </section>
+ </div>
+</main>
+<footer><div class="wrap top"><span>Research demonstration · No clinical use</span><a href="./bench.html">Earlier experiments ↗</a></div></footer>
+</body></html>

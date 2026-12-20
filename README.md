@@ -1,5 +1,11 @@
 # Fourth Core
 
+## [Explore study 10 and set a review budget](https://vahidmonfared.github.io/fourth-core-live/v10.html)
+
+How many errors can we catch if a reviewer can inspect 100 answers? Select one of five ways to rank cases. The new main reader got 403/500 on PubMedQA. The best full-coverage score remains 404/500. A separate test asks whether we can skip evidence views while preserving the same decision. Inspect the GPU measurements and the proof that fixed class weights alone cannot reach 90% on these scores.
+
+[Study results](evidence/v10_results.md) · [Stopping rule](evidence/v10_skip.md) · [Weight limits](evidence/v10_ceiling.md) · [راهنمای مصاحبه](evidence/v10_fa.md)
+
 ## [Explore the V9 study](https://vahidmonfared.github.io/fourth-core-live/v9.html)
 
 **What happens when the evidence is missing?** The local Fiorillo reader reproduced 398/500 on PubMedQA but found only 1/55 inconclusive answers. A [two-model follow-up](evidence/v9_pair.md) scored 404/500 and detected 2/55. A bounded rule preserved its own 401/500 with 614 instead of 1,500 item evaluations in replay. Change the review threshold, compare three external panels, and inspect the false alarms of a lightweight sufficiency check. Reading, tool use and local evidence retrieval have separate scores.

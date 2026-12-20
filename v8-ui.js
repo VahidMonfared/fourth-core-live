@@ -46,7 +46,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   const summary=node("summary","More tools and examples");
   help.append(summary,toolbox,el("prompts"));
   const nav=node("div","","bench8");
-  nav.append(link("V9 · Evidence study ↗","./v9.html"),link("Benchmarks ↗","./bench.html"),link("File workspace ↗","./files.html"),link("Study validation ↗","./validation.html"));
+  nav.append(link("V10 · Review simulator ↗","./v10.html"),link("V9 · Evidence study ↗","./v9.html"),link("Benchmarks ↗","./bench.html"),link("File workspace ↗","./files.html"),link("Study validation ↗","./validation.html"));
   const fileHint=node("p","Start with “Search:” to find a source. Use Local file to inspect a table, note or image on this device.","hint8");
   guide.textContent="Public research examples only. Never enter personal information.";
   form.before(guide);
