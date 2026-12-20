@@ -5,10 +5,10 @@
 <meta name="description" content="Fourth Core, study 12. Inspect the effect of calibration on BioASQ answers, see how a small verifier handles missing evidence and try a compressed decision tree.">
 <title>Fourth Core · When a reader says no</title>
 <link rel="stylesheet" href="./v12.css?v=3dd2154eeb">
-<script defer src="./v12.js?v=08c15c0fe7"></script>
+<script defer src="./v12.js?v=5d009d057e"></script>
 </head><body>
 <header><a class="brand" href="./index.html"><b aria-hidden="true">⁙</b> Fourth Core</a>
-<nav aria-label="Study"><a href="./index.html#question">Spatial agent</a><a href="#replay">BioASQ</a><a href="#verifier">Evidence check</a><a href="./student12.html">Decision tree ↗</a></nav></header>
+<nav aria-label="Study"><a href="./index.html#question">Spatial agent</a><a href="#replay">BioASQ</a><a href="#verifier">Evidence check</a><a href="#limits">Error audit</a><a href="./student12.html">Decision tree ↗</a></nav></header>
 <main>
 <div class="lead"><div class="eyebrow">Research notes &nbsp; / &nbsp; Study 12 &nbsp; / &nbsp; Local inference</div>
 <h1>When a reader says <em>no</em></h1>
@@ -62,6 +62,24 @@
 <p>Equal bins changed 39 student decisions. Placing two bin edges at learned thresholds preserved all 500 in this test. The student still disagreed with its teacher 58 times.</p><a class="go" href="./student12.html#compression">Change the encoding ↗</a></div>
 <div><div class="eyebrow">06 &nbsp; / &nbsp; PubMedQA</div><h2>Keep the earlier rule</h2>
 <p>The previous score stands at 404/500. With 220 extra GPU reads and 280 fallback decisions, fusion scored 399. A simulated gate used 67 extra reads with the same labels. This budget experiment leaves the full rotation test incomplete.</p><a class="go" href="./v11.html">Compare archived runs ↗</a></div>
+</section>
+<section id="limits" class="frame">
+<div class="eyebrow">07 &nbsp; / &nbsp; PubMedQA error audit</div>
+<h2>Which mistakes can a router fix?</h2>
+<p>Five policies issued answers for every question. They shared 280 fallback decisions. In 88 cases, none of their five answers was correct. Half of those 88 needed “maybe”.</p>
+<div class="panel">
+<div class="plot"><div class="eyebrow">500 questions · measured and hypothetical</div>
+<div id="ceiling"></div><p id="limitRead" aria-live="polite"></p>
+<small>Perfect selection needs the answer key. Its 412 correct answers are a bound on these five choices, never a model score.</small></div>
+<div class="detail"><label class="eyebrow" for="target">Accuracy target</label>
+<div class="big" id="goal"></div><input type="range" id="target" min="81" max="95" step="0.2" value="85">
+<div id="needed"></div></div></div>
+<p class="finding">A protected challenger learned separate scores for mixed findings and for yes versus no. It improved from 434 to 436 on development but slipped from 404 to 403 here. We kept the previous policy.</p>
+<div class="bar"><h2>Which queue finds more errors?</h2>
+<label>Review slots <select id="slots"><option>25</option><option>50</option><option>100</option><option selected>158</option><option>200</option></select></label></div>
+<div class="review" id="reviewCount" aria-live="polite"></div>
+<p class="small">Same 404 correct answers in every queue. No human judgment is assumed. At 158 slots the learned ranking found one fewer “yes” error. The overall difference was inconclusive, so the earlier queue remains the default.</p>
+<nav><a href="./evidence/v12_causes.md">Failure counts</a><a href="./evidence/v12_ambiguity.md">Meaning of “maybe”</a><a href="./evidence/v12_followup.md">Policy checks</a></nav>
 </section>
 <footer><div class="eyebrow">Methods &amp; downloads</div>
 <nav><a href="./evidence/v12_calibration.pdf">Calibration figure</a><a href="./evidence/v12_verifier.pdf">Verifier figure</a><a href="./evidence/v12_results.md">Results</a><a href="./evidence/v12_balance.json">BioASQ data</a><a href="./evidence/v12_nli.json">Verifier data</a><a href="./evidence/v12_landscape.md">External references</a><a href="./evidence/v12_fa.md" lang="fa">راهنمای مصاحبه</a></nav>

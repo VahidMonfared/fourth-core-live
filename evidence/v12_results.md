@@ -70,6 +70,8 @@ Storing two coordinates with two bits each changed 39/500 student choices with e
 
 ## 4. PubMedQA and the limits of the comparison
 
+[Follow-up investigation](v12_followup.md) · [Target and review simulator](https://vahidmonfared.github.io/fourth-core-live/v12.html#limits)
+
 All 500 official cases counted. The earlier rule remains at **404/500, 80.8%** (95% Wilson interval 77.1–84.0%). We added a frozen, quantized [BioDecision Q6_K](https://huggingface.co/prithivMLmods/biodecision-v2-4b-GGUF/tree/7508127c3d3dbee41053051ff65bc2589a0ab725) reader. Its [source model](https://huggingface.co/lighteternal/biodecision-v2-4b) was fine-tuned upstream on material including PubMedQA. The local reader saw only a question and its supplied evidence. It saw no answer key, external retrieval or conclusion. The laptop switched to battery. The complete first 22 ten-question batches determined the budget before grading. We registered a separate, full-coverage fallback experiment after this interruption. Only the first 220 answers had a new reading, and the other 280 retained the earlier output.
 
 | Experiment | Correct / 500 | Correct in prefix / 220 | Macro F1 | Log loss |

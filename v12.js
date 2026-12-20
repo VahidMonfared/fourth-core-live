@@ -16,14 +16,18 @@ function outcome(data,echo,ds,mode){
   const n=r.by_class.no.true_positive-base.by_class.no.true_positive;
   return {r,delta,n};
 }
-if(typeof module!=="undefined")module.exports={compute,outcome};
+function gaps(target,cap){
+  const need=Math.round(5*target);
+  return [need,need-404,Math.max(0,need-cap.existing_five),Math.max(0,need-cap.perfect_prefix)];
+}
+if(typeof module!=="undefined")module.exports={compute,outcome,gaps};
 if(typeof document!=="undefined"){
 const el=id=>document.getElementById(id);
 const node=(tag,t,c)=>{const e=document.createElement(tag);e.textContent=t;if(c)e.className=c;return e;};
 const row=(s,t)=>{const e=node("div","","row");e.append(node("span",s),node("b",t));return e;};
 const load=async k=>{const r=await fetch("./evidence/v12_"+k+".json");if(!r.ok)throw Error(k);return r.json();};
 const modes={selected:"Calibrated · .30",raw50:"Original · .50",raw16:"Earlier · .16",calibrated50:"Calibrated · .50"};
-Promise.all(["balance","echo","balance_fit","nli"].map(load)).then(([data,echo,fit,claims])=>{
+Promise.all(["balance","echo","balance_fit","nli","causes","risk"].map(load)).then(([data,echo,fit,claims,causes,risk])=>{
   let mode="selected";
   const buttons=Array.from(el("modes").querySelectorAll("button"));
   function draw(){
@@ -69,6 +73,25 @@ Promise.all(["balance","echo","balance_fit","nli"].map(load)).then(([data,echo,f
     el("claims").append(box);
   }
   el("checknote").textContent="Accuracy counts every claim–abstract pair. Sources and comparison rules differ. A referral earns credit only when the evidence is insufficient according to the reference.";
-  draw();calc();el("message").hidden=true;el("ready").hidden=false;
+  function limits(){
+    const target=+el("target").value, c=causes.ceilings;
+    const [need,gap,absent,fallback]=gaps(target,c);
+    el("goal").textContent=target.toFixed(1)+"%";
+    el("needed").replaceChildren(row("Correct needed",need+" / 500"),row("Net gain needed","+"+gap),row("Missing from all five",String(absent)));
+    const host=el("ceiling");host.replaceChildren();
+    for(const [title,v] of [["Retained model",404],["Perfect selection",c.existing_five],["Target",need]]){
+      const rail=node("div","","track");
+      for(let j=0;j<500;j++)rail.append(node("i","",j<v?(v===need?"no":"yes"):""));
+      rail.style.gap="0";rail.setAttribute("aria-hidden","true");rail.style.marginBottom=".65rem";
+      host.append(row(title,fmt(v/500)),rail);
+    }
+    el("limitRead").textContent=fallback?"Even a perfect 220-read prefix would require "+fallback+" more correct fallback answers.":absent?"At least "+absent+" correct choices must come from outside the five answer lists.":"The target fits within the five-choice bound. Finding the right choices without the key remains unresolved.";
+  }
+  function reviews(){
+    const k=el("slots").value, a=risk.models.prior.depth[k],b=risk.models.risk.depth[k];
+    el("reviewCount").replaceChildren(row("Confidence queue",a.errors+" / 96 errors"),row("Learned risk queue",b.errors+" / 96 errors"),row("Retained after risk ranking",b.correct+" / "+b.retained+" correct"),row("Paired comparison","p = "+b.p.toFixed(3)));
+  }
+  el("target").addEventListener("input",limits);el("slots").addEventListener("change",reviews);
+  draw();calc();limits();reviews();el("message").hidden=true;el("ready").hidden=false;
 }).catch(()=>{el("message").textContent="The study data could not be loaded. Use the hosted page or run a local HTTP server and reload.";});
 }
