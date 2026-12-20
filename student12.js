@@ -385,6 +385,10 @@
     timing();
     el('app').hidden=false;
     el('loading').hidden=true;
+    if (typeof location !== 'undefined' && location.hash && typeof document !== 'undefined') {
+      const anchor = document.getElementById(location.hash.slice(1));
+      if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({block: 'start'});
+    }
   }
 
   if (typeof module!=='undefined' && module.exports) {

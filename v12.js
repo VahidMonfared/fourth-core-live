@@ -48,7 +48,7 @@ Promise.all(["balance","echo","balance_fit","nli","causes","risk"].map(load)).th
     el("correct").textContent=r.correct+" correct out of "+r.n;
     el("stats").replaceChildren(row("Balanced accuracy",fmt(r.balanced)),row("“No” precision",fmt(r.by_class.no.precision)),row("Macro F1",r.macro_f1.toFixed(3)));
     const signed=v=>v>0?"+"+v:v<0?"−"+Math.abs(v):"0";
-    el("reading").textContent=(mode==="raw16"?"This is the earlier rule used as a comparison.":"Compared with the earlier .16 rule, the net change is "+signed(delta)+" correct overall and "+signed(n)+" correctly identified “no” answers.")+" "+(ds==="main"?"All 472 questions count, including uncertain ones.":ds==="echo"?"A separate historical sample. The three additional primary successes do not establish significance.":"Six overlapping cases within the 180 were removed. This is a sensitivity analysis.");
+    el("reading").textContent=(mode==="raw16"?"This is the earlier rule used as a comparison.":"Compared with the earlier .16 rule, the net change is "+signed(delta)+" correct overall. "+(n===0?"The count of correctly identified “no” answers is unchanged.":"Change in correctly identified “no” answers is "+signed(n)+"."))+" "+(ds==="main"?"All 472 questions count, including uncertain ones.":ds==="echo"?"A separate historical sample. The three additional primary successes do not establish significance.":"Six overlapping cases within the 180 were removed. This is a sensitivity analysis.");
   }
   buttons.forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;draw();}));
   el("dataset").addEventListener("change",draw);
@@ -93,5 +93,9 @@ Promise.all(["balance","echo","balance_fit","nli","causes","risk"].map(load)).th
   }
   el("target").addEventListener("input",limits);el("slots").addEventListener("change",reviews);
   draw();calc();limits();reviews();el("message").hidden=true;el("ready").hidden=false;
+  if (typeof location !== 'undefined' && location.hash && typeof document !== 'undefined') {
+    const anchor = document.getElementById(location.hash.slice(1));
+    if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({block: 'start'});
+  }
 }).catch(()=>{el("message").textContent="The study data could not be loaded. Use the hosted page or run a local HTTP server and reload.";});
 }
