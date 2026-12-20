@@ -1,0 +1,24 @@
+{
+  "node": "v22.16.0",
+  "batches": 200,
+  "fields_per_batch": 220,
+  "warmup_batches": 30,
+  "table_numbers": 45,
+  "compact_model_json_bytes": 984,
+  "median_batch_us_per_field": 12.361818181818183,
+  "p95_batch_us_per_field": 14.767727272727273,
+  "external": {
+    "tonic": {
+      "correct": 1014,
+      "wrong": 49,
+      "uncheckable": 121
+    },
+    "puch": {
+      "correct": 452,
+      "wrong": 60,
+      "uncheckable": 64
+    }
+  },
+  "matched_scores_directions_and_order": 3300,
+  "interpretation": "Warm batch time per 15-pair field in Node, same laptop. Includes ranking and a checksum. Excludes input preparation, graph, LLM, UI, transport and initial startup."
+}

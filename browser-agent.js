@@ -19,9 +19,10 @@ async function get(file) {
 async function catalog(){
   [study,model,v2,tonic,routing]=await Promise.all([FourthStudy.catalog(),get("intent-model.json"),get("replay.json"),get("evidence/external.json"),get("evidence/routing.json")]);
   study.edge=true;
-  const [data,limits]=await Promise.all([get("evidence/world.json"),get("evidence/world_limits.json")]);
-  world={data,limits};
+  const [data,limits,repeated]=await Promise.all([get("evidence/world.json"),get("evidence/world_limits.json"),get("evidence/thousand.json")]);
+  world={data,limits,repeated};
   study.figures.push(
+    {title:"When does adding spatial information help?",url:"evidence/thousand.png",detail:"In 1,000 matched training and test splits, adding contacts improved the phenotype ranking 658 times, tied 165 times and worsened it 177 times. The same 35 participants recur across splits."},
     {title:"What transfers to melanoma?",url:"evidence/world.png",detail:"A new test in 18 people. The three-state model made one more correct forecast than the simple update in 576 review slots. The difference is uncertain."},
     {title:"How much does spatial information add?",url:"evidence/phenotype_world.png",detail:"Across 35 colorectal patients, adding spatial contacts correctly ordered five more patient pairs out of 306. Composition remains a strong baseline. This is a separate phenotype task."});
   study.sources.push({title:"Xiao et al. · PUCH melanoma IMC",url:"https://doi.org/10.1038/s43856-022-00197-2"},
@@ -116,6 +117,8 @@ async function ask(request,preset,progress,preview) {
   }
   if(topic==="phenotype"){
     data.answer+="\n\nWith three cores, AUROC was "+v2.three.roc_auc.toFixed(3)+". Omitting one region could change the classification of 9 of 35 people.";
+    const {combined:a,composition:b}=world.repeated.methods;
+    data.answer+="\n\nIn a separate test across "+world.repeated.n_splits.toLocaleString("en-US")+" overlapping splits of these 35 people, the four-core model had mean AUROC "+a.mean_auc.toFixed(3)+" versus "+b.mean_auc.toFixed(3)+" for composition alone. It improved in "+b.combined_wins+" splits, tied in "+b.ties+" and declined in "+b.combined_losses+".";
   }
   if(topic==="runtime"){
     const [one,,four]=v2.scaling;

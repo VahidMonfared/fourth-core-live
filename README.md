@@ -10,6 +10,8 @@ The common panel covers 1,014,499 cells in 360 regions from 90 people. On the ne
 
 Ask **How did the models perform on PUCH?** or **PUCH different types only**. Open **Explore all 15 methods**, switch cohorts and expand **Try the 45-count model** to change visible observations and recompute a shortlist. This calculator demonstrates the transparent counts-only alternative. Its editable example is in-sample.
 
+[Download the 984-byte model](evidence/pocket.json) · [Ranking parity and timing](evidence/pocket_bench.json) · [1,000 phenotype holdouts](evidence/thousand.json)
+
 ## Try a two-minute audit
 
 Jump to [a sign reversal](https://vahidmonfared.github.io/fourth-core-live/?case=reversal), [a failed forecast](https://vahidmonfared.github.io/fourth-core-live/?case=miss), [the shortlist](https://vahidmonfared.github.io/fourth-core-live/?case=rank), [the budget experiment](https://vahidmonfared.github.io/fourth-core-live/?case=budget) or [external evidence](https://vahidmonfared.github.io/fourth-core-live/?case=transfer).

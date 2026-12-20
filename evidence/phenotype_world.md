@@ -64,12 +64,18 @@ A targeted search for Schürch CODEX, CLR, DII, patient-level prediction, leave-
 
 ## Reproduction and uncertainty
 
+**Extension after the first 100 splits.** We kept the same training and test sizes and extended the sequence to 1,000 splits, adding composition alone. The first 100 memberships and previous scores reproduced. Mean test AUC was 0.9041 for composition and contacts and 0.8659 for composition alone. The combined model ranked an average of 2.14 additional CLR–DII pairs correctly out of 56. It improved on 658 splits, tied on 165 and declined on 177. The central 80% of the combined scores spanned 0.804 to 1.000. The same 35 people recur in the splits. These figures measure sensitivity to training choices and give no independent sample size increase. [Extended results](thousand.json).
+
+![Change in correct rankings across 1,000 splits](thousand.png)
+
 Run the following after the original phenotype analysis, using the pinned research environment.
 
 ```text
 python scripts/phenotype_world.py
 python scripts/phenotype_world_holdout.py
 python scripts/phenotype_world_figure.py
+python scripts/thousand.py
+python scripts/thousand_figure.py
 ```
 
 The patient scores and penalties, metrics and paired differences, holdout split membership and AUCs, split summary and vector plot are available for review. The classification and differential enrichment notebooks were inspected as text only. The archive SHA-256 was `1f9f045ab021bf9a38b5fdd9d1e2746b2751cdbefeb9ac04ff967bc7e2eaed96`.

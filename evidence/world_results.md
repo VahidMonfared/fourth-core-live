@@ -26,6 +26,10 @@ For each pair, store its training frequencies across three states, depleted, enr
 
 The primary model averages p and softmax(log p + XW). The regularized residual uses visible link support, size, abundance, effects under multiple neighborhood sizes and local-reference summaries. The L2 penalty is 60 times the sum of squared coefficients, with group-excluded training priors. XGBoost, Extra Trees, logistic models, V2 and spatial summaries receive the same eight opportunities. The count model and primary model each got 452 correct on PUCH, but made 60 versus 55 wrong calls and left 64 versus 69 unverifiable. Identical totals do not establish equivalence.
 
+### Can the browser ranking be checked independently?
+
+The [compact JSON model](pocket.json) is 984 bytes with counts, labels and the update rule. The same JavaScript ranker that runs in the demo matched the Python scores within 10⁻¹², with identical directions and ordering across all 3,300 pair forecasts on 220 external fields. The comparison used Node 22.16.0 on one laptop. Across 200 warm batches, the median time per field was 12.36 microseconds and the 95th percentile was 14.77 microseconds. This includes sorting and a checksum. It excludes feature generation, graphs, the UI, the LLM, transport and startup. The [timing record](pocket_bench.json) describes this specific run. Device and competing workloads matter.
+
 ## Primary and secondary evidence
 
 - On PUCH the model had 452 correct, 55 incorrect and 69 uncheckable calls. Yield was 78.47% (95% interval 72.40–84.55%). Agreement among the 507 scorable calls was 89.15%. Of 18 people, six had higher yield than the update, nine tied and three had lower yield. The paired difference was +0.17 percentage points (−1.22 to +1.39, exact two-sided sign-flip p = 1.00).
