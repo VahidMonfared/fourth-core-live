@@ -231,6 +231,7 @@ def replicate(source, directory, models):
     frame, classes = read_table(path,source=="crc")
     xy = frame[["x","y"]].to_numpy(dtype=float)
     totals = {}
+    records = defaultdict(list)
     for rows in donor_groups(frame,xy):
         k = len(rows)
         out = totals.setdefault(k,dict(n_people=0,n_fields=0,cells=0,correct=0,wrong=0,uncheckable=0))
@@ -238,6 +239,7 @@ def replicate(source, directory, models):
         out["n_fields"] += k
         out["cells"] += sum(map(len,rows))
         fields = [field_summary(xy[r],classes[r]) for r in rows]
+        rotations = []
         for i in range(k):
             pairs, signs = forecast(fields[:i]+fields[i+1:],models[k-1])
             target = fields[i]
@@ -245,10 +247,17 @@ def replicate(source, directory, models):
             o = target["observed"][pairs]
             eligible = (e>=5) & (o!=e)
             correct = eligible & ((o>e)==signs)
+            # Keep field order and the original ranking. Never log individual rows.
+            rotations.append([len(rows[i]),target["observed"].astype(int).tolist(),
+                              pairs.tolist(),signs.astype(int).tolist(),
+                              np.where(eligible,o>e,2).astype(int).tolist()])
             out["correct"] += int(correct.sum())
             out["wrong"] += int((eligible & ~correct).sum())
             out["uncheckable"] += int((~eligible).sum())
+        records[k].append(json.dumps(rotations,separators=(",",":")))
     for k, out in sorted(totals.items()):
+        require(len(set(records[k]))==len(records[k]), "Expected distinct donor blocks")
+        out["ranked_sha256"]=hashlib.sha256("\n".join(sorted(records[k])).encode()).hexdigest()
         require(out["n_people"]*k==out["n_fields"] and
                 out["correct"]+out["wrong"]+out["uncheckable"]==8*out["n_fields"], "Slot count")
         print("REPLICA "+json.dumps(dict(source=source,fields_per_person=k,**out)), flush=True)
