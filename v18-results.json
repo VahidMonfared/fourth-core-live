@@ -1,0 +1,42 @@
+{
+  "input": 180,
+  "n": 179,
+  "correct": 174,
+  "base": 154,
+  "valid_n": 108,
+  "valid": 103,
+  "blocked_n": 71,
+  "blocked": 71,
+  "fixed": 21,
+  "losses": 1,
+  "raw_hits": 175,
+  "interval": [
+    93.63,
+    98.8
+  ],
+  "paired_p": 1.0967254638671875e-05,
+  "work": [
+    {
+      "cold": 79.6817,
+      "repeat": 48.7101,
+      "wallMs": 13019.232,
+      "cpuMs": 13719,
+      "peakMiB": 107.9609
+    },
+    {
+      "cold": 49.0015,
+      "repeat": 2.6686,
+      "wallMs": 4527.3066,
+      "cpuMs": 5984,
+      "peakMiB": 96.5234
+    }
+  ],
+  "geometry": {
+    "real_maps": 140,
+    "real_cells": 251028,
+    "pairs": 21,
+    "fields": 23520,
+    "stress_maps": 108,
+    "largest_numeric_difference": 5.4569682106375694e-12
+  }
+}
