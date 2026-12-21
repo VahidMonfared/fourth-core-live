@@ -1,0 +1,11 @@
+{
+  "n": 180,
+  "correct": 177,
+  "base": 145,
+  "valid_n": 108,
+  "valid": 105,
+  "blocked": 72,
+  "blocked_n": 72,
+  "fixed": 33,
+  "losses": 1
+}

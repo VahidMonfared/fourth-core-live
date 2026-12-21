@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>Fourth Core · Spatial agent lab</title><link rel="stylesheet" href="v17-lab.css">
+</head><body>
+<header><div class="shell top"><a href="./">Fourth Core</a><span>SPATIAL AGENT LAB &nbsp; / &nbsp; 17.1</span><a href="#evaluation">Evaluation ↓</a></div></header>
+<main class="shell">
+<div class="heading"><div><h1>Ask about three tissue cores</h1><p>Check a cell pair in three visible samples. Keep the fourth aside until you review the evidence.</p></div><span class="pill" id="ready">Loading study…</span></div>
+<div class="layout">
+<form id="compose" autocomplete="off">
+<fieldset id="controls" disabled>
+<div class="selectors">
+<label>Patient<select id="patient"></select></label><label>Pair<select id="pair"></select></label><label>Held out<select id="hidden"></select></label>
+</div>
+<label for="question">Research question</label>
+<textarea id="question" required maxlength="300" rows="4" spellcheck="false" autocorrect="off">Count observed and expected links in the selected cores.</textarea>
+<button class="primary" id="run" type="submit">Run agent ↗</button>
+<div class="quick"><button type="button" data-example="0">Forecast</button><button type="button" data-example="1">Count links</button><button type="button" data-example="2">Local grid</button><button type="button" data-example="3">Test refusal</button></div>
+<p class="hint">An example fills the question. Press Run agent to execute. Use English and public study cases only. Do not enter identifiable information.</p>
+</fieldset></form>
+<section id="out" aria-live="polite" tabindex="-1">
+<div class="top"><span id="route">Evidence</span><span id="runtime"></span></div>
+<h2 id="title">Select a question to begin</h2>
+<div id="reply">Your answer will appear here. You can also name a patient, both cell types and a reserved core in the question.</div>
+<div id="proof"></div>
+</section></div>
+<section class="mapPanel" id="maps" hidden>
+<div class="top"><h2>Spatial evidence</h2><div id="legend"></div></div>
+<div class="plots" id="plots"></div>
+<p>Each point is a measured cell position. Color marks the selected populations. The score is the log₂ ratio of observed to expected neighbor links with 0.5 added to each. Positive values indicate more links than expected.</p>
+</section>
+<section id="review" hidden><h2>Review the held-out core</h2><p id="reviewText"></p>
+<div id="decision"><label class="check"><input type="checkbox" id="confirm"> I reviewed the three visible cores and want to check this draft against the fourth.</label>
+<div class="quick"><button id="reveal" disabled>Confirm and reveal</button><button id="reject">Reject draft</button></div></div>
+<p class="hint">Self-confirmation is a demo workflow. The maps are public. No clinician has approved these results.</p></section>
+<section id="evaluation"><div class="top"><h2>How reliable is this agent?</h2><span class="pill">English research tasks</span></div>
+<div class="numbers" id="numbers"></div>
+<p><strong>Exact Task Success Rate</strong> counts a request once only if every required step passes. For a spatial task this includes the right tool, patient, cell pair and core, checked numbers, exact response and pending review. Invalid requests must produce the intended response. An unresolved handoff earns zero.</p>
+<p id="compare"></p>
+<p class="hint">These AI-authored prompts cover three public selections. This benchmark measures task handling. It cannot establish clinical accuracy, general language performance or a worldwide ranking.</p></section>
+<footer>Local inference · Public study data · Research demonstration only<br>
+<a href="https://doi.org/10.17632/mpjzbtfgfr.1">Spatial dataset</a> · <a href="https://github.com/VahidMonfared/fourth-core/blob/codex/v17-typed-agent/docs/v17_results.md">Method and results</a> · <a href="./">Original app</a></footer>
+</main>
+<script src="browser-study.js"></script><script src="router.js"></script><script src="scope.js"></script>
+<script src="challenge.js"></script><script src="pocket.js"></script><script src="score-v4.js"></script>
+<script src="team.js"></script><script src="reliability.js"></script><script src="evidence-lab.js"></script>
+<script src="browser-agent.js"></script><script src="review-v5.js"></script><script src="v5-agent.js"></script>
+<script src="v7-base.js"></script><script src="v6-agent.js"></script><script src="v8-agent.js"></script>
+<script src="v6-library.js"></script><script src="v14-selection.js"></script>
+<script src="v17-student.js"></script><script src="v17-proof.js"></script><script src="v17r-typed.js"></script>
+<script src="v17-reference.js"></script><script src="v17-lab.js"></script>
+</body></html>
