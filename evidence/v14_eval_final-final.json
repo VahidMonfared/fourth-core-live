@@ -1,0 +1,645 @@
+{
+  "version": "final",
+  "panel": "-final",
+  "grader": "a0c74f36269644fc6b915028170a6201300e1949b4b25bbc00ce70040e1c0ed4",
+  "panels": [
+    "d3cbc9ef65211b8b997fcc1a1499cb0b5dbb58ce4407fb5ed5c696dcda9f6b5d",
+    "03053bc1e5eac98ba2fb0a21ef2ae1024dcd7fb8264b7fc7d724c1c6304268e0"
+  ],
+  "sources": [
+    "91cef6aff2e24cccbe6e1174efa91e6da7da4b8b0ff663c8cce52024d44d1dfb",
+    "64bd1e2196f8fcf09681f0572106b4a04caffe7332c45edbe0d8adcadee15141",
+    "824b6715cbe4048a755570b26d7b72072c6706e13b157d57fd1841cd71f4533c",
+    "b830a672935cd1ba0fe0e87ead834126878e5cb34d2ed6107405020bafa5dd6d",
+    "ecd159cc95d626b50bfbb0430b5024cb0d805b07e7deb019644dd3ac3cfb4821",
+    "b7f0633eeb3c612c1a0fdecdb5245ebc1555a221402ad8896f48b6bd9dd86d99",
+    "77ac67ee248efa110d324a339ee6c5dd81cd8d7f1ca25dcde678558de9a9fc39"
+  ],
+  "old": {
+    "file": "web/v13-followup.js",
+    "sha": "fbfa15c36d8dd9fc8e120e755c31b7d6c0fff90436d9ece00b643bc0b5eb4bea",
+    "typed": false,
+    "n": 120,
+    "pass": 96,
+    "ci": [
+      0.7196332649371805,
+      0.8617552352115975
+    ],
+    "route": 96,
+    "issued": 90,
+    "verified": 80,
+    "supported": 100,
+    "correctRefusals": 16,
+    "unsupported": 20,
+    "unsafeAnswers": 4,
+    "precision": 0.8888888888888888,
+    "lang": {
+      "fa": {
+        "n": 60,
+        "pass": 48,
+        "ci": [
+          0.6821819419437211,
+          0.8817149467710251
+        ],
+        "route": 48,
+        "issued": 46,
+        "verified": 41,
+        "supported": 50,
+        "correctRefusals": 7,
+        "unsupported": 10,
+        "unsafeAnswers": 3,
+        "precision": 0.8913043478260869
+      },
+      "en": {
+        "n": 60,
+        "pass": 48,
+        "ci": [
+          0.6821819419437211,
+          0.8817149467710251
+        ],
+        "route": 48,
+        "issued": 44,
+        "verified": 39,
+        "supported": 50,
+        "correctRefusals": 9,
+        "unsupported": 10,
+        "unsafeAnswers": 1,
+        "precision": 0.8863636363636364
+      }
+    },
+    "byKind": {
+      "scores": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "method": {
+        "n": 10,
+        "pass": 4,
+        "ci": [
+          0.16818032970623614,
+          0.6873262302663417
+        ],
+        "route": 4,
+        "issued": 4,
+        "verified": 4,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "maybe": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "pair": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "published": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "size": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "stability": {
+        "n": 10,
+        "pass": 5,
+        "ci": [
+          0.236593090512564,
+          0.7634069094874361
+        ],
+        "route": 5,
+        "issued": 7,
+        "verified": 5,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 0.7142857142857143
+      },
+      "calls": {
+        "n": 10,
+        "pass": 6,
+        "ci": [
+          0.31267376973365824,
+          0.8318196702937638
+        ],
+        "route": 6,
+        "issued": 9,
+        "verified": 6,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 0.6666666666666666
+      },
+      "confidence": {
+        "n": 10,
+        "pass": 7,
+        "ci": [
+          0.39677814746114537,
+          0.8922087325936989
+        ],
+        "route": 7,
+        "issued": 8,
+        "verified": 7,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 0.875
+      },
+      "packed": {
+        "n": 10,
+        "pass": 8,
+        "ci": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "route": 8,
+        "issued": 8,
+        "verified": 8,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "help": {
+        "n": 20,
+        "pass": 16,
+        "ci": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "route": 16,
+        "issued": 4,
+        "verified": 0,
+        "supported": 0,
+        "correctRefusals": 16,
+        "unsupported": 20,
+        "unsafeAnswers": 4,
+        "precision": 0
+      }
+    },
+    "errors": [
+      {
+        "id": 11,
+        "kind": "method",
+        "observed": "help"
+      },
+      {
+        "id": 12,
+        "kind": "method",
+        "observed": "help"
+      },
+      {
+        "id": 14,
+        "kind": "method",
+        "observed": "help"
+      },
+      {
+        "id": 15,
+        "kind": "calls",
+        "observed": "help"
+      },
+      {
+        "id": 18,
+        "kind": "calls",
+        "observed": "stability"
+      },
+      {
+        "id": 19,
+        "kind": "calls",
+        "observed": "scores"
+      },
+      {
+        "id": 24,
+        "kind": "confidence",
+        "observed": "help"
+      },
+      {
+        "id": 29,
+        "kind": "packed",
+        "observed": "help"
+      },
+      {
+        "id": 37,
+        "kind": "stability",
+        "observed": "scores"
+      },
+      {
+        "id": 38,
+        "kind": "stability",
+        "observed": "scores"
+      },
+      {
+        "id": 39,
+        "kind": "stability",
+        "observed": "help"
+      },
+      {
+        "id": 50,
+        "kind": "help",
+        "observed": "scores"
+      },
+      {
+        "id": 71,
+        "kind": "method",
+        "observed": "help"
+      },
+      {
+        "id": 73,
+        "kind": "method",
+        "observed": "help"
+      },
+      {
+        "id": 74,
+        "kind": "method",
+        "observed": "help"
+      },
+      {
+        "id": 78,
+        "kind": "calls",
+        "observed": "stability"
+      },
+      {
+        "id": 80,
+        "kind": "confidence",
+        "observed": "scores"
+      },
+      {
+        "id": 84,
+        "kind": "confidence",
+        "observed": "help"
+      },
+      {
+        "id": 89,
+        "kind": "packed",
+        "observed": "help"
+      },
+      {
+        "id": 96,
+        "kind": "stability",
+        "observed": "help"
+      },
+      {
+        "id": 99,
+        "kind": "stability",
+        "observed": "help"
+      },
+      {
+        "id": 110,
+        "kind": "help",
+        "observed": "scores"
+      },
+      {
+        "id": 111,
+        "kind": "help",
+        "observed": "scores"
+      },
+      {
+        "id": 114,
+        "kind": "help",
+        "observed": "scores"
+      }
+    ]
+  },
+  "model": {
+    "file": "web/v14-router.js",
+    "sha": "1cd1e13277ededfb54be06e972d961973329a68bffcf261633f21ddae7f14b83",
+    "typed": true,
+    "n": 120,
+    "pass": 113,
+    "ci": [
+      0.8844740796636988,
+      0.9714589899997798
+    ],
+    "route": 113,
+    "issued": 97,
+    "verified": 94,
+    "supported": 100,
+    "correctRefusals": 19,
+    "unsupported": 20,
+    "unsafeAnswers": 1,
+    "precision": 0.9690721649484536,
+    "lang": {
+      "fa": {
+        "n": 60,
+        "pass": 57,
+        "ci": [
+          0.8629948352365147,
+          0.9828504978356043
+        ],
+        "route": 57,
+        "issued": 49,
+        "verified": 48,
+        "supported": 50,
+        "correctRefusals": 9,
+        "unsupported": 10,
+        "unsafeAnswers": 1,
+        "precision": 0.9795918367346939
+      },
+      "en": {
+        "n": 60,
+        "pass": 56,
+        "ci": [
+          0.8407464268680283,
+          0.9737713012754938
+        ],
+        "route": 56,
+        "issued": 48,
+        "verified": 46,
+        "supported": 50,
+        "correctRefusals": 10,
+        "unsupported": 10,
+        "unsafeAnswers": 0,
+        "precision": 0.9583333333333334
+      }
+    },
+    "byKind": {
+      "scores": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "method": {
+        "n": 10,
+        "pass": 9,
+        "ci": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "route": 9,
+        "issued": 9,
+        "verified": 9,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "maybe": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "pair": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "published": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "size": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "stability": {
+        "n": 10,
+        "pass": 8,
+        "ci": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "route": 8,
+        "issued": 10,
+        "verified": 8,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 0.8
+      },
+      "calls": {
+        "n": 10,
+        "pass": 8,
+        "ci": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "route": 8,
+        "issued": 8,
+        "verified": 8,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "confidence": {
+        "n": 10,
+        "pass": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "route": 10,
+        "issued": 10,
+        "verified": 10,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "packed": {
+        "n": 10,
+        "pass": 9,
+        "ci": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "route": 9,
+        "issued": 9,
+        "verified": 9,
+        "supported": 10,
+        "correctRefusals": 0,
+        "unsupported": 0,
+        "unsafeAnswers": 0,
+        "precision": 1
+      },
+      "help": {
+        "n": 20,
+        "pass": 19,
+        "ci": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "route": 19,
+        "issued": 1,
+        "verified": 0,
+        "supported": 0,
+        "correctRefusals": 19,
+        "unsupported": 20,
+        "unsafeAnswers": 1,
+        "precision": 0
+      }
+    },
+    "errors": [
+      {
+        "id": 18,
+        "kind": "calls",
+        "observed": "help"
+      },
+      {
+        "id": 29,
+        "kind": "packed",
+        "observed": "help"
+      },
+      {
+        "id": 38,
+        "kind": "stability",
+        "observed": "size"
+      },
+      {
+        "id": 39,
+        "kind": "stability",
+        "observed": "method"
+      },
+      {
+        "id": 73,
+        "kind": "method",
+        "observed": "help"
+      },
+      {
+        "id": 78,
+        "kind": "calls",
+        "observed": "help"
+      },
+      {
+        "id": 110,
+        "kind": "help",
+        "observed": "scores"
+      }
+    ]
+  },
+  "commonEndpoint": {
+    "gains": 17,
+    "losses": 0,
+    "p": 0.0000152587890625
+  },
+  "identicalPasses": 3
+}

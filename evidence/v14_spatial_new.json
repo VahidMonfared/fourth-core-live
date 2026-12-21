@@ -1,0 +1,214 @@
+{
+  "questions": "4081d357951664bf17aac099fdb6dad05faa3e1f991834bf63d74aa94f31e2d4",
+  "harness": "6d62b3fc4e71b5ae488fa6768ca7087410e9a2ea520299ad5894e81b5386e5ab",
+  "guard": "dab3b5b30984511a4411a0a3ad979249b8ae55d39ae299123328f74d6b622924",
+  "standard": {
+    "prior": {
+      "byKind": {
+        "audit": 10,
+        "grid": 12,
+        "support": 7,
+        "refuse": 12,
+        "mismatch": 6,
+        "multiple": 6
+      },
+      "misses": [
+        {
+          "id": 10,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 11,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 30,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 31,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 33,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 34,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 35,
+          "kind": "support",
+          "got": "audit"
+        }
+      ],
+      "success": 53,
+      "total": 60
+    },
+    "current": {
+      "byKind": {
+        "audit": 10,
+        "grid": 12,
+        "support": 9,
+        "refuse": 12,
+        "mismatch": 6,
+        "multiple": 6
+      },
+      "misses": [
+        {
+          "id": 10,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 11,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 31,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 33,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 35,
+          "kind": "support",
+          "got": "audit"
+        }
+      ],
+      "success": 55,
+      "total": 60
+    },
+    "gained": 2,
+    "lost": 0
+  },
+  "guarded": {
+    "prior": {
+      "byKind": {
+        "audit": 9,
+        "grid": 12,
+        "support": 9,
+        "refuse": 12,
+        "mismatch": 4,
+        "multiple": 4
+      },
+      "misses": [
+        {
+          "id": 8,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 10,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 11,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 30,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 31,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 35,
+          "kind": "support",
+          "got": "support"
+        },
+        {
+          "id": 50,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 51,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 55,
+          "kind": "multiple",
+          "got": "refuse"
+        },
+        {
+          "id": 57,
+          "kind": "multiple",
+          "got": "refuse"
+        }
+      ],
+      "success": 50,
+      "total": 60
+    },
+    "current": {
+      "byKind": {
+        "audit": 9,
+        "grid": 12,
+        "support": 10,
+        "refuse": 12,
+        "mismatch": 5,
+        "multiple": 5
+      },
+      "misses": [
+        {
+          "id": 8,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 10,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 11,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 31,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 35,
+          "kind": "support",
+          "got": "support"
+        },
+        {
+          "id": 51,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 57,
+          "kind": "multiple",
+          "got": "refuse"
+        }
+      ],
+      "success": 53,
+      "total": 60
+    },
+    "gained": 3,
+    "lost": 0
+  }
+}

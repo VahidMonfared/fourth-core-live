@@ -1,0 +1,49 @@
+{
+  "n": 118,
+  "pass_count": 114,
+  "old": 94,
+  "rate": 0.9661016949152542,
+  "interval": "91.6%–98.7%",
+  "gained": 23,
+  "lost": 3,
+  "p": 8.797645568847656e-05,
+  "correct_refusals": 20,
+  "verified": 94,
+  "missed": 4,
+  "removed": [
+    95,
+    97
+  ],
+  "en": [
+    58,
+    60
+  ],
+  "fa": [
+    56,
+    58
+  ],
+  "scope": "Post hoc repetition check. Unicode normalization, case folding, Persian numeral and letter variants, punctuation and spacing. Similar meanings may remain.",
+  "files": {
+    "tests/v13-analyst-cases.json": "2f7892000d6edd4a1d11e69e082b55ccfb160f2fde71484da636719a10d13de5",
+    "tests/v13-analyst-holdout.json": "1c76c3fd35ab50398664d1bca5c03a545c2ce6a6a94f005916eef8b7109db2b8",
+    "tests/v13-analyst-replication.json": "223e50f033813c12f461d4010a8aef8dbb349bc0da08fcbbda0586d87cc3581b",
+    "tests/v13-en-probes.json": "2892d4e2ccd74eeb5c4589c08eed98475c054bd7aff26446b343bb274e71cbea",
+    "tests/v13-fa-probes.json": "c5b003fe20b9b944ebb7a33e9b7e67f5e0cd3dde6cda40c7c26601f78df265ab",
+    "tests/v13-independent.json": "f4b1519a5dcc1663fab5802baae7bd83732178b7a83f63a8f717fc7540b411eb",
+    "tests/v13-visitors.json": "14ba96a00f5c46c4be64bcdef8b5bd9ddca7c5764cf69b2749298f862ee559ec",
+    "tests/v14-en.json": "1fd9e8ed49d7c5b2d7c2d2ccccdc5c8777064d6fd8ca921cfbc3c2193653038e",
+    "tests/v14-fa.json": "b5f5ff27e03974a27b3e213f5adf4d53d0e493af2b0d4f8341b9427364863cca",
+    "tests/v14-en-new.json": "223547855f95753613c0aa009addb9de76655c8bf150102e3473d2320f7a7ecf",
+    "tests/v14-fa-new.json": "2ee955e053308e5e829a931356f9a5cb0d8f64c2e2ad450cb7037543c4e9036f",
+    "tests/v14-en-final.json": "d3cbc9ef65211b8b997fcc1a1499cb0b5dbb58ce4407fb5ed5c696dcda9f6b5d",
+    "tests/v14-fa-final.json": "03053bc1e5eac98ba2fb0a21ef2ae1024dcd7fb8264b7fc7d724c1c6304268e0",
+    "tests/v14-en-blind.json": "5ebfcf6cd359627ac6d5f93b8f485b639f4ed41162beaf1604c1b991f189d783",
+    "tests/v14-fa-blind.json": "d5aed551000bc3df286ba97875442558d01ee6183437927e7d05e65b6ebffbb3",
+    "tests/v14-router.js": "00f387a376eba87327c9542983e641f7bbba46bf82b2ba37bbf46a49e44993f8",
+    "web/v13.html": "3fdbc75f60a42f2c7a1775dceee64e8c0f1c9d399783104474e919d0ec5db55c",
+    "web/v14-router.js": "eddb2223131e3c14e943e7778d1e723b4f5a92873b65be447a3339fac5160239",
+    "web/v13-followup.js": "fbfa15c36d8dd9fc8e120e755c31b7d6c0fff90436d9ece00b643bc0b5eb4bea",
+    "scripts/v14_unique.py": "1231f33550d3a3c331aac7105a216de7f7b8d2f96a719520e6009ab35b30d88d",
+    "results/v14_eval_audit-blind.json": "73635eb90ce007cf2d7e618031caa01bb4bb71f9bee0e0342a9748c908efc0da"
+  }
+}

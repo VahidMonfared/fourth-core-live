@@ -1,0 +1,24 @@
+.check-link14 { display:inline-block; font-size:.93rem; font-weight:600; color:var(--teal); text-underline-offset:.2em; padding:.35rem 0 }
+#agent-audit { scroll-margin-top: 6rem; margin: 1.6rem 0; padding: clamp(1rem,2vw,1.8rem); background: var(--white); border: 1px solid var(--line); border-radius: 1rem; overflow-wrap:anywhere }
+#agent-audit:empty { display:none }
+#agent-audit .a14-top { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap }
+#agent-audit .a14-top>div { flex: 1 1 28rem }
+#agent-audit .a14-kicker { color:var(--teal); font:600 .79rem var(--mono); text-transform: uppercase; letter-spacing:.06em }
+#agent-audit h2 { font: normal clamp(1.45rem,2.6vw,2rem)/1.15 var(--serif); margin:.48rem 0 }
+#agent-audit p { margin:.36rem 0; max-width:86ch; line-height:1.5 }
+#agent-audit .a14-run { color:white; background:var(--teal); padding:.8rem 1.1rem; border-radius:.65rem; font-weight:600 }
+#agent-audit .a14-run:hover:not(:disabled) { background:var(--midnight) }
+#agent-audit .a14-status { font-weight:600; color:var(--teal) }
+#agent-audit .a14-status:empty { display:none }
+#agent-audit .a14-scores { margin:.9rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.8rem }
+#agent-audit .a14-card { padding:.75rem; border:1px solid var(--line); border-radius:.68rem; font-weight:600; font-size:.92rem; line-height:1.3 }
+#agent-audit .a14-card:first-child { background:var(--sea) }
+#agent-audit .a14-card strong { display:block; font:600 1.5rem var(--mono); margin:.45rem 0 }
+#agent-audit small, #agent-audit .a14-note { color:var(--sub); font-size:.88rem; font-weight:400 }
+#agent-audit details { border-top:1px solid var(--line); font-size:.94rem; padding:.7rem 0 }
+#agent-audit .a14-note + details, #agent-audit details details:first-of-type { margin-top:.8rem }
+#agent-audit summary { color:var(--teal); width:auto }
+#agent-audit details details { padding-inline-start:.75rem }
+#agent-audit .a14-miss, #agent-audit .a14-miss summary { color:var(--rust) }
+#agent-audit .a14-output { padding:.65rem; color:var(--ink); background:var(--paper); white-space:pre-wrap }
+#agent-audit a { display:inline-block; font-weight:600; margin-top:.35rem }

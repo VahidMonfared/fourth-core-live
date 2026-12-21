@@ -1,0 +1,13 @@
+# V14 · Can the reader tell when one result changes its mind?
+
+The historical 500 PubMedQA questions are a reused benchmark. Treat these as exploratory comparisons. The primary risk is an incorrect yes/no assertion where the label is maybe. A label of maybe is distinct from declining to answer. Keep V13 secondary retrieval as the control on the same 500 questions. Freeze this policy and predictions before unlocking the test key.
+
+Use three nested sets of features. The compact set combines the frozen readers and answer-order disagreement. The conditional set adds the earlier mixed/consistent/insufficient probe. The intervention set also uses the four matched-header views, including Jensen–Shannon divergence from the full results, direction change, support loss, and negation contrast. All features are label-free. None uses the example's identity, its answer key or a test neighbor. The new heads are linear classifiers with L2 regularization. No generative weights are updated.
+
+Choose regularization separately within each set on development predictions from five repeats of five-fold stratified cross-validation. Fit a three-way model by log loss and a separate maybe detector by binary log loss. Train the final coefficients on all 500 development questions. Blend three-way and binary maybe probabilities, keep conditional yes/no odds. The control retrieval predictions are also out of fold during selection. Use a bounded probability mixture with weights chosen for development accuracy, breaking ties by macro F1 then log loss. Include weight zero. The primary accuracy arm uses intervention features. Keep all arms even when a control wins.
+
+Separately, transfer the development threshold for at least 50% maybe recall, preserving the control yes/no decision unless the uncertainty gate fires. Choose the highest threshold meeting the recall target. For review use the original control labels unchanged. Sort by estimated error of the control label using the blended head, or by estimated probability of a missed maybe. A cheaper cascade sends only the 40% most at risk under the conditional head to intervention scoring. The remaining scores come from the conditional head. Report simulated incremental calls, never measured GPU savings for this replay. Compare the primary review budget of 100 of 500 with the V13 margin queue. No review credit, no simulated corrections. Record all budgets including zero.
+
+External comparison uses the same ten archived readers, unchanged paired keys, exact two-sided McNemar and Holm correction. Historical GPT-4 Medprompt and Medmarks Claude values are unpaired references only. Test uncertainty intervals cannot correct for iterative reuse.
+
+## Measurements

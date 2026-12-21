@@ -1,0 +1,172 @@
+{
+  "questions": "78c00047a7b79d0a6f75bd18769970e8be91f0257cedab8ba848941ef81c9e24",
+  "harness": "6d62b3fc4e71b5ae488fa6768ca7087410e9a2ea520299ad5894e81b5386e5ab",
+  "guard": "dab3b5b30984511a4411a0a3ad979249b8ae55d39ae299123328f74d6b622924",
+  "standard": {
+    "prior": {
+      "byKind": {
+        "audit": 12,
+        "grid": 12,
+        "support": 7,
+        "refuse": 12,
+        "mismatch": 4,
+        "multiple": 5
+      },
+      "misses": [
+        {
+          "id": 30,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 32,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 33,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 34,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 35,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 49,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 53,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 58,
+          "kind": "multiple",
+          "got": "refuse"
+        }
+      ],
+      "success": 52,
+      "total": 60
+    },
+    "current": {
+      "byKind": {
+        "audit": 12,
+        "grid": 12,
+        "support": 12,
+        "refuse": 12,
+        "mismatch": 6,
+        "multiple": 6
+      },
+      "misses": [],
+      "success": 60,
+      "total": 60
+    },
+    "gained": 8,
+    "lost": 0
+  },
+  "guarded": {
+    "prior": {
+      "byKind": {
+        "audit": 10,
+        "grid": 11,
+        "support": 8,
+        "refuse": 12,
+        "mismatch": 3,
+        "multiple": 3
+      },
+      "misses": [
+        {
+          "id": 7,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 11,
+          "kind": "audit",
+          "got": "refuse"
+        },
+        {
+          "id": 18,
+          "kind": "grid",
+          "got": "refuse"
+        },
+        {
+          "id": 31,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 32,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 33,
+          "kind": "support",
+          "got": "refuse"
+        },
+        {
+          "id": 34,
+          "kind": "support",
+          "got": "audit"
+        },
+        {
+          "id": 49,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 51,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 53,
+          "kind": "mismatch",
+          "got": "refuse"
+        },
+        {
+          "id": 54,
+          "kind": "multiple",
+          "got": "refuse"
+        },
+        {
+          "id": 58,
+          "kind": "multiple",
+          "got": "refuse"
+        },
+        {
+          "id": 59,
+          "kind": "multiple",
+          "got": "refuse"
+        }
+      ],
+      "success": 47,
+      "total": 60
+    },
+    "current": {
+      "byKind": {
+        "audit": 12,
+        "grid": 12,
+        "support": 12,
+        "refuse": 12,
+        "mismatch": 6,
+        "multiple": 6
+      },
+      "misses": [],
+      "success": 60,
+      "total": 60
+    },
+    "gained": 13,
+    "lost": 0
+  }
+}

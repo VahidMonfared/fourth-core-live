@@ -1,5 +1,11 @@
 # Fourth Core
 
+## [Study 14 · Can the agent complete the task?](https://vahidmonfared.github.io/fourth-core-live/v13.html#agent-metrics)
+
+[Run the spatial checks](https://vahidmonfared.github.io/fourth-core-live/#agent-audit) · [Evidence and limits](evidence/v14_results.md) · [راهنمای فارسی](https://vahidmonfared.github.io/fourth-core-live/evidence/v14_fa.md)
+
+On a new 60-question spatial challenge the standard agent completed 55 tasks. The results guide passed 114 of 118 bilingual tasks after excluding two repeats. These AI-authored prompts evaluate the research interface. The four-view reader scored 406/500 on reused PubMedQA, so the earlier 412/500 secondary reader remains the stronger benchmark.
+
 ## [Study 13 · Learning from similar errors](https://vahidmonfared.github.io/fourth-core-live/v13.html#memory)
 
 On 500 PubMedQA questions the frozen reader got 404 right. The primary retrieval rule reached 405. A secondary rule selected by development log loss reached 412 (82.4%). Its four-answer lead over the strongest archived single reader was inconclusive. It identified nine of the 55 “maybe” items. The comparison uses a familiar benchmark and cannot establish a world ranking.

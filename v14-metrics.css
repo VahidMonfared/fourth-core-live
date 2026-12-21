@@ -1,0 +1,25 @@
+#agent-metrics{margin:1.75rem 0 2.2rem;padding:clamp(1.1rem,3.4vw,2.35rem);border-radius:1.4rem;background:#fffefb;border:1px solid var(--line);scroll-margin-top:1rem;overflow-wrap:anywhere}
+#agent-metrics .m14-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.65rem}
+#agent-metrics h2{max-width:24ch;margin:.15em 0 .28em}
+#agent-metrics h3{margin:1rem 0 .4rem;font-size:1.1rem}
+#agent-metrics p{max-width:82ch}
+#agent-metrics .m14-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));margin:1.3rem 0;gap:1rem}
+.m14-scores article{background:var(--pine);padding:1.3rem 1.5rem 1.55rem;border-radius:1rem;color:#f7f6eb}
+.m14-scores article:nth-child(2){background:#10444a}
+.m14-scores article:nth-child(3){background:#e9f1eb;color:var(--pine)}
+.m14-scores b{font:600 .82rem/1.45 var(--mono);letter-spacing:.035em;text-transform:uppercase}
+.m14-scores strong{display:block;font:normal clamp(2.65rem,4.5vw,4.1rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.18em 0 .25em;color:var(--mint)}
+.m14-scores article:nth-child(3) strong{color:var(--teal)}
+.m14-scores small{display:block;color:inherit;font-size:.92rem;line-height:1.55}
+#agent-metrics .m14-chart{padding-top:.6rem;margin:0 0 1rem}
+.m14-chart>div{display:grid;grid-template-columns:minmax(8rem,1fr) 2.2fr minmax(4rem,auto);gap:.8rem;align-items:center;min-height:2.2rem;font-size:.92rem}
+.m14-chart svg{display:block;width:100%;height:.9rem;border-radius:.3rem;background:#e0e9e5}
+.m14-chart strong{font:600 .94rem var(--mono);color:var(--pine);text-align:right}
+#agent-metrics details{display:block;border-top:1px solid var(--line);padding:1rem 0;margin-top:.3rem}
+#agent-metrics summary{cursor:pointer;color:var(--teal);font-weight:650}
+#agent-metrics details nav{gap:.8rem;font-size:.92rem;margin:.9rem 0 0}
+#agent-metrics [dir="rtl"]{line-height:2;max-width:none;text-align:right}
+#agent-metrics .m14-note{font-size:.93rem;line-height:1.6;color:#445e5f}
+#agent-metrics .m14-foot{padding-top:1rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:600}
+#agent-metrics .m14-cap{font:600 .85rem/1.4 var(--mono);color:var(--teal);margin:.6rem 0 .4rem}
+@media(max-width:560px){.m14-chart>div{grid-template-columns:minmax(6.2rem,1fr) 1fr auto;gap:.5rem;line-height:1.2;padding:.35rem 0}.m14-chart strong{font-size:.78rem}.m14-chart>div{font-size:.86rem}}

@@ -1,0 +1,200 @@
+{
+  "sig": [
+    "fbfa15c36d8dd9fc8e120e755c31b7d6c0fff90436d9ece00b643bc0b5eb4bea",
+    "1cd1e13277ededfb54be06e972d961973329a68bffcf261633f21ddae7f14b83",
+    "d3cbc9ef65211b8b997fcc1a1499cb0b5dbb58ce4407fb5ed5c696dcda9f6b5d",
+    "03053bc1e5eac98ba2fb0a21ef2ae1024dcd7fb8264b7fc7d724c1c6304268e0",
+    "2a37a4561f0077613cbde346729a88dc25630ef6f0a868289dea0d7fd53f18aa"
+  ],
+  "unit": "microseconds",
+  "scope": "Warm CPU question to structured answer. No rendering, file reads, UI or model loading.",
+  "node": "v22.16.0",
+  "platform": "win32",
+  "warmup": 3,
+  "runs": 21,
+  "n": 120,
+  "versions": [
+    {
+      "file": "web/v13-followup.js",
+      "median_us": 9.6,
+      "p95_us": 15.3,
+      "batches": [
+        {
+          "median_us": 9.4,
+          "p95_us": 12
+        },
+        {
+          "median_us": 10.7,
+          "p95_us": 23.2
+        },
+        {
+          "median_us": 9.9,
+          "p95_us": 13
+        },
+        {
+          "median_us": 9.9,
+          "p95_us": 14
+        },
+        {
+          "median_us": 9.4,
+          "p95_us": 18.1
+        },
+        {
+          "median_us": 9.9,
+          "p95_us": 13.4
+        },
+        {
+          "median_us": 9.1,
+          "p95_us": 11.9
+        },
+        {
+          "median_us": 10.8,
+          "p95_us": 16.9
+        },
+        {
+          "median_us": 10.3,
+          "p95_us": 14
+        },
+        {
+          "median_us": 9.4,
+          "p95_us": 14.8
+        },
+        {
+          "median_us": 8.8,
+          "p95_us": 11.5
+        },
+        {
+          "median_us": 8.8,
+          "p95_us": 12
+        },
+        {
+          "median_us": 8.7,
+          "p95_us": 12
+        },
+        {
+          "median_us": 10.2,
+          "p95_us": 15.2
+        },
+        {
+          "median_us": 10,
+          "p95_us": 16.1
+        },
+        {
+          "median_us": 9.8,
+          "p95_us": 13.4
+        },
+        {
+          "median_us": 9.3,
+          "p95_us": 12.3
+        },
+        {
+          "median_us": 9.9,
+          "p95_us": 13.7
+        },
+        {
+          "median_us": 11,
+          "p95_us": 49.7
+        },
+        {
+          "median_us": 8.5,
+          "p95_us": 12.1
+        },
+        {
+          "median_us": 8.3,
+          "p95_us": 10.7
+        }
+      ]
+    },
+    {
+      "file": "web/v14-router.js",
+      "median_us": 42.1,
+      "p95_us": 73.2,
+      "batches": [
+        {
+          "median_us": 41.9,
+          "p95_us": 61.9
+        },
+        {
+          "median_us": 43.2,
+          "p95_us": 61.8
+        },
+        {
+          "median_us": 43,
+          "p95_us": 80.1
+        },
+        {
+          "median_us": 43.1,
+          "p95_us": 76
+        },
+        {
+          "median_us": 45.3,
+          "p95_us": 64.4
+        },
+        {
+          "median_us": 41.7,
+          "p95_us": 59.2
+        },
+        {
+          "median_us": 42.6,
+          "p95_us": 79.7
+        },
+        {
+          "median_us": 38.8,
+          "p95_us": 56.5
+        },
+        {
+          "median_us": 45.9,
+          "p95_us": 108.3
+        },
+        {
+          "median_us": 43.7,
+          "p95_us": 139.3
+        },
+        {
+          "median_us": 42.1,
+          "p95_us": 62.9
+        },
+        {
+          "median_us": 39.7,
+          "p95_us": 76.5
+        },
+        {
+          "median_us": 46,
+          "p95_us": 73.8
+        },
+        {
+          "median_us": 43.4,
+          "p95_us": 64.2
+        },
+        {
+          "median_us": 43.6,
+          "p95_us": 81
+        },
+        {
+          "median_us": 43,
+          "p95_us": 75.6
+        },
+        {
+          "median_us": 43.1,
+          "p95_us": 67.4
+        },
+        {
+          "median_us": 41,
+          "p95_us": 63.8
+        },
+        {
+          "median_us": 40.3,
+          "p95_us": 67.8
+        },
+        {
+          "median_us": 37.8,
+          "p95_us": 55.2
+        },
+        {
+          "median_us": 39.3,
+          "p95_us": 84.7
+        }
+      ]
+    }
+  ]
+}
