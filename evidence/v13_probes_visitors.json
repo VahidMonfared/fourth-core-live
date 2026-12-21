@@ -1,0 +1,35 @@
+{
+  "source": "fa603bfe97b4fd397598248ecf1e6178e3923c52bc388b50d7a2f7b349b268fb",
+  "panels": [
+    "14ba96a00f5c46c4be64bcdef8b5bd9ddca7c5764cf69b2749298f862ee559ec"
+  ],
+  "n": 48,
+  "pass": 44,
+  "en": 22,
+  "fa": 22,
+  "declined": 9,
+  "expectedDeclines": 8,
+  "correctDeclines": 7,
+  "errors": [
+    {
+      "i": 5,
+      "expected": "maybe",
+      "actual": "help"
+    },
+    {
+      "i": 23,
+      "expected": "help",
+      "actual": "scores"
+    },
+    {
+      "i": 32,
+      "expected": "published",
+      "actual": "scores"
+    },
+    {
+      "i": 41,
+      "expected": "confidence",
+      "actual": "help"
+    }
+  ]
+}

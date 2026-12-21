@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Fourth Core · Study 13 • Results</title><style>
+*{box-sizing:border-box} :root{--ink:#103837;--accent:#086d64;--line:#cedbd4}
+body{margin:0;background:#f8f7f0;color:var(--ink);font-family:system-ui,Segoe UI,sans-serif}
+header,article,footer{width:min(92%,930px);margin:auto}
+header,footer{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:3rem}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1.1rem;font-weight:600;font-size:.95rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#a93c21} a:focus-visible{outline:3px solid #dc6638;outline-offset:5px}
+header>a,footer>a{font:1.55rem Georgia,serif;text-decoration:none;color:var(--ink)}
+article{line-height:1.75;font-size:clamp(1rem,2.1vw,1.12rem);overflow-wrap:anywhere}
+h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6.5vw,4.5rem);margin:3.3rem 0 1rem}
+h2{font-size:clamp(1.8rem,4vw,2.55rem);margin:2.6rem 0 .85rem;border-top:1px solid var(--line);padding-top:1.6rem}
+li{margin:.75rem 0}ol li::marker{color:var(--accent);font-weight:700}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}
+table{border-collapse:collapse;width:100%;min-width:630px;font-size:.95rem;font-variant-numeric:tabular-nums}
+td,th{padding:.7rem 1rem;text-align:start;border-bottom:1px solid #dae4df}
+thead{background:#0c3837;color:white}td:nth-child(2){font-weight:bold;color:#086861}
+blockquote{font:1.16rem/1.55 Georgia,serif;background:#0b3336;color:#fffefa;padding:.35rem 1.75rem;border-radius:12px;direction:ltr;margin:1.2rem 0}
+[lang=fa] article{font-family:Tahoma,Segoe UI,sans-serif;line-height:2.05}
+[lang=fa] h1,[lang=fa] h2{font-family:Tahoma,Segoe UI,sans-serif;letter-spacing:0;line-height:1.6;font-weight:700}
+[lang=fa] h1{font-size:clamp(1.7rem,4.4vw,2.55rem)}
+[lang=fa] h2{font-size:clamp(1.2rem,3vw,1.57rem)}
+@media print{body{background:white}article{font-size:10pt}h2{break-after:avoid}header,footer{display:none}table{min-width:0;font-size:9pt}tr,blockquote{break-inside:avoid}.wrap{overflow:visible}}
+</style></head>
+<body><header dir="ltr" id="top"><a href="./v13.html">⁙ Fourth Core</a><nav><a href="./v13-fa.html" lang="fa" dir="rtl">راهنمای فارسی</a><a href="./v13.html#ask-results">Ask</a><a href="./v13.html#review13">Review</a><a href="./v13.html#memory">Data</a></nav></header>
+<main><article><h1>Fourth Core • What made the biomedical reader better?</h1>
+<p><a href="./v13.html#memory">Explore the evidence</a> · <a href="./v13.html#review13">Compare review policies</a> · <a href="./evidence/v13_memory.pdf">Paired figure</a> · <a href="./evidence/v13_run.md">Reproduction guide</a> · <a href="./v13-fa.html">راهنمای فارسی</a></p>
+<p><strong>The secondary rule answered 412 of 500 PubMedQA questions correctly (82.4%).</strong> The primary rule answered 405 and the earlier V9 reader answered 404. The clearest gain was on negative answers. The new rule correctly identified 152 of 169, up from 142. It also lost two of the 11 correct “maybe” answers. This is a research benchmark of evidence reading. Patient care, live conversations and spatial predictions have separate endpoints.</p>
+<h2>The research question</h2>
+<p>Can a local reader learn when its component models are likely to make the same mistake, even when a fixed mixture of their scores has reached a ceiling? Then, can it avoid paying for repeated model calls when they would leave the answer unchanged?</p>
+<p>The <a href="https://aclanthology.org/D19-1259/">official task</a> supplies a question and abstract context, withholds the conclusion and asks for yes, no or maybe. We counted every official test ID. No study answer was obtained by looking up a publication ID. The same benchmark has informed many attempts. Earlier model training may include related material. The project used 500 development examples for selection and correction. This assessment remains exploratory. In particular, the <a href="https://huggingface.co/lighteternal/biodecision-v2-4b">BioDecision publisher</a> used PubMedQA material. Nothing in this setup establishes an uncontaminated zero-shot result.</p>
+<h2>Why more weight searches could not get us to 85%</h2>
+<p>A <a href="./evidence/v13_bound.md">diagnostic calculation</a> deliberately used the references <strong>after</strong> forecasts were sealed. Even if an oracle were allowed to choose the best global geometric mixing weight for V9 and the three-order reader, that family topped out at 408. Giving it two unrestricted class offsets raised the ceiling to 413. Neither reaches the 425 needed for 85%. These limits apply only to the stated families. They are unrelated to a universal limit on PubMedQA.</p>
+<p>A second diagnostic examined 18 earlier alternatives. For 52 questions none of the 18 even proposed the correct class. Of these, 37 were “maybe”. Picking a different member of this set cannot recover those 37. This is why we tested condition-sensitive reading and a local correction.</p>
+<h2>The change in the algorithm</h2>
+<ol>
+<li>Compute class log scores from Fiorillo with context (F), BioGPT with context (B) and Fiorillo reading just the question (Q). The V9 formula is <strong>L = F + B/2 − Q/4 + (0, 0, log 3)</strong> in yes, no, maybe order. Subtracting part of Q counters the model's answer preference before reading the evidence.</li>
+<li>Score the same evidence with BioDecision using three orders of the answer options. Map the letters back to classes before taking the mean log score H. Compute <strong>p = softmax((L + H)/2)</strong>.</li>
+<li>Represent each example by four triples of probabilities, one each for F, B, V9 and BioDecision. Take square roots and scale by one half. A dot product now gives the average distribution overlap across the four views.</li>
+<li>On the 500 development records store each key and its error vector <strong>e = one-hot(reference) − p</strong>. For a new question find the 64 closest score patterns. Compute <strong>corrected = normalize(max(0.00001, p + mean(e)))</strong> over those neighbors. The maximum acts separately on each component.</li>
+<li>Pick the largest corrected score. Use the separate confidence and review rules below when a person can check uncertain evidence. No reviewed case earns automatic credit.</li>
+</ol>
+<p>The <a href="./evidence/v13_memory.md">selection design</a> used 484 development configurations with repeated held-out folds. The secondary uses the lowest development log loss. The primary applies class safeguards and uses 32 neighbors in a hidden-state representation. The approach builds on <a href="https://arxiv.org/abs/1911.00172">nearest-neighbor language modeling</a>. The application-specific idea is to retrieve <strong>which way the model was wrong</strong> from similar score patterns. It requires no test-answer search or new language-model fine-tuning.</p>
+<h2>What the international comparison supports</h2>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Correct of 500</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Macro F1</th>
+<th style="text-align: right;">Balanced accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V9</td>
+<td style="text-align: right;">404</td>
+<td style="text-align: right;">80.8%</td>
+<td style="text-align: right;">.6590</td>
+<td style="text-align: right;">64.99%</td>
+</tr>
+<tr>
+<td>Primary retrieval</td>
+<td style="text-align: right;">405</td>
+<td style="text-align: right;">81.0%</td>
+<td style="text-align: right;">.6607</td>
+<td style="text-align: right;">65.26%</td>
+</tr>
+<tr>
+<td>Geometric control</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">81.4%</td>
+<td style="text-align: right;">.5938</td>
+<td style="text-align: right;">61.60%</td>
+</tr>
+<tr>
+<td>Secondary retrieval</td>
+<td style="text-align: right;"><strong>412</strong></td>
+<td style="text-align: right;"><strong>82.4%</strong></td>
+<td style="text-align: right;">.6605</td>
+<td style="text-align: right;"><strong>65.75%</strong></td>
+</tr>
+<tr>
+<td>Highest per metric among ten archived readers</td>
+<td style="text-align: right;">408</td>
+<td style="text-align: right;">81.6%</td>
+<td style="text-align: right;">.6386</td>
+<td style="text-align: right;">64.44%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row combines maxima that may come from different readers. The secondary exceeded all ten individual runs on each displayed metric. <a href="https://arxiv.org/abs/2611.00460">Their study</a> and the <a href="./evidence/v13_matched.md">paired analysis</a> describe the archived comparison. The ten-reader vote got 409. The secondary gained 17 and lost 9 against V9 (exact paired p = .169). It gained 24 and lost 20 against Qwen 3.7 Plus (p = .652). The 95% Wilson interval for 412/500 is 78.82–85.49%. It does not adjust for repeated experimentation.</p>
+<p>In 100,000 stratified paired bootstrap draws, the secondary was first alone on accuracy in 65.6%. Four of 72 exploratory contrasts passed a Holm correction. They were accuracy against GPT-OSS 20B and DeepSeek V4 Pro, and macro F1 against Llama 3.1 8B and GPT-5.6 Luna. This correction covers only that family of tests.</p>
+<p>The <a href="https://pubmedqa.github.io/">official table</a> lists <a href="https://arxiv.org/abs/2311.16452">GPT-4 Medprompt</a> at 82.0%, two answers below 412 on a 500-question scale. We lack its item predictions. <a href="https://sophont.med/blog/medmarks-fall-2026/">Medmarks</a> reports 87.20% for Claude Opus 5.5 (high) under another evaluation protocol. We did not reproduce either service. The secondary is 13 correct answers short of 85% and 38 short of 90%. A world record or reliable lead over the nearest readers has not been demonstrated.</p>
+<h2>What failed and what to retain</h2>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th style="text-align: right;">Correct of 500</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./evidence/v13_clauses_results.json">Primary clause contrast</a></td>
+<td style="text-align: right;">403</td>
+<td>Contradictory sentences can describe different targets.</td>
+</tr>
+<tr>
+<td><a href="./evidence/v13_cues_results.json">Primary cue model</a></td>
+<td style="text-align: right;">404</td>
+<td>Text cues alone did not raise the count.</td>
+</tr>
+<tr>
+<td><a href="./evidence/v13_rotations_results.json">Primary rotation model</a></td>
+<td style="text-align: right;">402</td>
+<td>A changed option order is weak evidence of a genuinely mixed result.</td>
+</tr>
+<tr>
+<td><a href="./evidence/v13_kernel.json">Primary kernel variant</a></td>
+<td style="text-align: right;">405</td>
+<td>More complex similarity did not match the 64-neighbor secondary.</td>
+</tr>
+<tr>
+<td><a href="./evidence/v13_adapt.json">Conditional probe adaptation</a></td>
+<td style="text-align: right;">404</td>
+<td>Separating mixed and insufficient evidence did not improve the primary count.</td>
+</tr>
+<tr>
+<td><a href="./evidence/v13_gain.json">Learned switching</a></td>
+<td style="text-align: right;">401</td>
+<td>Estimating the value of a change introduced a net loss against V9.</td>
+</tr>
+<tr>
+<td><a href="./evidence/v13_joint.json">Joint adjustment</a></td>
+<td style="text-align: right;">408</td>
+<td>It fixed one and lost five against the 412 policy.</td>
+</tr>
+<tr>
+<td>Joint with protected “maybe”</td>
+<td style="text-align: right;">410</td>
+<td>The exploratory safeguard reached macro F1 .6625 and balanced accuracy 65.76%.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="./evidence/v13_conditional.md">GPU probe</a> ran on the 500 development and 500 test examples. One ten-question test batch failed an elapsed-time consistency check before sealing. We reran from the last valid checkpoint with the same code and parameters. The reported costs include the sealed work only. In the primary <a href="./evidence/v13_joint.md">joint rule</a>, four answers were promoted to “maybe”. One corrected a mistake and three displaced correct binary answers. Both changes away from “maybe” lost a correct answer. Protecting the existing “maybe” answers recovered those two, at the cost of an extra probe. We retained the earlier 412-answer reader.</p>
+<p>The secondary worsened log loss despite higher accuracy. A <a href="./evidence/v13_smooth.md">post hoc half-count</a> applied <strong>q = (64p + 0.5)/65.5</strong> componentwise to the corrected probabilities. It reduced log loss from .659 to .564, removed six cases assigning less than .001 to the correct class and changed no winner. This is useful for displaying uncertainty. A fresh calibration study is still needed.</p>
+<h2>What happens when a person has time for 100 cases?</h2>
+<p><a href="./evidence/v13_review.pdf">View all seven queues and the tradeoff by error type</a></p>
+<p>In a <a href="./evidence/v13_review.md">simulation</a>, smallest-gap review sent 37 of 88 errors and 63 correct answers to review. The remaining 400 had 349 correct answers (87.25%). The system missed all 33 retained “maybe” cases. Even 98 correct answers out of 100 after 80% referral says little about the full set. There were no human corrections. The <a href="./evidence/v13_triage.md">second review experiment</a> counts an unreferred mistake on a “maybe” item twice as an illustrative cost.</p>
+<p>At that fixed budget the main alternative left 32 missed “maybe” answers but 54 total errors. The gap rule left 33 and 51. The new priority missed its target. Outcomes varied across budgets. For instance, at 40% review, the alternative left 15 missed “maybe” and 24 total errors, versus 16 and 26. Those are descriptive sensitivities. We kept the original queue as the demo default. One earlier control was useful. Routing the same answers by the V9 gap left 51 total errors but only 30 missed “maybe” cases. This exchanges three ambiguous mistakes for three other mistakes with unchanged answer coverage. It is a descriptive finding.</p>
+<h2>Deployment evidence</h2>
+<ul>
+<li><strong>Storage.</strong> The 500 × 15 number correction arrays take 60,000 bytes at 64 bits. At 32 bits the arrays use 30,000 bytes and reproduce all 500 decisions. At 8 bits they take 7,500 bytes and preserve 499 decisions with 411 correct. Model weights, indices, runtime and working memory are separate.</li>
+<li><strong>Sensitivity.</strong> Deleting one development entry at a time changed only 88 of 250,000 decisions across seven questions. No removal was retained. Holding retrieval and all parameters fixed, a margin greater than 2/64 protects the winner from a single corrected development label. <a href="./evidence/v13_stability.md">493 of 500</a> met this sufficient condition. An unchanged answer may be wrong.</li>
+<li><strong>Earlier V9 continuation.</strong> Reusing the first reader, the <a href="./evidence/v13_tail.md">measured second and third stages</a> fell from 1,000 to 467 calls. All 500 final decisions matched. Elapsed time went from 184.09 to 164.91 seconds and measured board energy from 2.326 to 1.762 Wh. This excludes the common first stage.</li>
+<li><strong>Measured full-panel retrieval gate.</strong> The <a href="./evidence/v13_guard_live.md">fresh local GPU run</a> used 526 BioDecision calls. After the first order 487 questions exited and 13 needed two more calls. All decisions matched the full reader. Only 223 probability vectors matched the earlier replay exactly. The fresh path ran entirely on AC power. Only 1,280 of the older 1,500 calls did. The raw cross-run energy difference is confounded. See the paired trial below.</li>
+<li><strong>Distillation.</strong> The <a href="./evidence/v12_student.md">small V12 tree</a> reached 442/500 agreement with its teacher but only 387/500 correct against the reference. It still needs the first reader. An explanation for a model's decision is distinct from a biological mechanism.</li>
+</ul>
+<h3>Storage and confidence are separate experiments</h3>
+<p><a href="./evidence/v13_edge.pdf">Figure with rounding bounds and calibration intervals</a> · <a href="./evidence/v13_pack.md">Packed files</a> · <a href="./evidence/v13_bag.md">Exact bootstrap weights</a> · <a href="./evidence/v13_confidence.md">Probability analysis</a></p>
+<p>The 12/12-bit primary correction file took 11,258 bytes including the header. It reproduced all 500 decisions and certified 499 using a bound on rounding. A secondary 12/8-bit file took <strong>10,508 bytes</strong> and preserved every answer, with 497 certified. With 16-bit keys and 12-bit residuals, 14,258 bytes sufficed to certify all 500. Two neighbor sets changed under this encoding. Bounding the combined error can establish decision stability even when the retrieved set changes. These bounds hold with the original query, probabilities, width and specified quantizers fixed.</p>
+<p>The confidence experiment analytically averaged the contribution of development entries under bootstrap resampling at three neighborhood sizes. We used the proposed probability vector when it agreed with the original winner and kept the original vector on one disagreement. Every decision stayed fixed. Mean log loss moved from .6590 raw to .5640 with a half-count and .5539 after the final change. For the last step, 20,000 paired bootstrap draws gave an interval for the difference of −.0181 to −.0028. Of 500 individual losses, 221 improved and 278 worsened. The benefit came from larger gains on fewer items. The Brier difference interval included zero. Ten-bin calibration error fell from .0721 raw to .0552. We designed this last step after observing aggregate outcomes. It requires fresh evaluation.</p>
+<h3>A same-power comparison</h3>
+<p>Both routes ran in the same warmed server session on 100 randomly selected inputs with AC connected. Twenty blocks of five were paired. Ten started with the full reader and ten with the gate. The gated path made 104 BioDecision calls versus 300. <strong>Every decision agreed.</strong> This measures agreement with the full route on the same subset, without assigning any extra correct answers.</p>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align: right;">Full</th>
+<th style="text-align: right;">Gate</th>
+<th style="text-align: right;">Decrease</th>
+<th style="text-align: right;">Paired 95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU energy in requests</td>
+<td style="text-align: right;">2.422 Wh</td>
+<td style="text-align: right;">0.837 Wh</td>
+<td style="text-align: right;">65.45%</td>
+<td style="text-align: right;">63.50–66.92%</td>
+</tr>
+<tr>
+<td>Elapsed time in requests</td>
+<td style="text-align: right;">105.14 s</td>
+<td style="text-align: right;">36.15 s</td>
+<td style="text-align: right;">65.61%</td>
+<td style="text-align: right;">63.85–67.17%</td>
+</tr>
+<tr>
+<td>GPU energy in batch windows</td>
+<td style="text-align: right;">4.405 Wh</td>
+<td style="text-align: right;">1.584 Wh</td>
+<td style="text-align: right;">64.05%</td>
+<td style="text-align: right;">58.81–69.00%</td>
+</tr>
+<tr>
+<td>Elapsed time in batch windows</td>
+<td style="text-align: right;">319.19 s</td>
+<td style="text-align: right;">115.11 s</td>
+<td style="text-align: right;">63.94%</td>
+<td style="text-align: right;">55.81–71.35%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Request energy was lower for the gate in 20 of 20 blocks. It fell 65.56% when the full reader ran first and 65.33% with reversed order. The broader window includes in-batch cooling. Only 19 of 20 blocks were faster in that window. Peak recorded request temperature was 79 °C. There were no invalid answers or missing options. Confidence intervals resample pairs within order strata with 20,000 draws. No estimate includes the other cached readers, whole-laptop power, CPU work, startup or between-batch waits. The trial measures one computer and a shared cache. It cannot establish savings versus GPT-4 or any cloud API.</p>
+<p><a href="./evidence/v13_crossover.md">Measurement details</a> · <a href="./evidence/v13_crossover.json">All 20 block pairs</a> · <a href="./v13.html#paired-power">Interactive power trial</a></p>
+<h2>Other data sources</h2>
+<p><strong><a href="./evidence/v13_external.md">BioASQ</a>.</strong> With supplied snippets on the screened 152-question panel, the two-reader rule reached 142/152 (93.42%) with macro F1 .9221. Compared with unadapted Fiorillo at .50 it fixed 12 errors and lost none. Against BioDecision alone (141) it fixed two and lost one. The prespecified calibration comparison was 137 versus 136. The .16 rule identified 47 of 50 negative answers, versus 41 for the pool. Neither the task nor the 152 examples match the three-way benchmark.</p>
+<p>The <a href="./evidence/v13_savings_live.md">hardware run</a> invoked BioDecision on 56 of 152 and preserved all 152 final answers. Only one of 56 recalculated probability triples matched exactly. With the same first-reader cost added, the request ledger went from 214.90 to 144.16 seconds and 3.400 to 2.214 Wh (34.88% lower board energy). The separate ledger including cooling went from 370.99 to 202.74 seconds and 4.284 to 2.674 Wh. These are local measurements, with no cloud bill or remote service energy comparison.
+<strong><a href="./evidence/v13_batches.md">Four BioASQ 13b batches</a>.</strong> We ran all 82 yes/no questions using the supplied post-competition snippets. The prespecified double-reader, three-view rule scored 75/82. Both readers with just the head of the text scored 76. One gain and two losses gave an exact paired p of 1. The highest descriptive result came from BioDecision alone across the original, ranked and reverse orders. It scored 77/82 (93.90%), identifying 54 of 54 yes and 23 of 28 no, with pooled macro F1 .9289.</p>
+<div class="wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reader</th>
+<th style="text-align: right;">Batch 1</th>
+<th style="text-align: right;">Batch 2</th>
+<th style="text-align: right;">Batch 3</th>
+<th style="text-align: right;">Batch 4</th>
+<th style="text-align: right;">Unweighted mean macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both readers, three views, primary</td>
+<td style="text-align: right;">.9244</td>
+<td style="text-align: right;">.7984</td>
+<td style="text-align: right;">.9454</td>
+<td style="text-align: right;">.9097</td>
+<td style="text-align: right;">.8945</td>
+</tr>
+<tr>
+<td>BioDecision, three views</td>
+<td style="text-align: right;">.9244</td>
+<td style="text-align: right;">.9377</td>
+<td style="text-align: right;">.9454</td>
+<td style="text-align: right;">.9097</td>
+<td style="text-align: right;">.9293</td>
+</tr>
+<tr>
+<td>DMIS-KU-1</td>
+<td style="text-align: right;">.9328</td>
+<td style="text-align: right;">.9377</td>
+<td style="text-align: right;">.9394</td>
+<td style="text-align: right;">.8595</td>
+<td style="text-align: right;">.9174</td>
+</tr>
+<tr>
+<td>DMIS-KU-2</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">.9394</td>
+<td style="text-align: right;">.9023</td>
+<td style="text-align: right;">.9604</td>
+</tr>
+<tr>
+<td>DMIS-KU-3</td>
+<td style="text-align: right;">.9328</td>
+<td style="text-align: right;">.9328</td>
+<td style="text-align: right;">.8854</td>
+<td style="text-align: right;">.9532</td>
+<td style="text-align: right;">.9261</td>
+</tr>
+<tr>
+<td>DMIS-KU-4</td>
+<td style="text-align: right;">.8132</td>
+<td style="text-align: right;">.8786</td>
+<td style="text-align: right;">.9394</td>
+<td style="text-align: right;">.9487</td>
+<td style="text-align: right;">.8950</td>
+</tr>
+<tr>
+<td>DMIS-KU-5</td>
+<td style="text-align: right;">.9328</td>
+<td style="text-align: right;">.9377</td>
+<td style="text-align: right;">.8854</td>
+<td style="text-align: right;">.9097</td>
+<td style="text-align: right;">.9164</td>
+</tr>
+</tbody>
+</table></div>
+<p>Historical values come from <a href="https://ceur-ws.org/Vol-4038/paper_25.pdf#page=6">Kim et al., Table 3</a>. The local secondary mean was numerically higher than four historical means but lower than .9604. No competition ranking follows. Snippets may have been enriched after the challenge. Sixty-six questions overlap the 152-question analysis, and 16 were restored after its overlap screening. <a href="./evidence/v13_batches.json">All nine policies</a> include the weaker outcomes.</p>
+<p><strong><a href="./evidence/v13_temporal.md">HealthFC</a>.</strong> A supervised calibration layer trained on 472 earlier claims improved the raw pool from 110/236 to 208/236 on later claims from 206 separate articles. The 41.53-point gain had a 95% article-bootstrap interval of 33.75–49.13 points. Insufficient-evidence hits rose from 28 to 137 while negative hits fell from 39 to 28. The single calibrated BioDecision reader scored 209. These are later claims from the same source with supplied evidence. All 708 were previously examined. This is retrospective adaptation to a different label definition.</p>
+<h2>What the demo actually does</h2>
+<p><a href="./v13.html#ask-results">Ask in English or Persian</a>. Use “Compare V13 with Qwen 3.7 Plus.” or “دقت V13 چقدر شد؟”. The browser reads aggregate files, checks counts and selects a response using explicit rules. The <a href="./evidence/v13_analyst.md">earlier V9 tool test</a> obtained 69/72 exact routes and numeric payloads on the third AI-authored panel, before repairs. Replays after repair passed 180/180. Those counts do not cover the new study-specific questions, open-ended generation, clinical accuracy or independent human review.</p>
+<p>The <a href="./evidence/v13_probes.md">new V13 results router</a> was checked separately using three more AI-authored panels of 48 questions each. First-use routing and citation scores were 38/48, 37/48 and 44/48 following successive revisions. On the last panel the router declined seven of eight unsupported questions. The released code reproduces all 144 expected routes after error review. This is a regression test on known questions. No independent assessment of unrestricted factuality is available.</p>
+<p>The <a href="https://vahidmonfared.github.io/fourth-core-live/#question">spatial demo</a> has its own tissue evidence and optional local model. The biomedical readers run separately on local hardware. Hosted pages still require web requests. Never submit identifying data. The <a href="./evidence/v13_run.md">offline build</a> blocks network requests from the results page. Full reproduction requires separate access to licensed data, model files and run caches. A meaningful next test would freeze the pipeline, enroll fresh documents after a specified date, blind independent reviewers to the predictions and compare identical inputs under equal resource budgets.</p></article></main>
+<footer dir="ltr"><a href="#top">Fourth Core ↑</a><nav><a href="./v13-fa.html" lang="fa" dir="rtl">راهنمای فارسی</a><a href="./v13.html#ask-results">Ask</a><a href="./v13.html#review13">Review</a><a href="./v13.html#memory">Data</a></nav></footer></body></html>

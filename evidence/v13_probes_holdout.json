@@ -1,0 +1,70 @@
+{
+  "source": "c0a0badd2c652cdcc0c1f1d131cf4ced4fc1650230151faa989621c180273016",
+  "panels": [
+    "f4b1519a5dcc1663fab5802baae7bd83732178b7a83f63a8f717fc7540b411eb"
+  ],
+  "n": 48,
+  "pass": 37,
+  "en": 17,
+  "fa": 20,
+  "declined": 13,
+  "expectedDeclines": 8,
+  "correctDeclines": 6,
+  "errors": [
+    {
+      "i": 0,
+      "expected": "scores",
+      "actual": "help"
+    },
+    {
+      "i": 3,
+      "expected": "method",
+      "actual": "help"
+    },
+    {
+      "i": 11,
+      "expected": "size",
+      "actual": "help"
+    },
+    {
+      "i": 12,
+      "expected": "stability",
+      "actual": "scores"
+    },
+    {
+      "i": 13,
+      "expected": "stability",
+      "actual": "help"
+    },
+    {
+      "i": 17,
+      "expected": "confidence",
+      "actual": "help"
+    },
+    {
+      "i": 23,
+      "expected": "help",
+      "actual": "scores"
+    },
+    {
+      "i": 26,
+      "expected": "method",
+      "actual": "help"
+    },
+    {
+      "i": 27,
+      "expected": "method",
+      "actual": "help"
+    },
+    {
+      "i": 36,
+      "expected": "stability",
+      "actual": "scores"
+    },
+    {
+      "i": 46,
+      "expected": "help",
+      "actual": "scores"
+    }
+  ]
+}

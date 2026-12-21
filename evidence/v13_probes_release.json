@@ -1,0 +1,15 @@
+{
+  "source": "c0a0badd2c652cdcc0c1f1d131cf4ced4fc1650230151faa989621c180273016",
+  "panels": [
+    "2892d4e2ccd74eeb5c4589c08eed98475c054bd7aff26446b343bb274e71cbea",
+    "c5b003fe20b9b944ebb7a33e9b7e67f5e0cd3dde6cda40c7c26601f78df265ab"
+  ],
+  "n": 48,
+  "pass": 48,
+  "en": 24,
+  "fa": 24,
+  "declined": 8,
+  "expectedDeclines": 8,
+  "correctDeclines": 8,
+  "errors": []
+}

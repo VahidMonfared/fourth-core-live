@@ -1,0 +1,15 @@
+# Target the meaning of “maybe” directly
+
+We observed that the BioDecision reader chose “maybe” seven times in each of the first two permutations of the 500 PubMedQA test questions. The benchmark contains 55 such reference cases. Reordering the choices cannot in itself make a generic uncertainty signal recognize contradictory findings. This motivates a separate follow-up on a familiar dataset. Keep the earlier runs intact.
+
+## A question about the evidence
+
+The [new GPU prompt](v13_conditional.md) asks whether the answer differs across relevant parts of the study. Its first score is evidence for a mixed finding, its second favors consistency, and the third represents an inability to decide between them. Taking the third score as a PubMedQA “maybe” prediction would confuse two tasks.
+
+We use the 500 development questions to learn the probability that the original answer is “maybe”. The features are log(A/B), log(C/B), A, and C from the new task, where A, B, C stand for mixed, consistent, and insufficient. Standardize on each training fold. Select the L2 penalty by mean held-out binary log loss over five shuffled stratified folds and five seeds. Compute the log odds of the mean held-out prediction, subtract the development log odds of “maybe”, and clip to [−3,3]. For evaluation, average the 25 fitted fold models' probabilities, without inspecting evaluation answers. A positive residual favors the mixed class. It need not represent independent evidence because views share a source.
+
+## Overrides
+
+Start with the V9 log scores. In the primary family, change only the “maybe” score by adding the residual times a weight. Compare positive-only changes with symmetric changes. Compare weights 0, .25, .5, .75, 1, 1.5, 2, 3 and 4. Select by highest development count among variants with no reduction in any class and no macro F1 loss. Resolve ties by macro F1 and then smaller weight, preferring positive-only if still tied. Zero returns the incumbent. A separate alternative uses the same adjustments and varies the conditional yes/no log odds at fixed definite mass. Interpolate between the V9 and rotated BioDecision conditional log odds in quarters from zero to one. Select by accuracy, breaking ties by macro F1 and then least adjustment. Report this as a secondary experiment. Also include a macro-F1 choice, two unselected unit-weight controls and a no-adjustment comparison for the accuracy choice. Development performance after searching weights is optimistic.
+
+No answer-key diagnostic, external model vote, publication ID, online retrieval or held-out article conclusion enters these decisions. Predictions are frozen before the scoring process can open evaluation references. Check all 500 outcomes, recovered “maybe” cases, paired gains and losses, and the ROC AUC of the mixed signal as a detector of original mixed labels. This is an exploratory experiment. AUC is not full-task accuracy. Any change that loses an existing class, drops accuracy or lacks independent confirmation stays an experimental branch.

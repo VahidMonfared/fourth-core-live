@@ -6,12 +6,13 @@
 <meta name="description" content="Compare V13 memory and Fourth Core V9 with ten archived runs on the same 500 PubMedQA questions. Explore accuracy, macro F1, class recall and shared errors.">
 <title>Fourth Core · Three possible answers</title>
 <link rel="stylesheet" href="./v12.css?v=3dd2154eeb">
-<link rel="stylesheet" href="./v13.css?v=6a8c50e966">
+<link rel="stylesheet" href="./v13.css?v=8f78cd9216">
 <script defer src="./v13-analyst.js?v=4e13faf32e"></script>
-<script defer src="./v13-followup.js?v=ab09edbaa5"></script>
+<script defer src="./v13-followup.js?v=fbfa15c36d"></script>
 <script defer src="./v13.js?v=27d0958d31"></script>
 <script defer src="./v13-memory.js?v=f568a998ff"></script>
-<script defer src="./v13-review.js?v=34564681a9"></script>
+<script defer src="./v13-review.js?v=af0093b130"></script>
+<script defer src="./v13-edge.js?v=b9e2153c9b"></script>
 <script defer src="./v13-cost.js?v=507f1eec5f"></script>
 <script defer src="./v13-route.js?v=a37c16dbe4"></script>
 </head>
@@ -20,7 +21,7 @@
   <a class="brand" href="./index.html"><b aria-hidden="true">⁙</b> Fourth Core</a>
   <nav aria-label="Study">
     <a href="./index.html#question">Spatial agent</a><a href="./v12.html">Study 12</a>
-    <a href="#memory">New results</a><a href="#ask-results">Ask</a><a href="#review13">Review budget</a><a href="#ranking">Ranks</a><a href="#shared">Shared errors</a><a href="#mix">Error costs</a><a href="#compute">GPU replay</a><a href="#methods">Methods</a>
+    <a href="#memory">New results</a><a href="#ask-results">Ask</a><a href="#review13">Review budget</a><a href="#ranking">Ranks</a><a href="#edge13">Edge tests</a><a href="#mix">Error costs</a><a href="#paired-power">GPU trial</a><a href="#methods">Methods</a>
   </nav>
 </header>
 <main>
@@ -28,6 +29,7 @@
     <div class="eyebrow">Research notes &nbsp; / &nbsp; Study 13 &nbsp; / &nbsp; PubMedQA</div>
     <h1>Can a reader learn from <em>past errors?</em></h1>
     <p class="intro">Fourth Core V9 answered 404 of 500 questions correctly. Retrieving errors from similar development cases gave 405 for the primary rule and 412 for a secondary rule. The higher score came with two fewer correct “maybe” answers.</p>
+    <nav class="reports13" aria-label="Study guides"><a href="./v13-results.html">Read the results ↗</a><a href="./v13-fa.html" lang="fa" dir="rtl">راهنمای مصاحبه به فارسی</a><a href="./evidence/v13_review.pdf">Review figure</a><a href="./evidence/v13_edge.pdf">Edge figure</a></nav>
   </div>
   <div id="message" role="status">Loading the comparison…</div>
   <noscript>Enable JavaScript for the explorer or <a href="./evidence/v13_international.json">read the comparison data</a>.</noscript>
@@ -43,7 +45,9 @@
       <div id="samples13" class="switches" aria-label="Example questions">
         <button type="button" disabled data-q="Did V13 beat GPT-4 Medprompt?">V13 vs Medprompt</button>
         <button type="button" disabled data-q="Compare V13 with Qwen 3.7 Plus.">V13 vs Qwen</button>
-        <button type="button" disabled data-q="What changed with 8-bit memory?">8-bit memory</button>
+        <button type="button" disabled data-q="How many calls did V13 use?">Calls saved</button>
+        <button type="button" disabled data-q="How stable is the 12-bit memory?">Packed memory</button>
+        <button type="button" disabled data-q="Did V13 improve calibration?">Confidence</button>
         <button type="button" disabled dir="rtl" data-q="دقت V13 چقدر شد؟">دقت نسخهٔ جدید</button>
         <button type="button" disabled data-q="Compare V9 and Qwen 3.7 Plus on maybe recall.">V9 vs Qwen</button>
         <button type="button" disabled data-q="How often did V9 come first for macro F1?">Rank stability</button>
@@ -106,6 +110,41 @@
       <p>Bytes count only the two stored arrays. Neural readers, working memory and software are separate.</p>
       <nav><a href="./evidence/v13_stability.md">Sensitivity bound</a><a href="./evidence/v13_stability.json">All deletions summarized</a><a href="./evidence/v13_memory_cost.md">32-bit check</a></nav>
     </section>
+    <section id="edge13" aria-labelledby="e13">
+      <div class="eyebrow">Local inference &nbsp; / &nbsp; 500 development entries</div>
+      <h2 id="e13">How small can the correction be?</h2>
+      <p>Choose the precision of the lookup keys and error vectors. Each file includes an eight-byte header. The first test counts agreement with the original reader. The second uses only rounded values to bound how far the winning margin could move.</p>
+      <p id="bits13status" role="status">Checking the six storage formats…</p>
+      <div id="bits13body" hidden>
+        <label>Key / error precision <select id="bits13"></select></label>
+        <div class="panel" role="status" aria-live="polite">
+          <div class="plot"><div class="eyebrow">Correction file</div><div class="big" id="bytes13"></div><p id="shrink13"></p></div>
+          <div class="detail"><div class="eyebrow">Decisions preserved</div><div class="big" id="stable13"></div><p id="cert13"></p></div>
+        </div>
+      </div>
+      <p>Separate probability experiment. With the labels fixed, ten-bin calibration error fell from 7.21% to 5.52%. A smaller error means the reported confidence was closer to observed accuracy across bins. The sample was reused.</p>
+      <nav><a href="./evidence/v13_pack.md">Rounding bound</a><a href="./evidence/v13_pack.json">Storage results</a><a href="./evidence/v13_bag.md">Exact bagging</a><a href="./evidence/v13_confidence.md">Confidence study</a></nav>
+      <a href="./evidence/v13_edge.pdf" aria-label="Download the edge figure"><img loading="lazy" width="1500" height="850" alt="Six bank sizes, guaranteed and observed agreement, and two separate probability corrections with paired confidence intervals." src="./evidence/v13_edge.svg"></a>
+    </section>
+    <section id="paired-power" class="frame" aria-labelledby="pw13">
+      <div class="eyebrow">Paired power trial &nbsp; / &nbsp; RTX 3060 Laptop GPU</div>
+      <h2 id="pw13">Does skipping two reads save energy?</h2>
+      <p>On the full PubMedQA run, the gate stopped after one BioDecision call on 487 questions. Thirteen needed all three orders. The gate used 526 calls instead of 1,500 and preserved all 500 decisions. We then reran both routes on the same random subset of 100 under AC power.</p>
+      <p id="scope13status" role="status">Checking the paired measurements…</p>
+      <div id="scope13body" hidden>
+        <label>Measurement window <select id="scope13"><option value="call">Model requests</option><option value="window">Batches with cooling</option></select></label>
+        <div role="status" aria-live="polite">
+          <p id="scope13note"></p>
+          <div class="panel">
+            <div class="plot"><div class="eyebrow">Board energy · full → gated</div><div class="big" id="watt13"></div><p id="decrease13"></p></div>
+            <div class="detail"><div class="eyebrow">Time · full → gated</div><div class="big" id="wall13"></div><p id="faster13"></p></div>
+          </div>
+          <p id="paired13"></p><p id="order13e"></p>
+        </div>
+      </div>
+      <p>Twenty pairs of five questions used the same warmed server. Each route went first ten times. Intervals resample pairs within each order. These figures exclude the other readers and the rest of the laptop. Matching an answer does not prove it correct.</p>
+      <nav><a href="./evidence/v13_guard_live.json">Full 500</a><a href="./evidence/v13_crossover.md">Paired protocol</a><a href="./evidence/v13_crossover.json">Block measurements</a></nav>
+    </section>
     <section id="review13" aria-labelledby="review13title">
       <div class="eyebrow">Simulated review &nbsp; / &nbsp; Fixed set of 500 decisions</div>
       <h2 id="review13title">Which errors reach the reviewer?</h2>
@@ -131,8 +170,9 @@
           </div>
         </div>
       </div>
-      <p>The gap rule refers cases where the two leading scores are close. The alternatives add weight to the estimated chance of missing “maybe” on a definite answer. The last one also uses V9 probabilities. The extra weights express hypothetical costs.</p>
-      <nav><a href="./evidence/v13_review.md">Original policy</a><a href="./evidence/v13_triage.md">Cost formula</a><a href="./evidence/v13_triage.json">Counts by budget</a></nav>
+      <p>The gap rule refers cases where the two leading scores are close. Three rules put extra weight on missed “maybe” answers. You can also prioritize the V9 gap, entropy or the top probability. The extra weights reflect hypothetical costs. At 100 referrals, the V9 gap alone leaves the same 51 total errors but three fewer missed “maybe” cases. This is an exploratory comparison.</p>
+      <nav><a href="./evidence/v13_review.md">Original policy</a><a href="./evidence/v13_triage.md">Cost formula</a><a href="./evidence/v13_triage.json">Weighted queues</a><a href="./evidence/v13_review.json">Other queues</a><a href="./evidence/v13_review.pdf">Review figure PDF</a></nav>
+      <a href="./evidence/v13_review.pdf" aria-label="Download all seven referral comparisons"><img loading="lazy" style="display:block;width:100%;height:auto;margin-top:1.25rem" src="./evidence/v13_review.svg" width="1500" height="958" alt="At 100 referrals, routing the same predictions by the V9 gap retained 30 missed maybe cases versus 33 with the new gap. Both left 51 total errors. The groups of retained questions changed."></a>
     </section>
     <section class="frame" id="compare">
       <div class="bar">
@@ -264,15 +304,18 @@
       <div class="eyebrow">07 &nbsp; / &nbsp; Benchmarks and limits</div>
       <h2>What remains unresolved?</h2>
       <p>On 500 PubMedQA questions the primary retrieval rule scored 405 and the secondary rule scored 412. The published <a href="https://pubmedqa.github.io/">GPT-4 Medprompt</a> result is 410. The secondary rule is two answers above that historical count, with 13 more needed for 85%. Protocols differ and matched Medprompt predictions were unavailable.</p>
-      <p>We tested the V9 question tool separately. Its evaluation excludes the new V13 retrieval shortcuts. On its third set of AI-authored questions it selected the right action and returned the expected values for 69 of 72. We then fixed the three observed failures. Fresh human testing remains open.</p>
-      <nav><a href="./evidence/v13_analyst.md">Interface evaluation</a><a href="./evidence/v12_landscape.md">Published benchmarks</a></nav>
+      <p>We tested the V9 question tool separately. Its evaluation excludes the new V13 retrieval shortcuts. On its third set of AI-authored questions it selected the right action and returned the expected values for 69 of 72. We then fixed the three observed failures. For V13, 44 of 48 new prompts on the third panel reached the expected route and source before repairs. No panel included human review.</p>
+      <nav><a href="./evidence/v13_analyst.md">V9 question test</a><a href="./evidence/v13_probes.md">V13 question test</a><a href="./evidence/v12_landscape.md">Published benchmarks</a></nav>
       <h3>Can a small layer adapt to later fact checks?</h3>
       <p>We trained a separate probability calibration layer on 472 older HealthFC claims. On 236 later claims from 206 different articles, the raw two-reader pool answered 110 correctly. The calibrated pair reached 208 (88.1%). Calibrating BioDecision alone reached 209. All models used supplied evidence except the empty control. The same questions had been measured in the full study.</p>
       <nav><a href="./evidence/v13_temporal.md">Time split</a><a href="./evidence/v13_temporal.json">Later claims</a><a href="./evidence/v12_health.json">Full 708-claim panel</a></nav>
       <h3>Why did more calls stop helping?</h3>
       <p>Even with the key, a shared weight for two fixed score streams can reach at most 408 correct. Adding unrestricted class offsets raises that ceiling to 413. The limits apply only to those formulas. Case-specific retrieval escapes the one-weight limit. Of 55 “maybe” cases, 37 had no correct candidate among the 18 stored answer lists.</p>
       <nav><a href="./evidence/v13_bound.md">Proof and assumptions</a><a href="./evidence/v13_bound.json">Bounds</a><a href="./evidence/v12_test.json">All 18 answer lists in aggregate</a></nav>
-      <!-- followup -->
+      <h3>Could a different reading recover more ambiguous answers?</h3>
+      <p>The conditional probe raised one “maybe” from a wrong answer and displaced three correct binary answers. Both changes away from “maybe” lost a correct answer. Preserving those two restored a total of 410, with macro F1 .6625 versus .6605 for the 412-answer rule.</p>
+      <p>On 82 retrospective BioASQ 13b yes/no questions, the primary two-reader combination across three evidence orders got 75 right. BioDecision alone across three orders got 77. The released evidence may be richer than the competition-time input. Sixty-six questions overlap the 152-question screen.</p>
+      <nav><a href="./evidence/v13_joint.md">Conditional reading</a><a href="./evidence/v13_joint.json">All switches</a><a href="./evidence/v13_batches.md">Four batches</a><a href="./evidence/v13_batches.json">All nine policies</a></nav>
     </section>
     <footer id="methods">
       <div class="eyebrow">Methods &amp; downloads</div>

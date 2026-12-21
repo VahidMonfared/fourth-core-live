@@ -1,0 +1,66 @@
+{
+  "source": "4008ee70d0491e58ff20b38a379a98c6ab3cd8d18b631d72f2c87ca8b4391d97",
+  "panels": [
+    "2892d4e2ccd74eeb5c4589c08eed98475c054bd7aff26446b343bb274e71cbea",
+    "c5b003fe20b9b944ebb7a33e9b7e67f5e0cd3dde6cda40c7c26601f78df265ab"
+  ],
+  "n": 48,
+  "pass": 38,
+  "en": 22,
+  "fa": 16,
+  "declined": 14,
+  "expectedDeclines": 8,
+  "correctDeclines": 6,
+  "errors": [
+    {
+      "i": 3,
+      "expected": "method",
+      "actual": "help"
+    },
+    {
+      "i": 8,
+      "expected": "published",
+      "actual": "help"
+    },
+    {
+      "i": 26,
+      "expected": "method",
+      "actual": "help"
+    },
+    {
+      "i": 27,
+      "expected": "method",
+      "actual": "help"
+    },
+    {
+      "i": 28,
+      "expected": "maybe",
+      "actual": "help"
+    },
+    {
+      "i": 35,
+      "expected": "size",
+      "actual": "help"
+    },
+    {
+      "i": 38,
+      "expected": "calls",
+      "actual": "help"
+    },
+    {
+      "i": 41,
+      "expected": "confidence",
+      "actual": "help"
+    },
+    {
+      "i": 44,
+      "expected": "help",
+      "actual": "scores"
+    },
+    {
+      "i": 46,
+      "expected": "help",
+      "actual": "scores"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 "use strict";
 (()=>{
   const ticks=[0,5,10,15,20,25,30,35,40,45,50,60,70,80];
-  const modes={loss_gap:"Smallest probability gap",plus_one:"Extra weight for missed maybe",plus_two:"Double extra weight",v9_blend:"Add V9 evidence"};
+  const modes={loss_gap:"Smallest probability gap",plus_one:"Extra weight for missed maybe",plus_two:"Double extra weight",v9_blend:"Add V9 evidence",v9_on_loss:"V9 gap on the same answers",loss_entropy:"Highest entropy",loss_one_minus_max:"Lowest top probability"};
   const ok=b=>{if(!b)throw Error("Invalid counts");};
   function measure([review,triage],key,pct){
     ok(ticks.includes(pct)&&Object.hasOwn(modes,key));
-    const a=triage.models[key][pct],base=review.models.loss_gap[pct],b=triage.models.loss_gap[pct];
+    const a=(["v9_on_loss","loss_entropy","loss_one_minus_max"].includes(key)?review:triage).models[key][pct],base=review.models.loss_gap[pct],b=triage.models.loss_gap[pct];
     for(const r of [a,base,b]){
       ok(r.kept+r.reviewed===500&&r.reviewed===5*pct&&r.correct+r.wrong===r.kept);
       ok(r.errors_caught+r.wrong===88&&r.correct<=412&&r.errors_caught<=r.reviewed);

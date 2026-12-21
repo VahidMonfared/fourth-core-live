@@ -4,7 +4,11 @@
 
 On 500 PubMedQA questions the frozen reader got 404 right. The primary retrieval rule reached 405. A secondary rule selected by development log loss reached 412 (82.4%). Its four-answer lead over the strongest archived single reader was inconclusive. It identified nine of the 55 “maybe” items. The comparison uses a familiar benchmark and cannot establish a world ranking.
 
-[Ask about V9 in English or Persian](https://vahidmonfared.github.io/fourth-core-live/v13.html#ask-results) · [Inspect all ten comparisons](evidence/v13_memory.pdf) · [Paired results](evidence/v13_matched.md) · [Temporal evaluation](evidence/v13_temporal.md) · [Spatial agent](https://vahidmonfared.github.io/fourth-core-live/#question)
+[Ask about V9 and V13 in English or Persian](https://vahidmonfared.github.io/fourth-core-live/v13.html#ask-results) · [Inspect all ten comparisons](evidence/v13_memory.pdf) · [Paired results](evidence/v13_matched.md) · [Temporal evaluation](evidence/v13_temporal.md) · [Spatial agent](https://vahidmonfared.github.io/fourth-core-live/#question)
+
+[English results](https://vahidmonfared.github.io/fourth-core-live/v13-results.html) · [راهنمای مصاحبه](https://vahidmonfared.github.io/fourth-core-live/v13-fa.html) · [Power trial](https://vahidmonfared.github.io/fourth-core-live/v13.html#paired-power) · [Review budget](https://vahidmonfared.github.io/fourth-core-live/v13.html#review13)
+
+A fresh run retained all 500 decisions with 526 BioDecision calls instead of 1,500. A separate compression study certified all 500 decisions under rounding at 14,258 bytes for the correction file. The model weights are separate. The two experiments use the same previously studied questions.
 
 ## [Study 12 · Calibrating a biomedical reader](https://vahidmonfared.github.io/fourth-core-live/v12.html)
 
