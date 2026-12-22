@@ -38,6 +38,12 @@ python -B analysis/site_v4.py
 
 The broad audit recalculates fold scores, paired tests, reference sensitivity and prompt results. In fidelity_diagnostics.csv, r2_within compares unmodified prediction errors with variation around each treatment group’s teacher mean. The separate r2_centered column also centers predictions by treatment. Treatment labels are used for evaluation only. A sign-flip comparison across four overlapping training folds is descriptive.
 
+## Measurement perturbations on a laptop GPU
+
+The supplementary test evaluates five fixed models on matched noisy inputs. Use the browser to change the assumed noise level, or inspect results/v4/gpu_stress_profiles.csv. The four-gene and 64-rule models changed 0.77% and 3.10% of their calls at SD 0.10. At SD 0.50 the order reversed. These are hypothetical errors on the log2(1+CPM) scale. They do not estimate an actual sequencing error rate.
+
+Run `python -B analysis/gpu_v4.py` on Windows with NumPy, an NVIDIA driver supporting compute capability 8.6 and the CUDA 12.2 toolkit. The script uses the CUDA driver and NVRTC directly. No training or model download is needed. The original run used an RTX 3060 Laptop GPU. The archive includes its verification summary and the simulation plan. The browser shows the saved simulation results without requiring a GPU.
+
 ## Optional rebuilds
 
 Use an independent working copy for rebuilds because the scripts write new outputs. The archive includes all saved scores needed for offline verification. For primary-data forest training, obtain the two source files and check their hashes as described in REPRODUCE.md from version 3. HGNC releases can change. Run these scripts from the root of the extracted archive.
